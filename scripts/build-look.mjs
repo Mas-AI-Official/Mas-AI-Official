@@ -44,7 +44,7 @@ const LIVE = { mail, own: [] }
 const ctx = vm.createContext({ LIVE, URLSearchParams })
 ctx.self = ctx
 const code = ['pages', 'products', 'templates'].map((f) => read(`public/look/${f}.js`)).join('\n')
-const T = vm.runInContext(`${code}\n;({ALL,PRODUCTS,MARKS,EXTRA,PAGES,NEED,NEED_WORDS,ASK_FOR,needOf,TOOLS,WHERE,HARD,TIME,HEARD,ROUTES,HOME_TITLE,fix,titleOf,SERVICES,servicesHTML,plainHTML,PRICES,JOBS,lampsHTML,sections,pageHTML})`, ctx)
+const T = vm.runInContext(`${code}\n;({ALL,PRODUCTS,MARKS,EXTRA,PAGES,NEED,NEED_WORDS,ASK_FOR,needOf,TOOLS,WHERE,HARD,TIME,HEARD,ROUTES,HOME_TITLE,fix,titleOf,SERVICES,servicesHTML,plainHTML,PRICES,JOBS,lampsHTML,sections,pageHTML,offersHTML})`, ctx)
 
 // The form's choices must be the ones the sending code knows.
 const inquiry = await import(`data:text/javascript,${encodeURIComponent((await strip(read('src/lib/inquiry.ts'))).replace(/import .*facts\.ts'/, "const COMPANY = {email: ''}"))}`)
@@ -66,6 +66,9 @@ const menu = [...site.matchAll(/\{ name: '([^']+)', short: '([^']+)', href: '([^
 const mine = T.PRODUCTS.map((p) => [p.name, p.short || p.name, T.ROUTES[p.id], p.glow.split(',').map((n) => (+n).toString(16).padStart(2, '0')).join('')])
 if (JSON.stringify(menu) !== JSON.stringify(mine)) fail(`src/content/site.ts lists other products than public/look/products.js: ${JSON.stringify(menu)} and ${JSON.stringify(mine)}`)
 
+// So must the services in the footer of those pages.
+const offers = [...site.matchAll(/\{ need: '([^']+)', name: '([^']+)', price: '([^']+)' \}/g)].map((m) => m.slice(1))
+
 // The shared menu is one file for all our sites, so it holds its own list. It must agree with the pages it opens.
 const mm = vm.createContext({ URL, location: { href: SITE + '/' }, document: {}, HTMLElement: class {}, customElements: { define() {} } })
 mm.self = mm
@@ -80,6 +83,7 @@ for (const m of MS) {
   if (T.needOf(m.need) !== m.need) fail(`the menu sends ${m.need} to the quote form, which doesn't know it`)
   if (!existsSync(join(ROOT, 'public/look/menu', `${m.need}.webp`))) fail(`the menu has no picture for ${m.name}`)
 }
+if (JSON.stringify(offers) !== JSON.stringify(T.SERVICES.map((s) => { const m = MS.find((x) => x.need === s.need); return [m?.need, m?.name, m?.price] }))) fail('src/content/site.ts lists other services or prices than the menu')
 if (JSON.stringify(MP.map((p) => [p.id, p.name, p.to])) !== JSON.stringify(T.PRODUCTS.map((p) => [p.id, p.name, T.ROUTES[p.id]]))) fail('the menu lists other products than public/look/products.js')
 for (const p of MP) if (p.logo) for (const d of ['', '-d']) if (!existsSync(join(ROOT, 'public/look/menu', `logo-${p.id}${d}.svg`))) fail(`the menu has no logo for ${p.name}`)
 for (const s of Object.values(MF)) for (const n of s.fit) if (!MS.some((m) => m.need === n)) fail(`the menu offers ${n} on ${s.from}, which is not a service`)
@@ -180,6 +184,7 @@ function page(p) {
   h = h.replace(/(<(?:script|img)[^>]*\ssrc=")(?!https?:|\/)/g, '$1/look/').replace(/(<link[^>]*\shref=")(?!https?:|\/)/g, '$1/look/')
   h = need(h, '<script src="/look/menu/mas-menu.js"></script>', `<script>self.LIVE=${JSON.stringify(LIVE)}</script><script src="/look/menu/mas-menu.js"></script>`)
   h = need(h, '<nav class="plain" aria-label="Main"></nav>', `<nav class="plain" aria-label="Main">${T.plainHTML()}</nav>`)
+  h = need(h, '<nav class="offers" aria-label="All our services and products"></nav>', `<nav class="offers" aria-label="All our services and products">${T.offersHTML()}</nav>`)
   const foot = h.match(/<footer[\s\S]*?<\/footer>/)[0]
   if (!p) {
     h = need(h, '<div id="lamps"></div>', `<div id="lamps">${T.lampsHTML()}</div>`)

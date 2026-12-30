@@ -28,6 +28,7 @@ export function Footer() {
                   {col.links.map((l) => (
                     <li key={l.href}>
                       <Link href={l.href}>{l.label}</Link>
+                      {l.note ? <span>{l.note}</span> : null}
                     </li>
                   ))}
                 </ul>

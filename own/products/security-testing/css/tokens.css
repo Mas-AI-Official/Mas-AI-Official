@@ -1,0 +1,16 @@
+/* the product: every colour and type choice lives here, so the site can be matched to the MAS-AI family guide (version 2) in one place. */
+@font-face{font-family:Archivo;src:url(../fonts/archivo.woff) format("woff");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  --ground:#f1f0ec; --ink:#14162b; --soft:#4d4f63; --line:#d6d5ce; --sheet:#ffffff;
+  --green:#0f9f6b; --green-text:#0a7350; --deep:#0a3b2f; --deep-soft:#a9c9bd; --deep-line:#23594b;
+  --lit:#c6f24e; --stop:#ff5b35; --stop-text:#c23a17; --wait:#ffc94d;
+  --type:Archivo,"Helvetica Neue",Arial,sans-serif;
+  --display-weight:600; --display-width:104%; --track:-.038em;
+  --h1:clamp(2.75rem,1.3rem + 4.6vw,6rem);
+  --h2:clamp(2.45rem,1.6rem + 3.5vw,5.1rem);
+  --h3:clamp(1.45rem,1.2rem + 1vw,2.1rem);
+  --lead:clamp(1.17rem,1.08rem + .42vw,1.5rem);
+  --body:1.0625rem; --small:1.0625rem;
+  --gut:clamp(20px,5vw,88px); --wide:1360px; --bar:64px; --r:20px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}

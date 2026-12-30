@@ -24,8 +24,8 @@ function walk(dir, files = []) {
 }
 
 // public/look/a holds film stills as base64, not text.
-// own/ holds the finished pages that products bring themselves.
-const targets = [...walk(join(ROOT, 'src')), ...walk(join(ROOT, 'public')), ...(existsSync(join(ROOT, 'own')) ? walk(join(ROOT, 'own')) : [])].filter((p) => !relative(ROOT, p).replace(/\\/g, '/').startsWith('public/look/a/'))
+// own/ holds the finished pages that products bring themselves. Their film/*.json files are stills as base64 too.
+const targets = [...walk(join(ROOT, 'src')), ...walk(join(ROOT, 'public')), ...(existsSync(join(ROOT, 'own')) ? walk(join(ROOT, 'own')) : [])].filter((p) => !/^public\/look\/a\/|^own\/.+\/film\/[^/]+\.json$/.test(relative(ROOT, p).replace(/\\/g, '/')))
 if (scanOut) {
   const out = join(ROOT, 'out')
   const walkOut = (d, acc = []) => {

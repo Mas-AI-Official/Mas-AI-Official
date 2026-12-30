@@ -128,7 +128,7 @@ const go=(id,how)=>{let k=id;if(id=='services'||id=='prices')k=$('#prices')?.off
 const shut=()=>self.masMenu?.close?.();
 /* a link can open the Services page at one service: ?s= and the word the quote form knows it by, or its number */
 const stepOf=w=>+w||SERVICES.findIndex(v=>w&&v.need==w)+1,step=()=>{const e=goal&&PG?.steps?.[goal-1];goal=0;if(!e)return;const r=e.getBoundingClientRect(),f=$('.film',pp)?.getBoundingClientRect(),top=tall&&f?f.height+18:Math.max(96,(H-r.height)/2);scrollTo({top:scrollY+r.top+(tall?Math.max(0,($('h2',e).getBoundingClientRect().top-r.top)):0)-top,behavior:still?'instant':'smooth'})};
-const FOOT=$('footer').outerHTML;let need='',goal=0;
+{const o=$('footer .offers');if(!o.firstChild)o.innerHTML=offersHTML()}const FOOT=$('footer').outerHTML;let need='',goal=0;
 const build=i=>{const p=ALL[i],mk=p.film.kind=='mark';pp.style.setProperty('--c',p.ink);pp.style.setProperty('--g',p.glow);pp.innerHTML=pageHTML(p,FOOT);if(p.page){PAGE[p.id].ready(pp,need);PG={p,f:p.film,page:1,pic:$('h1',pp),dk:$$('.dark',pp)};return}
  const el=$('.run',pp);const O=mk?{p,f:p.film,mk}:p.id=='services'?V:S[i];if(!mk)pull(O);PG={...O,O,rd:0,late:0,el,pic:$('.pic',pp),cv:$('.pic canvas:not(.tv)',pp),nt:$('.nt',pp),cur:0,last:-9,auto:still?1:.0001,steps:$$('.step',pp),rail:$('.rail b',pp),dk:$$('.dark',pp),k:-2}};
 const pageFrame=dt=>{const s=PG;if(s.page){shade(s);return}if(s.cv&&!s.img.ok)pull(s.O);const H2=H*.62,n=s.steps.length;if(s.auto<1)s.auto=Math.min(1,s.auto+dt/2600);
