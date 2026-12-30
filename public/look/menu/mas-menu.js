@@ -33,7 +33,7 @@ const SITES = {
   security: {from: 'security-testing', fit: ['security', 'care', 'software']}};
 const NOTE = 'Canadian dollars. You get the exact price in writing before you agree.';
 
-const STATE = 'MAS-AI Studio takes orders today. Daena is in private preview, and the other four are still being built.';
+const STATE = 'MAS-AI Studio\'s videos and posts work today. Daena is in private preview, and the other four are still being built.';
 
 const M = self.masMenu = {SERVICES, PRODUCTS, SITES, file: self.masMenuFile || (n => DIR + n), url: self.masMenuUrl};
 for (const p of PRODUCTS) p.name = self.masMenuNames?.[p.id] || p.name;

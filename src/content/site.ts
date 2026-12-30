@@ -85,14 +85,28 @@ export const DEPTH: ServiceLink[] = [
   },
 ]
 
-export const FOOTER = [
+/** The eight services, for the footer. Names and prices follow the shared menu, and scripts/build-look.mjs checks that they do. */
+export const OFFERS = [
+  { need: 'website', name: 'Web design', price: '$100 a page' },
+  { need: 'software', name: 'Web apps and software', price: 'From $15,000' },
+  { need: 'ai-product', name: 'AI in your website', price: 'From $2,500' },
+  { need: 'manual', name: 'Automation', price: 'From $2,500' },
+  { need: 'private-ai', name: 'AI on your own hardware', price: 'Quoted after a plan' },
+  { need: 'security', name: 'Security reviews', price: 'Quoted per job' },
+  { need: 'growth-content', name: 'Videos and posts', price: 'From $750 a month' },
+  { need: 'care', name: 'Care after launch', price: 'From $150 a month' },
+] as const
+
+type FooterColumn = { title: string; links: { label: string; href: string; note?: string }[] }
+
+export const FOOTER: FooterColumn[] = [
   {
     title: 'Services',
-    links: [
-      { label: 'All services', href: '/services/' },
-      { label: 'How we deliver', href: '/how-we-deliver/' },
-      ...[...FAMILIES, ...PRACTICES, ...DEPTH].map((s) => ({ label: s.name, href: s.href })),
-    ],
+    links: OFFERS.map((s) => ({ label: s.name, href: `/services/?s=${s.need}`, note: s.price })),
+  },
+  {
+    title: 'Products',
+    links: PRODUCTS.map((p) => ({ label: p.name, href: p.href })),
   },
   {
     title: 'More on Daena',
@@ -112,7 +126,9 @@ export const FOOTER = [
     links: [
       { label: 'About', href: '/about/' },
       { label: 'Our work', href: '/work/' },
+      { label: 'How we deliver', href: '/how-we-deliver/' },
       { label: 'Build Blueprint', href: '/blueprint/' },
+      ...DEPTH.map((s) => ({ label: s.name, href: s.href })),
       { label: CTA.label, href: CTA.href },
       { label: 'Privacy', href: '/privacy/' },
     ],

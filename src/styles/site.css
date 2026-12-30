@@ -20,6 +20,7 @@ mas-menu:not(:defined) .plain a { display: inline-flex; align-items: center; min
 .site-footer__cols a:hover, .site-footer__bottom a:hover { color: var(--text); }
 .site-footer__bottom a { display: inline-block; padding-block: 4px; }
 .site-footer__cols li a { display: inline-flex; min-height: 32px; align-items: center; }
+.site-footer__cols li span { display: block; color: var(--text-3); font-size: 0.875rem; }
 .site-footer__bottom {
   margin-top: var(--space-9);
   padding-top: var(--space-5);
@@ -33,4 +34,10 @@ mas-menu:not(:defined) .plain a { display: inline-flex; align-items: center; min
 }
 .site-footer__bottom ul { margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-5); }
 @media (min-width: 768px) { .site-footer__cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  .site-footer__cols, .site-footer__cols > :first-child ul { grid-template-columns: minmax(0, 1fr); }
+  .site-footer__cols ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4); }
+  .site-footer__cols > :first-child li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .site-footer__cols > :first-child li span { flex: none; }
+}
 @media (min-width: 1100px) { .site-footer__top { grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr); } }
