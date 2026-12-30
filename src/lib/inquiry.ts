@@ -59,7 +59,7 @@ export const HEARD_OPTIONS: Option[] = [
 ]
 
 export type Inquiry = {
-  /** Id of the chosen "what are you trying to improve" chip. */
+  /** Id of the chosen "what do you need" chip. */
   needId: string
   /** Human label of that chip, as shown to the visitor. */
   need: string
@@ -115,7 +115,7 @@ export function validateStep(step: number, d: Inquiry): FieldErrors {
     errors.need = 'Choose the closest match. "Not sure yet" is a fine answer.'
   }
   if (step === 1 && !d.today.trim()) {
-    errors.today = 'Describe what happens today in a sentence or two.'
+    errors.today = 'Write a sentence or two, so we know what you need.'
   }
   if (step === 3) {
     if (!d.name.trim()) errors.name = 'Enter your name.'
@@ -145,15 +145,26 @@ function labelFor(options: Option[], id: string): string {
 
 const NOT_GIVEN = 'Not given'
 
+/** Questions the form leaves out for a choice (public/look/pages.js), so the message never says "Not given" for them. */
+const SHORT = ['Tools involved', 'Other systems', 'Where data may run', 'Hardware']
+export const NOT_ASKED: Record<string, string[]> = {
+  website: SHORT,
+  'growth-content': SHORT,
+  security: SHORT,
+  care: SHORT,
+  product: [...SHORT, 'Company', 'Company size'],
+}
+
 /** Readable, ordered rows shared by the payload, the mailto body and the clipboard text. */
 export function summaryRows(d: Inquiry): [string, string][] {
   const tools = d.tools.map((id) => labelFor(TOOL_OPTIONS, id)).filter(Boolean)
-  return [
+  const hidden = NOT_ASKED[d.needId] ?? []
+  const rows: [string, string][] = [
     ['Name', d.name.trim()],
     ['Email', d.email.trim()],
     ['Phone', d.phone.trim() || NOT_GIVEN],
-    ['What they want to improve', d.need.trim()],
-    ['What happens today', d.today.trim()],
+    ['What they need', d.need.trim()],
+    ['In their words', d.today.trim()],
     ['Tools involved', tools.length ? tools.join(', ') : NOT_GIVEN],
     ['Other systems', d.systems.trim() || NOT_GIVEN],
     ['Where data may run', labelFor(DATA_OPTIONS, d.dataId) || NOT_GIVEN],
@@ -164,6 +175,7 @@ export function summaryRows(d: Inquiry): [string, string][] {
     ['How they heard about us', labelFor(HEARD_OPTIONS, d.heardId) || NOT_GIVEN],
     ...(d.campaign ? ([['Campaign', d.campaign]] as [string, string][]) : []),
   ]
+  return rows.filter(([k]) => !hidden.includes(k))
 }
 
 /** Plain-text version of the whole inquiry. */

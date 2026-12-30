@@ -1,6 +1,8 @@
 // Run: node --test src/lib/inquiry.test.ts
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { runInNewContext } from 'node:vm'
 import {
   EMPTY_INQUIRY,
   HEARD_OPTIONS,
@@ -19,7 +21,7 @@ import {
 const FILLED: Inquiry = {
   ...EMPTY_INQUIRY,
   needId: 'manual',
-  need: 'A slow manual process',
+  need: 'A slow job done by itself',
   today: 'Quotes are typed twice, once in email and once in the spreadsheet.',
   tools: ['email', 'spreadsheets'],
   dataId: 'own',
@@ -153,8 +155,34 @@ test('mailto carries the whole inquiry in the body', () => {
 
 test('summary text is the same content the mailto uses', () => {
   const text = summaryText(FILLED)
-  assert.ok(text.includes('What they want to improve: A slow manual process'))
+  assert.ok(text.includes('What they need: A slow job done by itself'))
   assert.ok(text.includes('Where data may run: On our own servers or devices'))
+})
+
+// The choices live in the page's own file. Each one must arrive in the message, the email link and the form data.
+const page = readFileSync(new URL('../../public/look/pages.js', import.meta.url), 'utf8')
+const { NEED, ASK_FOR } = runInNewContext(`${page};({ NEED, ASK_FOR })`, { self: {} }) as { NEED: [string, string][]; ASK_FOR: Record<string, string[]> }
+for (const [needId, need] of NEED) {
+  test(`the answer "${need}" reaches the message`, () => {
+    const d = { ...FILLED, needId, need, today: `Words about ${needId}.` }
+    for (const text of [summaryText(d), decodeURIComponent(buildMailto(d, 'inbox@example.com')), JSON.stringify(buildPayload(d))]) {
+      assert.ok(text.includes(need), `${needId}: the choice is missing`)
+      assert.ok(text.includes(`Words about ${needId}.`), `${needId}: the words are missing`)
+      assert.equal(text.includes('Tools involved'), !(needId in ASK_FOR), `${needId}: rows do not fit the questions asked`)
+    }
+  })
+}
+
+test('the message holds the choice, and leaves out what that choice never asks', () => {
+  const p = summaryText({ ...FILLED, needId: 'product', need: 'One of your own products', today: 'Careerperch, for my job search.' })
+  assert.ok(p.includes('What they need: One of your own products'))
+  assert.ok(p.includes('In their words: Careerperch, for my job search.'))
+  assert.doesNotMatch(p, /Tools involved|Other systems|Where data may run|Hardware|Company/)
+  const w = buildPayload({ ...FILLED, needId: 'website', need: 'A website' })
+  assert.equal(w['What they need'], 'A website')
+  assert.equal(w['Company'], 'Example Co')
+  assert.equal(w['Tools involved'], undefined)
+  assert.equal(buildPayload(FILLED)['Tools involved'], 'Email, Spreadsheets')
 })
 
 test('the optional systems and hardware answers travel with the inquiry', () => {

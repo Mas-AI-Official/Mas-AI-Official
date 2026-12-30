@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Archivo, JetBrains_Mono } from 'next/font/google'
+import { Archivo } from 'next/font/google'
 import './globals.css'
 import { Header } from '@/components/site/Header'
 import { Footer } from '@/components/site/Footer'
@@ -10,25 +10,17 @@ import { siteGraph, ld, SITE_URL } from '@/lib/seo'
 
 const archivo = Archivo({
   subsets: ['latin'],
-  axes: ['wdth'],
   variable: '--font-archivo',
   display: 'swap',
 })
 
-const jetbrains = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-jetbrains',
-  display: 'swap',
-})
-
 const DESCRIPTION =
-  'MAS-AI maps how your business runs, finds the gap, and builds the software, automation or AI that closes it. Private or cloud. Founder-led, Ontario, Canada.'
+  'MAS-AI builds websites, web apps, software and AI for companies, and makes six products of its own. Founder-led, Ontario, Canada.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'MAS-AI | We build the system your business is missing',
+    default: 'MAS-AI | Websites, apps, software and AI, built for you',
     template: '%s | MAS-AI',
   },
   description: DESCRIPTION,
@@ -39,19 +31,19 @@ export const metadata: Metadata = {
     type: 'website',
     url: `${SITE_URL}/`,
     siteName: 'MAS-AI Technologies',
-    title: 'MAS-AI | We build the system your business is missing',
+    title: 'MAS-AI | Websites, apps, software and AI, built for you',
     description: DESCRIPTION,
     locale: 'en_CA',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'MAS-AI Technologies' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MAS-AI | We build the system your business is missing',
+    title: 'MAS-AI | Websites, apps, software and AI, built for you',
     description: DESCRIPTION,
     images: ['/og-image.png'],
   },
   icons: {
-    icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/icon-192.png', type: 'image/png', sizes: '192x192' }],
+    icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/look/tab.png', type: 'image/png', sizes: '48x48' }, { url: '/icon-192.png', type: 'image/png', sizes: '192x192' }],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
   },
   manifest: '/manifest.json',
@@ -59,8 +51,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0b0d0f',
-  colorScheme: 'dark',
+  themeColor: '#141c5c',
 }
 
 // Marks JS as available before first paint so reveal start states exist only when a script can finish them.
@@ -72,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${jetbrains.variable}`}
+      className={archivo.variable}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

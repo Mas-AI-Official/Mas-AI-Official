@@ -2,9 +2,9 @@
 // Content gate. Exit 0 HELD, 1 BREACHED.
 // 1. No em dash (U+2014) or en dash (U+2013) in source or shipped text.
 // 2. No stale or unverified claims (each pattern names the audit finding that banned it).
-// 3. Components must not hard-code Daena counts; they come from src/content/facts.ts.
+// 3. No claim about the retired Daena (its counts, pipeline, security layer). The current wording is in src/content/facts.ts.
 // Usage: node scripts/check-content.mjs [--out]   (--out also scans the built out/ HTML)
-import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative, extname } from 'node:path'
 
 const ROOT = process.cwd()
@@ -23,7 +23,9 @@ function walk(dir, files = []) {
   return files
 }
 
-const targets = [...walk(join(ROOT, 'src')), ...walk(join(ROOT, 'public'))]
+// public/look/a holds film stills as base64, not text.
+// own/ holds the finished pages that products bring themselves.
+const targets = [...walk(join(ROOT, 'src')), ...walk(join(ROOT, 'public')), ...(existsSync(join(ROOT, 'own')) ? walk(join(ROOT, 'own')) : [])].filter((p) => !relative(ROOT, p).replace(/\\/g, '/').startsWith('public/look/a/'))
 if (scanOut) {
   const out = join(ROOT, 'out')
   const walkOut = (d, acc = []) => {
@@ -39,7 +41,7 @@ if (scanOut) {
 }
 
 // Files that legitimately contain the banned strings (the rule definitions themselves).
-const ALLOW = new Set(['scripts/check-content.mjs', 'src/content/facts.ts'].map((p) => p.replace(/\//g, '\\')))
+const ALLOW = new Set(['scripts/check-content.mjs', 'src/content/facts.ts'])
 const isAllowed = (rel) => ALLOW.has(rel) || ALLOW.has(rel.replace(/\\/g, '/')) || rel.replace(/\\/g, '/').endsWith('.test.ts')
 
 const BANNED = [
@@ -55,7 +57,6 @@ const BANNED = [
   { re: /contentops-core/i, why: 'P0: public repo tracks cookie and account files; never link it' },
   { re: /days? before the EU AI Act/i, why: 'false countdown (UCPD Annex I point 7)' },
   { re: /\bAGI\b/, why: 'unsupported claim' },
-  { re: /\b60 (specialized |AI )?agents\b/i, why: 'Daena is 10 department agents with 6 capabilities each, not 60 agents (Daena CLAUDE.md)' },
   { re: /\b48 (specialized )?agents\b/i, why: 'stale agent count (investors.html)' },
   { re: /Consensus Hong Kong/i, why: 'conference pass listed as an award (audit 01)' },
   { re: /medical diagnos/i, why: 'Med Smart diagnosis claim unsupported (audit 05)' },
@@ -65,12 +66,8 @@ const BANNED = [
   { re: /Production-deployed on GCP/i, why: 'only an earlier Daena build runs on Cloud Run (owner decision)' },
 ]
 
-// Daena counts may only be rendered through facts.ts. Flags literal phrases in components/pages.
-const HARDCODED_COUNT = /\b(10 departments|60 agents|116 connectors|10 model providers|9 hard laws|5 memory tiers|[67],[07]00\+ (automated )?tests)\b/i
-
-// The frozen site guide's keyword lists only match what a visitor types and are never rendered, so a banned
-// word there (a visitor asking about it) is not published copy. Answers in the same file are still scanned.
-const GUIDE_KEYWORDS = { file: 'src/lib/guide/legacy.ts', line: /^\s*keywords:\s*\[/ }
+// What the retired Daena said about herself. None of it may come back, in any file. The current wording is in src/content/facts.ts.
+const RETIRED_DAENA = /\b(6 capabilities|six capabilities|116 connectors|(10|ten) model providers|(9|nine) hard laws|(5|five) memory tiers|ten-stage|Klyntar|Quintessence|60 agents|[67],[07]00\+ (automated )?tests)\b/i
 
 let breaches = 0
 for (const file of targets) {
@@ -78,18 +75,16 @@ for (const file of targets) {
   if (isAllowed(rel)) continue
   const text = readFileSync(file, 'utf8')
   const lines = text.split(/\r?\n/)
-  const keywordFile = rel.split('\\').join('/') === GUIDE_KEYWORDS.file
   lines.forEach((line, i) => {
     for (const b of BANNED) {
-      if (keywordFile && GUIDE_KEYWORDS.line.test(line)) continue
       if (b.re.test(line)) {
         breaches++
         console.log(`BREACHED ${rel}:${i + 1} ${b.why}: ${line.trim().slice(0, 140)}`)
       }
     }
-    if (/^src[\\/](components|app)[\\/]/.test(rel) && HARDCODED_COUNT.test(line)) {
+    if (RETIRED_DAENA.test(line)) {
       breaches++
-      console.log(`BREACHED ${rel}:${i + 1} hard-coded Daena count, render it from src/content/facts.ts: ${line.trim().slice(0, 140)}`)
+      console.log(`BREACHED ${rel}:${i + 1} a claim about the retired Daena, use the wording in src/content/facts.ts: ${line.trim().slice(0, 140)}`)
     }
   })
 }

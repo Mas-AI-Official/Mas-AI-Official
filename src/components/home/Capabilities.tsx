@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
-import Link from 'next/link'
+import Link from '@/components/site/SiteLink'
 import { ArrowRight } from 'lucide-react'
 import { CAPABILITIES } from '@/content/home'
 import { SystemScene } from './SystemScene'

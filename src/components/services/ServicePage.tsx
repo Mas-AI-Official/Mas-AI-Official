@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/site/SiteLink'
 import { ArrowRight, KeyRound } from 'lucide-react'
 import { PageHead } from '@/components/ui/PageHead'
 import { CtaBand } from '@/components/ui/CtaBand'
@@ -61,7 +61,7 @@ export function ServicePage({ content: c }: { content: ServiceContent }) {
           <ul className="svp-said">
             {c.problems.items.map((p, i) => (
               <li key={p.said} data-reveal style={idx(i)}>
-                <p className="svp-said__q">{`“${p.said}”`}</p>
+                <p className="svp-said__q">{p.said}</p>
                 <p className="t-body">{p.means}</p>
               </li>
             ))}
@@ -166,7 +166,7 @@ export function ServicePage({ content: c }: { content: ServiceContent }) {
         </div>
       </section>
 
-      <Runs runs={c.runs} />
+      {c.runs ? <Runs runs={c.runs} /> : null}
 
       {c.extras?.map((x) => (
         <section key={x.id} id={x.id} className="section svp-extra" aria-labelledby={`${x.id}-title`}>

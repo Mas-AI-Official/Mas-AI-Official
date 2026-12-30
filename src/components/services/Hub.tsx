@@ -1,20 +1,20 @@
-import Link from 'next/link'
+import Link from '@/components/site/SiteLink'
 import { ArrowRight } from 'lucide-react'
 import { PageHead } from '@/components/ui/PageHead'
 import { CtaBand } from '@/components/ui/CtaBand'
 import { Faq } from '@/components/home/Faq'
 import { Capabilities } from '@/components/home/Capabilities'
-import { DEPTH, FAMILIES, PRACTICES } from '@/content/site'
+import { DEPTH, PRACTICES } from '@/content/site'
 import { HUB, SERVICES } from '@/content/services'
 import { OFFER } from '@/content/facts'
 
 const idx = (i: number) => ({ ['--i' as string]: i })
 
-/** /services/ hub: three families in an asymmetric grid, practices and depth pages as rows, then the Blueprint. */
+/** /how-we-deliver/, the detail behind the services page: three families in an asymmetric grid, practices and depth pages as rows, then the Blueprint. */
 export function Hub() {
   return (
     <>
-      <PageHead title={HUB.h1} lead={HUB.lead} crumbs={[{ name: 'Services', path: '/services/' }]} />
+      <PageHead title={HUB.h1} lead={HUB.lead} crumbs={[{ name: 'Services', path: '/services/' }, { name: 'How we deliver', path: '/how-we-deliver/' }]} />
 
       <Capabilities />
 

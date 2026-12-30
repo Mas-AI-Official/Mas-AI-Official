@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import Link from 'next/link'
+import Link from '@/components/site/SiteLink'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { PageHead } from '@/components/ui/PageHead'
 import { CtaBand } from '@/components/ui/CtaBand'
@@ -21,7 +21,7 @@ export default function AnswerLayout({
   proof,
   jsonLd,
   related,
-  ctaTitle = 'Bring us the bottleneck.',
+  ctaTitle = 'What should we build for you?',
   ctaLine = 'Tell us what you want to fix. We reply with what we would build, or a clear no.',
   children,
 }: {

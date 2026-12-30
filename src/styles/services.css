@@ -17,7 +17,6 @@
 .svp-said__q {
   font-size: var(--step-1);
   font-weight: 600;
-  font-variation-settings: 'wdth' var(--wdth-tight);
   line-height: 1.3;
   color: var(--text);
   max-width: 34ch;
@@ -63,7 +62,7 @@
   border: 1px solid var(--line-ui);
   color: var(--text-2);
 }
-.svp-step[data-step='3'] { border-color: rgb(217 168 62 / 0.45); background: linear-gradient(180deg, var(--gold-wash), transparent 80%), var(--raised); }
+.svp-step[data-step='3'] { border-color: var(--gold); background: linear-gradient(180deg, var(--gold-wash), transparent 80%), var(--raised); }
 .svp-step[data-step='3'] .svp-step__n { border-color: var(--gold); background: var(--gold); color: var(--gold-ink); }
 .svp-steps__note { margin-top: var(--space-6); max-width: 60ch; }
 @media (min-width: 768px) {
@@ -117,9 +116,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-size: var(--step--1);
   color: var(--text-2);
 }
 .svp-mode__fit svg { width: 0.9rem; height: 0.9rem; flex: none; }
@@ -183,9 +180,7 @@
   padding: 0.25rem 0.75rem;
   border: 1px solid var(--line-2);
   border-radius: var(--r-control);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
+  font-size: var(--step--1);
   color: var(--text-2);
 }
 
@@ -193,7 +188,7 @@
   display: grid;
   gap: var(--space-6);
   padding: var(--space-5);
-  border-color: rgb(217 168 62 / 0.35);
+  border-color: var(--gold);
   background: linear-gradient(180deg, var(--gold-wash), transparent 70%), var(--raised);
 }
 .svp-blueprint__text { display: grid; gap: var(--space-4); justify-items: start; align-content: start; }

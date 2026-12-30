@@ -11,7 +11,7 @@ const FOUNDER = `${SITE_URL}/#founder`
 const DAENA_ID = `${SITE_URL}/#daena`
 const WEBSITE = `${SITE_URL}/#website`
 
-export const DATE_MODIFIED = '2026-09-30'
+export const DATE_MODIFIED = '2026-12-29'
 
 export type FaqItem = { q: string; a: string }
 
@@ -23,12 +23,10 @@ export function daenaApp() {
     name: 'Daena',
     url: DAENA.url,
     applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
     description:
-      'A governed multi-agent platform: AI departments that plan and act inside approval gates and an audit trail.',
+      "AI agents that get office work done and ask before a step that can't be undone. In private preview.",
     publisher: { '@id': ORG },
     author: { '@id': FOUNDER },
-    sameAs: [DAENA.repo],
   }
 }
 

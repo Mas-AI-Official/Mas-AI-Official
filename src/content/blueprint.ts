@@ -6,7 +6,7 @@ import { OFFER } from './facts'
 
 export const BLUEPRINT = {
   title: OFFER.name,
-  lead: 'A short, fixed-price engagement that ends in a build plan or a clear no.',
+  lead: 'Know what to build before you pay to build it. A short, fixed-price engagement that ends in a build plan or a clear no.',
   who: [
     'You know something in the business is slow, manual or broken. You do not yet know what to build, or whether to build anything.',
     'The Blueprint is the step before a build. It turns a vague problem into a written plan you can act on, with a fixed price and a fixed length.',

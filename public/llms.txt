@@ -1,6 +1,6 @@
 # MAS-AI Technologies Inc.
 
-> MAS-AI Technologies builds the system your business is missing. We map how a business runs, find the gap, and build the software, automation or AI that closes it. Private or cloud. Founder-led from diagnosis through delivery. Based in Richmond Hill, Ontario, Canada.
+> MAS-AI builds websites, web apps, software and AI for other companies, and makes six products of its own. Founder-led. Based in Richmond Hill, Ontario, Canada.
 
 This is the short summary for language models and AI search. A longer reference is at https://mas-ai.co/llms-full.txt. Where a page and this file disagree, prefer the page.
 
@@ -12,15 +12,39 @@ This is the short summary for language models and AI search. A longer reference 
 - Location: Richmond Hill, Ontario, Canada
 - Website: https://mas-ai.co
 - Contact: masoud.masoori@mas-ai.co
-- Start a project: https://mas-ai.co/start/ (the form is labelled "Bring us the problem")
+- Get a quote: https://mas-ai.co/start/ (the button is labelled "Get a quote")
 - GitHub: https://github.com/Mas-AI-Official
 - LinkedIn: https://www.linkedin.com/in/masoud-masoori
 
-## What we build (three families)
+## Services
 
+- [Services](https://mas-ai.co/services/): websites, web apps and software, AI in a website, automation, AI on your own hardware, security reviews, videos and posts, care after launch.
+- [How we deliver](https://mas-ai.co/how-we-deliver/): what a project includes, from the first look at the work to handover.
 - [Automate operations](https://mas-ai.co/automation/): workflow automation, AI agents and knowledge assistants that take repeated work off a team.
 - [Build software](https://mas-ai.co/software/): custom web apps, internal tools, SaaS products and the APIs that connect them.
 - [Build websites](https://mas-ai.co/websites/): websites that book, qualify, answer and connect to the rest of a business.
+
+## Starting prices
+
+In Canadian dollars. Each is the smallest job MAS-AI takes on at that price, and the exact figure is given in writing before anyone agrees to anything.
+
+- Web design: $100 a custom page, so the total depends on the number of pages (ten come to $1,000), with the design, the words and the phone version. A shop, built-in booking or AI is quoted on top. Hosting and the domain name are separate
+- Web apps and software: from $15,000 for a first working version, priced after the Build Blueprint
+- AI in a website: from $2,500. It answers from approved pages and passes hard questions to a person. Booking is quoted on top
+- Automation: from $2,500 for one job
+- AI on your own hardware: priced after the Build Blueprint
+- Security reviews: quoted per job, with written permission first
+- Four short videos a month: from $750. Written posts are priced separately.
+- Care after launch: from $150 a month
+
+## Products
+
+- [Daena](https://mas-ai.co/products/daena/): agents that get office work done and ask before anything that can't be undone. Private preview. https://daena.mas-ai.co
+- [MAS-AI Studio](https://mas-ai.co/products/mas-ai-studio/): videos and posts for a business, each one approved by the owner. A service, by written scope.
+- [Careerperch](https://mas-ai.co/products/careerperch/): finds jobs that fit and drafts answers. The person applies. For Windows, no download yet.
+- [MeetingOPS](https://mas-ai.co/products/meetingops/): turns a meeting into decisions and tasks on your own PC. In development.
+- [Practice Platform](https://mas-ai.co/products/practice-platform/): bookings for wellness teachers who work in more than one place, with travel time. In development.
+- [Security testing](https://mas-ai.co/products/security-testing/): agents that look for ways into systems you own or have written permission to test. You list what may be tested. In development.
 
 ## How we build (practices that run through every project)
 
@@ -38,26 +62,25 @@ The Build Blueprint is our entry engagement: a fixed-scope paid diagnosis that e
 
 ## Work
 
-We publish our own systems. No client work is published.
+Clients are named only with their written permission. Everything else is ours.
 
-- [Daena](https://mas-ai.co/work/daena/) (system we operate): a governed multi-agent platform. Beta, live at https://daena.mas-ai.co. Source-available under BSL 1.1.
-- [ragX](https://mas-ai.co/work/ragx/) (system we operate): our retrieval engine, with citations and a verifier that makes it abstain when sources do not support a claim. Internal, in daily use.
-- [AI Company OS](https://mas-ai.co/work/ai-company-os/) (system we operate): the operating layer we run MAS-AI on. Internal.
+- [Daena](https://mas-ai.co/work/daena/) (our product): AI agents for office work. Private preview, access on request. https://daena.mas-ai.co
+- [AI Company OS](https://mas-ai.co/work/ai-company-os/) (system we operate): several AI coding agents that share one memory, for our own coding work. Internal.
 - [MCP Switchboard](https://mas-ai.co/work/mcp-switchboard/) (open source): one governed endpoint for many MCP tool servers. Alpha, v0.1.0, Apache-2.0. https://github.com/Mas-AI-Official/mcp-switchboard
-- [KYA Mission Control](https://mas-ai.co/work/kya-mission-control/) (R&D): passports, bounded authority and signed receipts for AI agents. Pre-alpha; public demo at https://kya.mas-ai.co.
+- [KYA Mission Control](https://mas-ai.co/work/kya-mission-control/) (R&D): passports, bounded authority and signed receipts for AI agents. Pre-alpha.
 - MergeLoop (open source): a model council. https://github.com/Mas-AI-Official/MergeLoop
-- Our product websites (websites we shipped): mas-ai.co, daena.mas-ai.co and kya.mas-ai.co.
+- Our product websites (websites we shipped): mas-ai.co and daena.mas-ai.co.
 
 ## Daena facts
 
-- 10 departments; 10 department agents with 6 capabilities each (mind, eyes, hands, voice, shield, memory)
-- 116 connectors in the catalog
-- 10 model providers, including local runtimes (Ollama, vLLM)
-- 9 hard laws enforced in code
-- 5 memory tiers
-- A ten-stage request pipeline in governed mode: security gate, session, intent and risk, governance check, cost preflight, model routing, memory recall, request build, streaming, persist and audit
-- Klyntar is Daena's security-scan layer
-- License: BSL 1.1 (source-available). Repository: https://github.com/Mas-AI-Official/daena
+- Ten departments, from engineering to legal.
+- Connects to Gmail, Google Calendar and Notion. She reads them when you ask, and doesn't write to them from chat yet.
+- Eight cloud providers with your own keys, or a model on your own computer.
+- One model, or a council of several that answer apart and are combined. The council needs enough connected models.
+- She stops and asks before a step that can't be undone. An approval works once and lasts 15 minutes. The record keeps who answered, and when.
+- Every message goes through safety checks before a model answers. Messages are checked for hidden instructions before she acts.
+- She remembers what matters and lets the rest go.
+- Private preview. A long job still needs a person nearby.
 
 ## Patents and programs
 
@@ -73,8 +96,8 @@ We publish our own systems. No client work is published.
 - [Daena vs LangChain](https://mas-ai.co/compare/daena-vs-langchain/)
 - [Daena vs AutoGen](https://mas-ai.co/compare/daena-vs-autogen/)
 - [How to govern AI agents in production](https://mas-ai.co/use-cases/ai-agent-governance/)
-- [Multi-LLM routing without vendor lock-in](https://mas-ai.co/use-cases/multi-llm-routing/)
+- [Using more than one AI model](https://mas-ai.co/use-cases/multi-llm-routing/)
 
 ## Last updated
 
-2026-09-30
+2026-12-29

@@ -3,10 +3,10 @@
  * Every page answers, in order: the problems (in the buyer's words), what we build, what you receive,
  * whether it connects to what you already use, where it can run, proof, questions.
  *
- * Rules (PLAN-v1): numbers only from facts.ts, no client work (not even anonymized), no prices,
+ * Rules (PLAN-v1): numbers only from facts.ts, no client named without written permission, no prices except the web design price he set,
  * no dates or fines for the EU AI Act, no guarantees. Proof items come from work.ts.
  */
-import { DAENA, OFFER } from './facts'
+import { OFFER } from './facts'
 import { DEPTH, FAMILIES, PRACTICES, type ServiceLink } from './site'
 
 export type ModeId = 'device' | 'onprem' | 'private' | 'hybrid' | 'cloud'
@@ -45,7 +45,8 @@ export type ServiceContent = {
   stages?: { title: string; intro: string; steps: Item[]; note?: string }
   receive: { title: string; intro?: string; items: string[]; handoverTitle: string; handover: string }
   connects: { title: string; intro: string; chips: string[]; note: string }
-  runs: { title: string; intro: string; modes: Record<ModeId, { fit: Fit; note: string }>; note?: string }
+  /** Left out where the question does not help the buyer, as on the websites page. */
+  runs?: { title: string; intro: string; modes: Record<ModeId, { fit: Fit; note: string }>; note?: string }
   /**
    * Optional technical depth under the buyer-facing sections: the technology we choose from, by role. Names are
    * supporting detail for technical readers; the choice is made per engagement, so nothing here is a default.
@@ -82,10 +83,10 @@ const automation: ServiceContent = {
       'Workflow automation, AI agents with approval steps, multi-agent systems, knowledge assistants and MCP connectors, built by a founder-led studio in Ontario.',
   },
   serviceType: 'AI automation',
-  h1: 'AI automation that ships to production',
-  lead: 'We take the work your team repeats every day and build the automation that does it. It connects to your tools, it is tested on your real cases, and a person approves anything that matters.',
+  h1: 'Automate the work your team repeats every day',
+  lead: 'We build AI automation that connects to your tools and is tested on your real cases before it goes live. A person approves anything that matters.',
   problems: {
-    title: 'What people tell us before we start',
+    title: 'Does one of these sound like your week?',
     items: [
       {
         said: 'New enquiries sit in the inbox until someone has time.',
@@ -171,7 +172,7 @@ const automation: ServiceContent = {
       'Internal APIs',
       'MCP servers',
     ],
-    note: `We connect through a tool's official API. Where a tool has no usable API, we say so at the start and propose the least fragile alternative. Our own platform catalogs ${DAENA.connectors.display}. For a client build we implement only the ones your workflow needs.`,
+    note: `We connect through a tool's official API. Where a tool has no usable API, we say so at the start and propose the least fragile alternative. For your build we connect only the tools your workflow needs.`,
   },
   runs: {
     title: 'Where it can run',
@@ -212,13 +213,12 @@ const automation: ServiceContent = {
     ],
   },
   proof: {
-    title: 'Systems we run ourselves',
-    intro: 'We name clients only with their written permission. What we can show is what we build, operate and use every day. It is the same set of patterns we build for you.',
-    order: ['daena', 'mcp-switchboard', 'ragx', 'ai-company-os', 'mergeloop'],
+    title: 'What we have built ourselves',
+    intro: 'We name clients only with their written permission. These are our own systems, and we use the same patterns when we build for you.',
+    order: ['daena', 'mcp-switchboard', 'ai-company-os', 'mergeloop'],
     why: {
-      daena: 'Agents that plan and act inside approval gates, with every decision on the record.',
+      daena: 'Agents that do office work, with a person deciding the risky steps.',
       'mcp-switchboard': 'The connector layer: many tools behind one endpoint, with per-tool policy, approvals and an audit log.',
-      ragx: 'The knowledge assistant pattern: answers from documents, and a refusal when the source is missing.',
       'ai-company-os': 'Automation applied to our own company: shared memory, computed routing and checks that decide when work is done.',
       mergeloop: 'Multi-agent work in its simplest form: several workers, one synthesized answer.',
     },
@@ -381,11 +381,11 @@ const software: ServiceContent = {
     ],
   },
   proof: {
-    title: 'Software we build and run ourselves',
-    intro: 'We name clients only with their written permission. These are products we built and operate, at different stages of maturity.',
+    title: 'Software we have built ourselves',
+    intro: 'We name clients only with their written permission. These are our own products, and each entry says how far along it is.',
     order: ['daena', 'mcp-switchboard', 'kya-mission-control'],
     why: {
-      daena: 'A multi-tenant Python and FastAPI platform with a React front end, in beta.',
+      daena: 'AI agents for office work, in private preview.',
       'mcp-switchboard': 'A TypeScript product released as open source: dashboard, command line, encrypted vault and audit log.',
       'kya-mission-control': 'Research stage: signed receipts, an offline verifier and an interactive demo, in Python and TypeScript.',
     },
@@ -425,15 +425,15 @@ const software: ServiceContent = {
 const websites: ServiceContent = {
   slug: 'websites',
   path: '/websites/',
-  name: 'Build websites',
+  name: 'Web design',
   meta: {
-    title: 'Website development that books, qualifies and answers',
+    title: 'Web design that books, qualifies and answers',
     description:
       'Websites connected to your calendar, CRM and inbox: booking, lead systems, client portals and an AI concierge. Fast, accessible and findable.',
   },
-  serviceType: 'Website development',
-  h1: 'Websites that do work, not just explain it',
-  lead: 'A website should book the call, qualify the enquiry and answer the common question, connected to your calendar, CRM and inbox. We design it, build it, connect it and deploy it.',
+  serviceType: 'Web design',
+  h1: 'Websites that book the call and answer the question',
+  lead: 'Custom websites at $100 a page, in Canadian dollars. The total depends on how many pages you need: ten come to $1,000. We design and build the site and put it live. Booking, AI and links to your calendar or CRM are quoted on top of the page price.',
   problems: {
     title: 'What a website is failing to do',
     items: [
@@ -534,20 +534,6 @@ const websites: ServiceContent = {
     ],
     note: 'If a tool cannot be reached by an API, we say so up front and suggest the least fragile route.',
   },
-  runs: {
-    title: 'Where it can run',
-    intro: 'A public website is hosted somewhere public. The question is what sits behind it.',
-    modes: {
-      device: { fit: 'no', note: 'A public site is not hosted on a laptop. Editing tools and a preview can run locally.' },
-      onprem: { fit: 'fits', note: 'Static or server-rendered sites on your own servers, if your policy requires it.' },
-      private: { fit: 'fits', note: 'In your own cloud account, behind your CDN and access rules.' },
-      hybrid: {
-        fit: 'limits',
-        note: 'The public site is hosted publicly. A concierge or portal can call a model or data store that stays private. We design that boundary explicitly.',
-      },
-      cloud: { fit: 'fits', note: 'Static hosting on a CDN is fast, inexpensive and the default for most sites.' },
-    },
-  },
   stack: {
     title: 'How it is built',
     intro: 'For technical readers: what we choose from. The choice is made per system, from your data, your constraints and your workload.',
@@ -609,7 +595,7 @@ const privateAi: ServiceContent = {
   },
   serviceType: 'Private and local AI deployment',
   h1: 'Private, local and cloud AI deployment',
-  lead: 'The question is not whether to use AI. It is where the model runs and who sees your data. We choose the mode for each system, build it and harden it for production.',
+  lead: 'Decide where the model runs and who sees your data. We help you choose for each system, then build it and get it ready for daily use.',
   problems: {
     title: 'Why people ask for this',
     items: [
@@ -753,12 +739,11 @@ const privateAi: ServiceContent = {
     },
   ],
   proof: {
-    title: 'Systems we run ourselves',
-    intro: 'We name clients only with their written permission. Two systems we operate show the pattern.',
-    order: ['daena', 'ragx'],
+    title: 'What we have built ourselves',
+    intro: 'We name clients only with their written permission. Our own product shows the pattern.',
+    order: ['daena'],
     why: {
-      daena: 'Routes across model providers with local and cloud runtimes as options, and keeps the routing on the record.',
-      ragx: 'Runs on our own hardware, with a local model for the critic step.',
+      daena: 'She can use a model on your own computer.',
     },
   },
   faq: [
@@ -822,7 +807,7 @@ const security: ServiceContent = {
       },
       {
         said: 'Can the agent do more than it should?',
-        means: 'Least-privilege access per tool and per role, with approval on anything that cannot be undone.',
+        means: 'Least-privilege access per tool and per role, with sign-off by a person on the steps you name.',
       },
       {
         said: 'Our keys are sitting in config files.',
@@ -926,11 +911,10 @@ const security: ServiceContent = {
   },
   proof: {
     title: 'Governance we build into our own systems',
-    intro: 'We name clients only with their written permission. These are systems we run, and the controls are part of how they work.',
+    intro: 'We name clients only with their written permission. These are our own systems, and the controls are part of how they work.',
     order: ['daena', 'mcp-switchboard', 'ai-company-os', 'kya-mission-control'],
     why: {
-      daena:
-        'Klyntar, the security layer inside Daena: a scan workflow, evidence checkpoints and a gate that rejects a serious finding with no evidence chain.',
+      daena: 'The stop is part of the work: a risky step waits for a person.',
       'mcp-switchboard': 'An encrypted vault, per-tool policy, an approval gate and an audit log for AI access to your tools.',
       'ai-company-os': 'Deterministic checks decide when work is done, and every verdict is logged.',
       'kya-mission-control': 'Research: bounded authority, budget stops and signed receipts that anyone can verify offline.',
@@ -1101,10 +1085,9 @@ const rag: ServiceContent = {
   },
   proof: {
     title: 'The engine we run ourselves',
-    intro: 'We name clients only with their written permission. ragX is the retrieval engine we operate for our own tools.',
-    order: ['ragx'],
+    intro: 'We name clients only with their written permission.',
+    order: [],
     why: {
-      ragx: 'Hybrid retrieval, reranking and a verifier that makes it abstain. It runs locally, with a local model for the critic step.',
     },
   },
   faq: [
@@ -1257,11 +1240,11 @@ const aiAct: ServiceContent = {
   },
   proof: {
     title: 'The engineering this rests on',
-    intro: 'We have not published an EU AI Act engagement, and we do not publish client work. What we can show is the governance engineering this work relies on, in systems we run.',
+    intro: 'We name clients only with their written permission, and we have no EU AI Act engagement to show. What we can show is the governance engineering this work relies on, in our own systems.',
     source: 'security',
     order: ['daena', 'mcp-switchboard'],
     why: {
-      daena: 'Approval gates, an audit trail and evidence chains: the raw material for oversight and traceability.',
+      daena: 'Approval by a person, with a record of who answered and when.',
       'mcp-switchboard': 'An audit log and an approval gate on every tool call an AI assistant makes.',
     },
   },
@@ -1317,12 +1300,12 @@ export function linkFor(slug: string): ServiceLink {
 
 export const HUB = {
   meta: {
-    title: 'Services: AI automation, custom software and websites',
+    title: 'How we deliver software, websites and AI',
     description:
-      'Automate operations, build software, build websites. Two practices run through all three: private, local and cloud AI, and security, evaluation and governance.',
+      'What each kind of work includes, how people approve what the AI does, how we test before launch, and what your team keeps.',
   },
-  h1: 'What we build, and how we build it.',
-  lead: 'Three kinds of work, two practices that run through all of them, and two depth areas for specific questions.',
+  h1: 'How we build it and hand it over',
+  lead: 'What each kind of work includes, how we test it before launch, and what your team gets at the end.',
   families: {
     title: 'Three kinds of work',
     intro: 'Start with the one closest to your problem. Most projects touch more than one, and we build them as one system.',

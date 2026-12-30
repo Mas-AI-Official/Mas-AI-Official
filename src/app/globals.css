@@ -3,16 +3,13 @@
 @import "../styles/motion.css";
 @import "../styles/site.css";
 @import "../styles/home.css";
-@import "../styles/stage.css";
 @import "../styles/scenes.css";
 @import "../styles/pages.css";
 @import "../styles/services.css";
 @import "../styles/work.css";
-@import "../styles/start.css";
 @import "../styles/answer.css";
-@import "../styles/guide.css";
 
-/* Tokens exposed as Tailwind utilities (bg-ground, text-text-2, border-line, font-mono ...). */
+/* Tokens exposed as Tailwind utilities (bg-ground, text-text-2, border-line ...). */
 @theme inline {
   --color-ground: var(--ground);
   --color-raised: var(--raised);
@@ -29,7 +26,6 @@
   --color-gold-ink: var(--gold-ink);
   --color-error: var(--error);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
   --radius-surface: var(--r-surface);
   --radius-input: var(--r-input);
 }
@@ -39,7 +35,6 @@
     background: var(--ground);
     color: var(--text);
     font-family: var(--font-sans);
-    font-variation-settings: 'wdth' var(--wdth-body);
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     scroll-padding-top: calc(var(--header-h) + 1rem);
@@ -84,21 +79,18 @@
   .t-display {
     font-size: var(--step-5);
     font-weight: 620;
-    font-variation-settings: 'wdth' var(--wdth-display);
-    line-height: 0.98;
-    letter-spacing: -0.02em;
+    line-height: 1.04;
+    letter-spacing: -0.028em;
   }
   .t-h2 {
     font-size: var(--step-4);
     font-weight: 600;
-    font-variation-settings: 'wdth' var(--wdth-display);
-    line-height: 1.02;
-    letter-spacing: -0.015em;
+    line-height: 1.06;
+    letter-spacing: -0.028em;
   }
   .t-h3 {
     font-size: var(--step-2);
     font-weight: 600;
-    font-variation-settings: 'wdth' var(--wdth-tight);
     line-height: 1.15;
     letter-spacing: -0.01em;
   }
@@ -110,31 +102,20 @@
   .t-lead { font-size: var(--step-1); line-height: 1.55; color: var(--text-2); max-width: var(--measure); }
   .t-body { color: var(--text-2); max-width: var(--measure); }
   .t-small { font-size: var(--step--1); color: var(--text-2); }
-  .t-mono {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    color: var(--text-3);
-  }
-  .t-label {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-3);
-  }
+  .t-mono { font-size: var(--step--1); color: var(--text-3); }
+  .t-label { font-size: var(--step--1); font-weight: 600; color: var(--text-2); }
   .accent { color: var(--gold); }
 
-  /* Controls. One radius rule: controls and inputs 10px, surfaces 14px. No pills. */
+  /* Controls: buttons are pills, inputs 10px, surfaces 14px. */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: var(--tap);
-    padding: 0.7rem 1.25rem;
-    border-radius: var(--r-control);
-    font-weight: 600;
+    min-height: 48px;
+    padding: 0.7rem 1.4rem;
+    border-radius: 99px;
+    font-weight: 620;
     font-size: 0.95rem;
     line-height: 1;
     white-space: nowrap;
@@ -147,10 +128,10 @@
   /* In content, a button may wrap instead of widening its column past the screen (text at 175 to 200
      percent pushed "Bring us a bottleneck" wider than a 390 px phone). The header CTA stays on one line. */
   :is(main, footer) .btn { white-space: normal; max-width: 100%; line-height: 1.2; text-align: center; }
-  .btn-primary { background: var(--gold); color: var(--gold-ink); }
+  .btn-primary { background: var(--btn); color: var(--btn-ink); }
   .btn-ghost { border-color: var(--line-ui); color: var(--text); }
   @media (hover: hover) and (pointer: fine) {
-    .btn-primary:hover { background: var(--gold-hi); }
+    .btn-primary:hover { background: var(--btn-hi); }
     .btn-ghost:hover { border-color: var(--text-2); background: var(--panel); }
     .btn:hover .lucide-arrow-right { transform: translateX(3px); }
     .btn:hover .lucide-arrow-up-right { transform: translate(2px, -2px); }
@@ -195,12 +176,10 @@
     padding: 0.3rem 0.8rem;
     border-radius: var(--r-control);
     border: 1px solid var(--line-2);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
+    font-size: var(--step--1);
     color: var(--text-2);
   }
-  .chip-gold { border-color: rgb(217 168 62 / 0.45); color: var(--gold); }
+  .chip-gold { border-color: var(--gold); color: var(--gold); }
 
   /* Forms */
   .field { display: grid; gap: 0.5rem; }

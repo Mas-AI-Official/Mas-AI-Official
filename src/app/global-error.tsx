@@ -9,12 +9,12 @@ export default function GlobalError({
 }) {
   return (
     <html lang="en">
-      <body style={{ background: '#080b14', color: '#e8eaf0', fontFamily: 'system-ui' }}>
+      <body style={{ background: '#0b1030', color: '#ffffff', fontFamily: 'system-ui' }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', padding: '2rem' }}>
           <h2 style={{ marginBottom: '1rem' }}>Something went wrong</h2>
           <button
             onClick={() => reset()}
-            style={{ padding: '0.75rem 1.5rem', background: '#00c8ff', color: '#080b14', border: 'none', borderRadius: '9999px', cursor: 'pointer', fontWeight: 600 }}
+            style={{ padding: '0.75rem 1.5rem', background: '#ffffff', color: '#0b1030', border: 'none', borderRadius: '9999px', cursor: 'pointer', fontWeight: 600 }}
           >
             Try again
           </button>
