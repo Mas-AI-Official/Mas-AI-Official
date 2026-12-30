@@ -4,7 +4,7 @@
  */
 
 /**
- * The six products, for the menu and the footer of the pages Next builds. Their own pages, words and colours live in
+ * The six products, for the plain links and the footer of the pages Next builds. Their own pages, words and colours live in
  * public/look/products.js; scripts/build-look.mjs stops the build when a name or address here differs from that file.
  */
 export const PRODUCTS = [
@@ -16,26 +16,8 @@ export const PRODUCTS = [
   { name: 'Security testing', short: 'Security', href: '/products/security-testing/', dot: '#1cd684' },
 ] as const
 
-/** Each product's own logo, by page address: the start of the file name in public/look/a/. A product without one shows its coloured dot. */
-export const PRODUCT_LOGOS: Record<string, string> = {
-  '/products/daena/': 'logo-daena',
-  '/products/mas-ai-studio/': 'logo-studio',
-  '/products/careerperch/': 'logo-career',
-  '/products/meetingops/': 'logo-meeting',
-  '/products/practice-platform/': 'logo-practice',
-}
-
-/** The menu, services first. The six products sit behind one word. `products` marks their place. */
-export const MENU = [
-  { name: 'Services', href: '/services/' },
-  { name: 'Web design', href: '/#websites' },
-  { name: 'Our work', href: '/#built' },
-  { name: 'Products', href: null },
-  { name: 'Prices', href: '/#prices' },
-] as const
-
 export const CTA = {
-  label: 'Start a project',
+  label: 'Get a quote',
   href: '/start/',
 } as const
 
@@ -129,7 +111,6 @@ export const FOOTER = [
     title: 'Company',
     links: [
       { label: 'About', href: '/about/' },
-      { label: 'Company details', href: '/company/' },
       { label: 'Our work', href: '/work/' },
       { label: 'Build Blueprint', href: '/blueprint/' },
       { label: CTA.label, href: CTA.href },

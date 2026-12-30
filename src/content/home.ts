@@ -1,4 +1,4 @@
-/** Copy shared by the services and company pages: the capability list and the company principles. */
+/** Copy shared by the services pages: the capability list. */
 
 export type CapabilityVariant = 'ai' | 'integration' | 'software' | 'agents' | 'websites' | 'private' | 'governance' | 'ongoing'
 
@@ -18,14 +18,3 @@ export const CAPABILITIES = {
   ] as { id: CapabilityVariant; name: string; line: string; stack: string; href: string; linkLabel: string }[],
 }
 
-export const COMPANY_SECTION = {
-  title: 'Founder-led from diagnosis through delivery.',
-  intro:
-    'The person who maps your business is the person who designs and builds the system. No handoff to a team you have not met.',
-  principles: [
-    { name: 'You own it', line: 'The code, the data and the accounts are yours, as set out in the contract.' },
-    { name: 'Scope first', line: 'A fixed scope and price before any build starts.' },
-    { name: 'People approve', line: 'We build in a stop, so a person approves the steps you name before they run.' },
-    { name: 'Handover', line: 'Documentation and a walkthrough your team can run with.' },
-  ],
-}

@@ -8,8 +8,7 @@
 <style id="font">@font-face{font-family:Archivo;src:url(archivo.woff) format("woff");font-weight:100 900;font-stretch:62% 125%;font-display:swap}</style>
 <link rel="stylesheet" href="site.css"></head><body>
 <a class="skip" href="#services">Skip to our services</a>
-<header class="bar" id="bar"><div class="wrap"><a class="lock" href="#top"><img src="mas-ai-logo.webp" alt="" width="41" height="48"><b>MAS-AI</b></a><nav id="nav" aria-label="Main"></nav><a class="btn" href="#/start">Start a project</a><button class="mb" id="mb" type="button" aria-haspopup="dialog">Menu</button></div></header>
-<dialog id="menu" aria-label="Menu"><div class="mt"><span class="lock"><img src="mas-ai-logo.webp" alt="" width="41" height="48"><b>MAS-AI</b></span><button class="mb" id="mx" type="button">Close</button></div><ul id="ml"></ul><a class="btn" href="#/start">Start a project</a></dialog>
+<mas-menu id="bar" site="mas-ai"><a class="lock" slot="brand" href="#top"><img src="mas-ai-logo.webp" alt="" width="41" height="48"><b>MAS-AI</b></a><nav class="plain" aria-label="Main"></nav></mas-menu>
 <canvas id="net" aria-hidden="true"></canvas>
 <main>
 <div id="home">
@@ -17,13 +16,13 @@
  <button class="mark" id="mark" type="button" aria-pressed="false" aria-label="Stop the lights"><img src="emblem.webp" alt="The MAS-AI gold emblem"></button><div id="lamps"></div></section>
 <div id="services-part"></div>
 <div id="products"></div>
-<section class="end dark" id="end"><div class="endmark" id="endmark"><img src="emblem.webp" alt=""></div><div class="wrap"><h2>Tell us about the job</h2><p class="lead">Four short steps. We read every one and reply by email.</p><a class="btn" href="#/start">Start a project</a></div>
+<section class="end dark" id="end"><div class="endmark" id="endmark"><img src="emblem.webp" alt=""></div><div class="wrap"><h2>Tell us about the job</h2><p class="lead">Four short steps. We read every one and reply by email.</p><a class="btn" href="#/start">Get a quote</a></div>
  <footer class="wrap"><span>MAS-AI Technologies Inc., Canada</span><a href="#/services">Services</a><a href="#/about">About</a><a href="#/privacy">Privacy</a><span>Draft, not a public page</span></footer></section>
 </div>
 <div id="pp" hidden></div>
 </main>
 <div id="iris" aria-hidden="true"></div>
-<script src="follow.js"></script><script src="pages.js"></script><script src="products.js"></script><script src="templates.js"></script><script src="section-motion.js"></script><script src="film-player.js"></script><script src="site.js"></script>
+<script src="menu/mas-menu.js"></script><script src="follow.js"></script><script src="pages.js"></script><script src="products.js"></script><script src="templates.js"></script><script src="section-motion.js"></script><script src="film-player.js"></script><script src="site.js"></script>
 <script type="application/json" id="daena-guide">
 {
 "note": "Prepared answers, not the live app.",
@@ -43,7 +42,7 @@
 "q": "Which one do I need?",
 "a": "Tell us what's slow today and we'll say. If it isn't worth building, we'll tell you that too.",
 "go": "#go-start",
-"label": "Start a project"
+"label": "Get a quote"
 }
 ]
 },
@@ -105,7 +104,7 @@
 {
 "at": "#security",
 "tip": "Watch the red door.",
-"say": "The green blocks are agents trying the doors you put on the list. An open one is a weak point to fix. It's an illustration, and you can't buy this one yet."
+"say": "The green blocks are agents trying the doors you put on the list. An open one is a weak point to fix. It's an illustration."
 },
 {
 "at": "#end",
@@ -199,8 +198,8 @@
 },
 {
 "at": "#pp-security-qa",
-"tip": "You can't buy this one yet.",
-"say": "It's still in development. The second answer says whose open-source work it's built on."
+"tip": "You can order a review.",
+"say": "The tool is still in development. You can order a security review today."
 },
 {
 "at": "#pp-services",
@@ -210,7 +209,17 @@
 {
 "at": "#pp-about",
 "tip": "This is who builds it all.",
-"say": "MAS-AI is led by its founder, Masoud Masoori, in the Toronto area. That's who built me too."
+"say": "Masoud Masoori founded MAS-AI and builds what it sells, in the Toronto area. That's who built me too."
+},
+{
+"at": "#pp-about-you",
+"tip": "This is why it matters to you.",
+"say": "One person hears what you need and builds it, and you see the price in writing first."
+},
+{
+"at": "#pp-about-proof",
+"tip": "Open one and read the code.",
+"say": "Two of these are open source, so anyone can read them. The third is my own website."
 },
 {
 "at": "#pp-start",
@@ -248,9 +257,9 @@
 },
 {
 "q": "How do I start?",
-"a": "Press Start a project and tell us about the job. You'll get a reply by email.",
+"a": "Press Get a quote and tell us about the job. You'll get a reply by email.",
 "go": "#go-start",
-"label": "Start a project"
+"label": "Get a quote"
 }
 ]
 }

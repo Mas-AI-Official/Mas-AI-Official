@@ -6,9 +6,9 @@
 .page-head__lead { max-width: 56ch; }
 .page-head__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
 
-.crumbs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: var(--step--1); color: var(--text-3); }
+.crumbs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); font-size: var(--step--1); color: var(--text-3); }
 .crumbs li + li::before { content: '/'; margin-right: var(--space-2); color: var(--line-ui); }
-.crumbs a { color: var(--text-2); display: inline-block; padding-block: 4px; }
+.crumbs a { color: var(--text-2); display: inline-block; margin-block: -4px; padding-block: 4px; }
 .crumbs a:hover { color: var(--text); }
 .crumbs [aria-current] { color: var(--text-3); }
 

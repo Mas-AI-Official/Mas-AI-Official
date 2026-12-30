@@ -150,6 +150,7 @@ const SHORT = ['Tools involved', 'Other systems', 'Where data may run', 'Hardwar
 export const NOT_ASKED: Record<string, string[]> = {
   website: SHORT,
   'growth-content': SHORT,
+  security: SHORT,
   care: SHORT,
   product: [...SHORT, 'Company', 'Company size'],
 }

@@ -19,7 +19,6 @@ const CORE = [
   '/rag/',
   '/ai-act-readiness/',
   '/work/',
-  '/company/',
   '/blueprint/',
 ]
 

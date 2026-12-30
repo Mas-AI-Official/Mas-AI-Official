@@ -122,7 +122,7 @@ Each page carries a short definition and an FAQ.
 
 ## Contact
 
-- Start a project: https://mas-ai.co/start/ (the button is labelled "Start a project")
+- Get a quote: https://mas-ai.co/start/ (the button is labelled "Get a quote")
 - Email: masoud.masoori@mas-ai.co
 - Fit call: https://calendly.com/masoud-masoori-mas-ai/30min
 - LinkedIn: https://www.linkedin.com/in/masoud-masoori

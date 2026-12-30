@@ -61,7 +61,7 @@ export function ServicePage({ content: c }: { content: ServiceContent }) {
           <ul className="svp-said">
             {c.problems.items.map((p, i) => (
               <li key={p.said} data-reveal style={idx(i)}>
-                <p className="svp-said__q">{`“${p.said}”`}</p>
+                <p className="svp-said__q">{p.said}</p>
                 <p className="t-body">{p.means}</p>
               </li>
             ))}

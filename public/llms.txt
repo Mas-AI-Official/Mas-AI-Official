@@ -12,7 +12,7 @@ This is the short summary for language models and AI search. A longer reference 
 - Location: Richmond Hill, Ontario, Canada
 - Website: https://mas-ai.co
 - Contact: masoud.masoori@mas-ai.co
-- Start a project: https://mas-ai.co/start/ (the button is labelled "Start a project")
+- Get a quote: https://mas-ai.co/start/ (the button is labelled "Get a quote")
 - GitHub: https://github.com/Mas-AI-Official
 - LinkedIn: https://www.linkedin.com/in/masoud-masoori
 

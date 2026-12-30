@@ -44,7 +44,7 @@ const LIVE = { mail, own: [] }
 const ctx = vm.createContext({ LIVE, URLSearchParams })
 ctx.self = ctx
 const code = ['pages', 'products', 'templates'].map((f) => read(`public/look/${f}.js`)).join('\n')
-const T = vm.runInContext(`${code}\n;({ALL,PRODUCTS,MARKS,EXTRA,PAGES,NEED,NEED_WORDS,ASK_FOR,needOf,TOOLS,WHERE,HARD,TIME,HEARD,ROUTES,HOME_TITLE,fix,titleOf,SERVICES,servicesHTML,navHTML,menuHTML,lampsHTML,sections,pageHTML})`, ctx)
+const T = vm.runInContext(`${code}\n;({ALL,PRODUCTS,MARKS,EXTRA,PAGES,NEED,NEED_WORDS,ASK_FOR,needOf,TOOLS,WHERE,HARD,TIME,HEARD,ROUTES,HOME_TITLE,fix,titleOf,SERVICES,servicesHTML,plainHTML,PRICES,JOBS,lampsHTML,sections,pageHTML})`, ctx)
 
 // The form's choices must be the ones the sending code knows.
 const inquiry = await import(`data:text/javascript,${encodeURIComponent((await strip(read('src/lib/inquiry.ts'))).replace(/import .*facts\.ts'/, "const COMPANY = {email: ''}"))}`)
@@ -58,7 +58,7 @@ same(T.HEARD, inquiry.HEARD_OPTIONS, 'sources')
 if (JSON.stringify(Object.keys(T.ASK_FOR).sort()) !== JSON.stringify(Object.keys(inquiry.NOT_ASKED).sort())) fail('ASK_FOR in public/look/pages.js and NOT_ASKED in src/lib/inquiry.ts name different choices')
 // A link can choose an answer, as in /start/?need=website. Other words choose nothing, and so do the offers we no longer make.
 for (const w of [...Object.keys(T.NEED_WORDS), ...T.NEED.map((n) => n[0])]) if (!T.needOf(w)) fail(`/start/?need=${w} chooses nothing`)
-for (const w of ['', 'ads', 'security', 'response', 'growth-audit', 'constructor', '__proto__']) if (T.needOf(w)) fail(`/start/?need=${w} should choose nothing`)
+for (const w of ['', 'ads', 'response', 'growth-audit', 'constructor', '__proto__']) if (T.needOf(w)) fail(`/start/?need=${w} should choose nothing`)
 
 // The menu on the pages Next builds must name the same products and addresses.
 const site = read('src/content/site.ts')
@@ -66,10 +66,23 @@ const menu = [...site.matchAll(/\{ name: '([^']+)', short: '([^']+)', href: '([^
 const mine = T.PRODUCTS.map((p) => [p.name, p.short || p.name, T.ROUTES[p.id], p.glow.split(',').map((n) => (+n).toString(16).padStart(2, '0')).join('')])
 if (JSON.stringify(menu) !== JSON.stringify(mine)) fail(`src/content/site.ts lists other products than public/look/products.js: ${JSON.stringify(menu)} and ${JSON.stringify(mine)}`)
 
-// The logos it shows must be the ones public/look/products.js allows.
-const shown = [...(site.match(/PRODUCT_LOGOS[\s\S]*?\n\}/)?.[0] || '').matchAll(/'([^']+)': '([^']+)'/g)].map((m) => m[1]).sort()
-const allowed = T.PRODUCTS.filter((p) => T.MARKS[p.id]).map((p) => T.ROUTES[p.id]).sort()
-if (JSON.stringify(shown) !== JSON.stringify(allowed)) fail(`src/content/site.ts shows logos for ${shown}, public/look/products.js for ${allowed}`)
+// The shared menu is one file for all our sites, so it holds its own list. It must agree with the pages it opens.
+const mm = vm.createContext({ URL, location: { href: SITE + '/' }, document: {}, HTMLElement: class {}, customElements: { define() {} } })
+mm.self = mm
+vm.runInContext(read('public/look/menu/mas-menu.js'), mm)
+const { SERVICES: MS, PRODUCTS: MP, SITES: MF } = mm.masMenu
+for (const m of MS) {
+  const k = T.SERVICES.findIndex((s) => s.need === m.need)
+  if (k < 0 || T.SERVICES[k].name !== m.name) fail(`the menu's ${m.name} is not a service in public/look/products.js`)
+  // the figure is the same; a video plan is worded shorter in the menu
+  const figure = (t) => t.match(/\$[\d,]+/)?.[0] || t
+  if (figure(T.PRICES[k][0]) !== figure(m.price)) fail(`the menu says ${m.price} for ${m.name}, the site says ${T.PRICES[k][0]}`)
+  if (T.needOf(m.need) !== m.need) fail(`the menu sends ${m.need} to the quote form, which doesn't know it`)
+  if (!existsSync(join(ROOT, 'public/look/menu', `${m.need}.webp`))) fail(`the menu has no picture for ${m.name}`)
+}
+if (JSON.stringify(MP.map((p) => [p.id, p.name, p.to])) !== JSON.stringify(T.PRODUCTS.map((p) => [p.id, p.name, T.ROUTES[p.id]]))) fail('the menu lists other products than public/look/products.js')
+for (const p of MP) if (p.logo) for (const d of ['', '-d']) if (!existsSync(join(ROOT, 'public/look/menu', `logo-${p.id}${d}.svg`))) fail(`the menu has no logo for ${p.name}`)
+for (const s of Object.values(MF)) for (const n of s.fit) if (!MS.some((m) => m.need === n)) fail(`the menu offers ${n} on ${s.from}, which is not a service`)
 
 // Every service must open a page that exists.
 for (const v of T.SERVICES) if (!existsSync(join(OUT, v.to, 'index.html')) && !Object.values(T.ROUTES).includes(v.to)) fail(`the service ${v.name} opens ${v.to}, which is not built`)
@@ -143,6 +156,7 @@ const need = (text, a, b) => { if (!text.includes(a)) fail(`look/index.html no l
 const DESC = {
   home: 'MAS-AI builds websites, web apps, software and AI for companies: booking, answers from your own content, automation, security reviews and care after launch. It also makes six products of its own.',
   services: 'Websites, web apps, software, AI in your website, automation, AI on your own hardware, security reviews, videos and posts. You get the scope and the price in writing before we start.',
+  about: 'Masoud Masoori, the founder of MAS-AI, plans, builds and tests every project himself. What that means for you, his path, and work you can check.',
   start: 'Tell us what you need and how to reach you. Four short steps, and we reply by email. Or book a 30-minute fit call.',
   privacy: 'What the inquiry form on mas-ai.co collects, who delivers the message to us, and how to ask MAS-AI Technologies Inc. to delete what you sent.',
 }
@@ -164,9 +178,8 @@ function page(p) {
   ].join('\n'))
   h = need(h, '<span>Draft, not a public page</span>', '')
   h = h.replace(/(<(?:script|img)[^>]*\ssrc=")(?!https?:|\/)/g, '$1/look/').replace(/(<link[^>]*\shref=")(?!https?:|\/)/g, '$1/look/')
-  h = need(h, '<script src="/look/follow.js"></script>', `<script>self.LIVE=${JSON.stringify(LIVE)}</script><script src="/look/follow.js"></script>`)
-  h = need(h, '<nav id="nav" aria-label="Main"></nav>', `<nav id="nav" aria-label="Main">${T.navHTML(!!p)}</nav>`)
-  h = need(h, '<ul id="ml"></ul>', `<ul id="ml">${T.menuHTML(!!p)}</ul>`)
+  h = need(h, '<script src="/look/menu/mas-menu.js"></script>', `<script>self.LIVE=${JSON.stringify(LIVE)}</script><script src="/look/menu/mas-menu.js"></script>`)
+  h = need(h, '<nav class="plain" aria-label="Main"></nav>', `<nav class="plain" aria-label="Main">${T.plainHTML()}</nav>`)
   const foot = h.match(/<footer[\s\S]*?<\/footer>/)[0]
   if (!p) {
     h = need(h, '<div id="lamps"></div>', `<div id="lamps">${T.lampsHTML()}</div>`)
@@ -175,7 +188,7 @@ function page(p) {
   } else {
     h = need(h, '<div id="home">', '<div id="home" hidden>')
     h = need(h, '<div id="pp" hidden></div>', `<div id="pp" style="--c:${p.ink};--g:${p.glow}">${T.pageHTML(p, foot)}</div>`)
-    h = h.replace('class="lock" href="#top"', 'class="lock" href="/"').replace('id="see" href="#services"', 'id="see" href="/#services"').replace(/<a class="skip" href="#[^"]*">[^<]*<\/a>/, '<a class="skip" href="#pp">Skip to the page</a>')
+    h = h.replace('class="lock" slot="brand" href="#top"', 'class="lock" slot="brand" href="/"').replace('id="see" href="#services"', 'id="see" href="/#services"').replace(/<a class="skip" href="#[^"]*">[^<]*<\/a>/, '<a class="skip" href="#pp">Skip to the page</a>')
   }
   if (/href="#\//.test(h)) fail(`a draft address is left on ${path}`)
   const dir = join(OUT, path)

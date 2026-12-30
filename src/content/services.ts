@@ -86,7 +86,7 @@ const automation: ServiceContent = {
   h1: 'Automate the work your team repeats every day',
   lead: 'We build AI automation that connects to your tools and is tested on your real cases before it goes live. A person approves anything that matters.',
   problems: {
-    title: 'What people tell us before we start',
+    title: 'Does one of these sound like your week?',
     items: [
       {
         said: 'New enquiries sit in the inbox until someone has time.',

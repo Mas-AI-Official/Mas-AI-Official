@@ -113,6 +113,18 @@ export const PATENTS: Patent[] = [
   },
 ]
 
+/** The founder's finished studies that the About page names. */
+export const EDUCATION = [
+  {
+    name: 'Graduate certificate in artificial intelligence',
+    school: 'Seneca Polytechnic',
+    year: 2025,
+    publish: true,
+    source: 'masoud, Dec 30, 2026',
+    note: 'Finished. An older record had it as still in progress.',
+  },
+] as const
+
 export type Program = { name: string; detail: string; publish: boolean; source: string; note?: string }
 
 export const PROGRAMS: Program[] = [
