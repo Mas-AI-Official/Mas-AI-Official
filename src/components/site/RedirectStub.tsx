@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/site/SiteLink'
 
 /**
  * GitHub Pages has no server redirects. A zero-delay meta refresh is read by Google as a permanent

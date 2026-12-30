@@ -49,48 +49,22 @@ export const COMPANY = {
   verifiedOn: V,
 } as const
 
-/** Daena counts are read from code, not from marketing copy. */
+const DAENA_SOURCE = "The current product's code, read on 2026-12-29 by the people who build her site. Read, not run."
+const daena = (display: string) => ({ value: display, display, publish: true, verifiedOn: '2026-12-29', source: DAENA_SOURCE })
+
+/** What the site may say about Daena. The counts from the retired version are banned in scripts/check-content.mjs. */
 export const DAENA = {
   url: 'https://daena.mas-ai.co',
-  repo: 'https://github.com/Mas-AI-Official/daena',
-  departments: {
-    value: 10, display: '10 departments', publish: true, verifiedOn: V,
-    source: 'len(DEFAULT_DEPARTMENTS), Daena backend/app/core/constants.py:317',
-  },
-  agents: {
-    value: 10, display: '10 department agents, 6 capabilities each', publish: true, verifiedOn: V,
-    source: '10 departments x 6 SubCapability (MIND, EYES, HANDS, VOICE, SHIELD, MEMORY), backend/app/core/constants.py',
-    note: 'Daena CLAUDE.md: "NOT 60 independent agents, 10 unified agents with specialized limbs." Never render "60 agents".',
-  },
-  connectors: {
-    value: 116, display: '116 connectors', publish: true, verifiedOn: V,
-    source: 'json.load backend/app/config/connector_catalog.json (catalog version 2026-04-29)',
-  },
-  providers: {
-    value: 10, display: '10 model providers', publish: true, verifiedOn: V,
-    source: 'len(ModelProvider) backend/app/core/constants.py; 10 adapter classes in services/providers',
-  },
-  hardLaws: {
-    value: 9, display: '9 hard laws', publish: true, verifiedOn: V,
-    source: 'len(HARD_LAWS) backend/app/core/hard_laws.py',
-  },
-  memoryTiers: {
-    value: 5, display: '5 memory tiers', publish: true, verifiedOn: V,
-    source: 'NBMFTier enum 0-4, backend/app/core/constants.py',
-  },
-  tests: {
-    value: 6729, display: '6,700+ automated tests', publish: false, verifiedOn: V,
-    source: 'git archive of public HEAD 5f73273 (Mas-AI-Official/daena), venv_daena pytest --collect-only -q: 6729 collected, 0 collection errors',
-    note: 'Collected count on the public commit, reproducible by anyone who clones the repo. Not a pass count: never write "passing". Dirty local tree collects 7218.',
-  },
-  license: {
-    value: 'BSL 1.1', display: 'Source-available under BSL 1.1', publish: true, verifiedOn: V,
-    source: 'D:/Ideas/Daena/LICENSE.md; public repo LICENSE.md (change date 2030-03-27 to Apache 2.0)',
-  },
-  version: {
-    value: 'v3.6.0-beta.1', display: 'beta', publish: true, verifiedOn: V,
-    source: 'git tag -l in D:/Ideas/Daena (latest tag v3.6.0-beta.1). No v3.7 tag exists.',
-  },
+  status: daena('private preview'),
+  departments: daena('Ten departments, from engineering to legal.'),
+  connections: daena("Connects to Gmail, Google Calendar and Notion. She reads them when you ask, and doesn't write to them from chat yet."),
+  models: daena('Eight cloud providers with your own keys, or a model on your own computer.'),
+  stops: daena("She stops and asks before a step that can't be undone."),
+  approval: daena('An approval works once and lasts 15 minutes. The record keeps who answered, and when.'),
+  memory: daena('She remembers what matters and lets the rest go.'),
+  checks: daena('Every message goes through safety checks before a model answers.'),
+  council: daena('One model, or a council of several that answer apart and are combined. The council needs enough connected models.'),
+  screening: daena('Messages are checked for hidden instructions before she acts.'),
 } satisfies Record<string, unknown>
 
 /**
@@ -163,9 +137,8 @@ export const PROGRAMS: Program[] = [
   },
 ]
 
-/** Public open-source and source-available repositories we can link to safely. */
+/** Public open-source repositories we can link to safely. */
 export const REPOS = {
-  daena: 'https://github.com/Mas-AI-Official/daena',
   switchboard: 'https://github.com/Mas-AI-Official/mcp-switchboard',
   mergeloop: 'https://github.com/Mas-AI-Official/MergeLoop',
 } as const

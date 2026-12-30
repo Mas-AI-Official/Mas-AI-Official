@@ -1,213 +1,70 @@
-/* Site chrome: header, services menu, mobile sheet, footer. Header breakpoints are in em so a larger
-   browser default font size switches to the menu before the nav can overflow (64em = 1024px at 16px). */
+/* Menu and footer. The menu is the one the product pages have (public/look/site.css). */
 
-.site-sentinel { position: absolute; top: 0; left: 0; width: 1px; height: 24px; pointer-events: none; }
+.site-header { position: sticky; top: 0; z-index: var(--z-header); height: var(--header-h); margin-bottom: calc(var(--header-h) * -1); background: #10163f; }
+.site-header__row { display: flex; align-items: center; gap: 26px; height: var(--header-h); }
 
-/* Floating glass bar (owner request, 2026-09-30): detached from the top edge, larger and lighter at the top
-   of the page, smaller and more frosted once scrolled. The header box stays var(--header-h) tall, so every
-   sticky offset and the stage pin keep their geometry; only the pill inside it changes size. */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: var(--z-header);
-  height: var(--header-h);
-  display: flex;
-  align-items: center;
-  pointer-events: none;
-}
-.site-header__row {
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  /* Padding and gap stop growing at their 16px-text size: at 320 wide with 200% text they doubled and pushed the
-     menu button 58 px out of the pill and off the screen. */
-  gap: min(var(--space-6), 32px);
-  height: 54px;
-  width: calc(100% - 2 * var(--gutter));
-  max-width: calc(var(--page-max) - 2 * var(--gutter));
-  margin-inline: auto;
-  padding-inline: min(1.25rem, 20px);
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  background: rgba(11, 13, 15, 0.42);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  transition:
-    height 420ms var(--ease), max-width 520ms var(--ease), background-color 420ms var(--ease),
-    border-color 420ms var(--ease), box-shadow 420ms var(--ease), padding 420ms var(--ease);
-}
-.site-header[data-scrolled='true'] .site-header__row {
-  height: 48px;
-  max-width: min(1040px, calc(var(--page-max) - 2 * var(--gutter)));
-  padding-inline: min(1rem, 16px);
-  border-color: var(--line-2);
-  /* Dense enough that copy scrolling under the bar cannot read as a ghost line (pass-3 finding). */
-  background: rgba(11, 13, 15, 0.9);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-}
-/* Narrow screens, in em so a larger default font size reaches it sooner: the pill keeps a 16 px inset however
-   large the gutter grows, so the wordmark and the menu button still fit side by side at 320 wide and 200% text. */
-@media (max-width: 30em) {
-  .site-header__row { width: calc(100% - 2 * min(var(--gutter), 16px)); gap: min(var(--space-6), 16px); }
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .site-header__row { background: rgba(11, 13, 15, 0.9); }
-  .site-header[data-scrolled='true'] .site-header__row { background: var(--ground); }
-}
-.site-header .wordmark img { transition: width 420ms var(--ease), height 420ms var(--ease); }
-.site-header[data-scrolled='true'] .wordmark img { width: 26px; height: 26px; }
-@media (prefers-reduced-motion: reduce) {
-  .site-header__row, .site-header .wordmark img { transition: none; }
-}
+.wordmark { display: inline-flex; align-items: center; gap: 11px; min-height: 46px; font-size: 1.3125rem; font-weight: 640; color: var(--text); flex: none; }
+.site-header .wordmark, .site-sheet .wordmark { margin-right: auto; }
 
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-weight: 700;
-  font-variation-settings: 'wdth' 88;
-  letter-spacing: 0.02em;
-  font-size: 1.05rem;
-  color: var(--text);
-  flex: none;
-}
-.wordmark img { width: 32px; height: 32px; }
-
-.site-nav { margin-left: auto; display: none; }
-.site-nav ul { display: flex; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
-.site-nav__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 40px;
-  padding: 0 0.8rem;
-  border-radius: var(--r-control);
-  background: none;
-  border: 0;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--text-2);
-  transition: color var(--dur-ui) var(--ease), background-color var(--dur-ui) var(--ease);
-}
-.site-nav__link svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform var(--dur-ui) var(--ease); }
-.site-nav__link[aria-expanded='true'] svg { transform: rotate(180deg); }
-.site-nav__link[data-active='true'], .site-nav__link[aria-expanded='true'] { color: var(--text); }
+.site-nav { display: none; gap: 4px; }
+.site-nav a { display: flex; align-items: center; min-height: 44px; padding: 0 11px; border-radius: 99px; font-weight: 520; color: var(--text); }
+.site-nav a::before { content: ''; width: 9px; height: 9px; margin: 0 8px 0 -17px; border-radius: 9px; background: #e0a63a; transform: scale(0); transition: transform 250ms var(--ease), margin 250ms var(--ease); }
 @media (hover: hover) and (pointer: fine) {
-  .site-nav__link:hover { color: var(--text); background: var(--panel); }
+  .site-nav a:hover::before { transform: none; margin-left: 0; }
 }
-
-.site-header__actions { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; }
+.site-nav > a { white-space: nowrap; }
+.site-products > button { display: flex; align-items: center; min-height: 44px; padding: 0 13px; border: 0; background: none; color: inherit; font: inherit; font-weight: 520; cursor: pointer; }
+.site-products > button::after { content: ''; width: 8px; height: 8px; margin: -4px 2px 0 10px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 200ms var(--ease); }
+.site-products > button[aria-expanded='true']::after { transform: translateY(4px) rotate(225deg); }
+.site-products ul { list-style: none; margin: 0; padding: 0; }
+.site-products li a { display: flex; align-items: center; gap: 16px; min-height: 62px; font-size: 1.125rem; font-weight: 600; }
+.site-products li img, .site-products li i { flex: none; }
+.site-products li i { width: 16px; height: 16px; margin: 0 14px; border-radius: 16px; }
+.site-nav .site-products { position: relative; }
+.site-nav .site-products ul { position: absolute; top: 54px; left: 50%; translate: -50% 0; width: 320px; padding: 10px; border-radius: 20px; background: #fff; color: #14162b; box-shadow: 0 30px 70px -20px rgb(11 16 48 / 0.5); }
+.site-nav .site-products li a { padding: 0 12px; border-radius: 13px; color: #14162b; }
+.site-nav .site-products li a::before { content: none; }
+.site-nav .site-products li a:hover, .site-nav .site-products li a:focus-visible { background: #f1f0ec; }
+.site-sheet .site-products > button::after { width: 12px; height: 12px; border-width: 0 3px 3px 0; margin-left: auto; margin-right: 6px; }
+.site-sheet .site-products ul { padding-bottom: 12px; }
 .site-header__cta { display: none; }
-.site-header__toggle {
-  display: inline-grid;
-  place-content: center;
-  gap: 6px;
-  width: var(--tap);
-  height: var(--tap);
-  border-radius: var(--r-control);
-  border: 1px solid var(--line-ui);
-  background: none;
+.site-header__toggle { min-height: 46px; padding: 0 20px; border-radius: 99px; border: 2px solid currentColor; background: none; font-weight: 620; color: var(--text); }
+/* In em, so a larger browser text size reaches the menu button before the row can overflow. */
+@media (min-width: 68em) {
+  .site-nav, .site-header__cta { display: inline-flex; }
+  .site-header > .site-header__row > .site-header__toggle { display: none; }
 }
-.site-header__toggle span { display: block; width: 18px; height: 1.6px; background: var(--text); border-radius: 2px; transition: transform var(--dur-ui) var(--ease); }
-.site-header__toggle[aria-expanded='true'] span:first-child { transform: translateY(3.8px) rotate(45deg); }
-.site-header__toggle[aria-expanded='true'] span:last-child { transform: translateY(-3.8px) rotate(-45deg); }
-
-/* Without JS: Services is a plain link, and on narrow screens the primary links wrap under the bar instead of
-   a menu button that needs script. */
-.site-nav__nojs { display: none; }
-html:not(.js) .site-nav__nojs { display: inline-flex; }
-html:not(.js) .site-nav__menu-btn { display: none; }
-@media (max-width: 63.99em) {
-  html:not(.js) .site-header__toggle { display: none; }
-  html:not(.js) .site-header__row { flex-wrap: wrap; height: auto; min-height: var(--header-h); row-gap: 0; }
-  html:not(.js) .site-nav { display: block; order: 3; flex-basis: 100%; margin-left: 0; padding-bottom: var(--space-2); }
-  html:not(.js) .site-nav ul { flex-wrap: wrap; }
-}
-@media (min-width: 64em) {
-  .site-nav { display: block; }
-  .site-header__actions { margin-left: var(--space-4); }
-  .site-header__cta { display: inline-flex; }
-  .site-header__toggle { display: none; }
+/* Without scripts the menu button cannot open anything: the product links wrap under the bar instead. */
+html:not(.js) .site-header__toggle { display: none; }
+@media (max-width: 67.99em) {
+  html:not(.js) .site-header { height: auto; margin-bottom: 0; }
+  html:not(.js) .site-header__row { flex-wrap: wrap; height: auto; row-gap: 0; }
+  html:not(.js) .site-nav { display: flex; flex-wrap: wrap; order: 3; flex-basis: 100%; padding-bottom: var(--space-2); }
 }
 
-/* Services disclosure menu */
-.services-menu {
-  pointer-events: auto;
-  position: absolute;
-  top: calc(var(--header-h) + 4px);
-  left: 50%;
-  translate: -50% 0;
-  width: calc(100% - 2 * var(--gutter));
-  max-width: min(1040px, calc(var(--page-max) - 2 * var(--gutter)));
-  border-radius: 16px;
-  border: 1px solid var(--line-2);
-  background: rgba(17, 20, 24, 0.94);
-  -webkit-backdrop-filter: blur(28px) saturate(160%);
-  backdrop-filter: blur(28px) saturate(160%);
-  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
-  padding-block: var(--space-7);
-}
-.services-menu__grid { display: grid; gap: var(--space-7); grid-template-columns: 1.2fr 1fr; }
-.services-menu ul { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-2); }
-.services-menu ul + .t-label { margin-top: var(--space-6); }
-.services-menu__item {
-  display: grid;
-  gap: 0.2rem;
-  padding: var(--space-3) var(--space-4);
-  margin-inline: calc(var(--space-4) * -1);
-  border-radius: var(--r-surface);
-  transition: background-color var(--dur-ui) var(--ease);
-}
-.services-menu__item:hover, .services-menu__item:focus-visible { background: var(--panel); }
-.services-menu__name { font-weight: 600; color: var(--text); }
-.services-menu__line { font-size: var(--step--1); color: var(--text-2); max-width: 46ch; }
-.services-menu__all { margin-top: var(--space-5); }
-@media (max-width: 63.99em) { .services-menu { display: none; } }
-@media (prefers-reduced-motion: no-preference) {
-  .services-menu:not([hidden]) { animation: menu-in var(--dur-ui) var(--ease); }
-  /* The phone sheet opens on the same grammar as the desktop menu, in step with its toggle's icon morph. */
-  .site-sheet:not([hidden]) { animation: menu-in var(--dur-ui) var(--ease); }
-}
-@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-
-/* Mobile sheet: a sibling of the header, explicit viewport box */
-.site-sheet {
-  position: fixed;
-  top: var(--header-h);
-  left: 0;
-  width: 100vw;
-  height: calc(100dvh - var(--header-h));
-  z-index: var(--z-menu);
-  background: var(--ground);
-  border-top: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-  padding: var(--space-5) var(--gutter) var(--space-6);
-}
-.site-sheet[hidden] { display: none; }
-.site-sheet__nav .t-label { margin-top: var(--space-5); }
-.site-sheet__nav ul { list-style: none; margin: var(--space-2) 0 0; padding: 0; }
-.site-sheet__nav a { display: flex; align-items: center; min-height: var(--tap); font-size: 1.15rem; font-weight: 500; border-bottom: 1px solid var(--line); }
-.site-sheet__main { margin-top: var(--space-6) !important; }
-.site-sheet__main a { font-size: 1.35rem; font-weight: 600; font-variation-settings: 'wdth' 88; }
-.site-sheet__foot { margin-top: auto; padding-top: var(--space-6); display: grid; gap: var(--space-3); }
-@media (min-width: 64em) { .site-sheet { display: none !important; } }
+/* Phone menu */
+.site-sheet { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--ground); }
+.site-sheet[open] { display: flex; flex-direction: column; }
+.site-sheet .site-header__row { flex: none; }
+.site-sheet ul { list-style: none; margin-block: auto; padding-block: 12px; }
+.site-sheet .wrap > li > a, .site-sheet .site-products > button { display: flex; align-items: center; width: 100%; min-height: 62px; padding: 0; font-size: 2.125rem; font-weight: 600; letter-spacing: -0.024em; }
+.site-sheet .wrap > .site-sheet__more > a { min-height: 50px; font-size: 1.25rem; }
+.site-sheet__foot { flex: none; padding-block: 12px calc(26px + env(safe-area-inset-bottom)); }
+.site-sheet__foot .btn { width: 100%; }
 
 /* Footer */
 /* Bottom padding clears the fixed guide launcher, so the last footer line is never stuck under it. */
-.site-footer { border-top: 1px solid var(--line); background: var(--raised); padding-block: var(--space-9) calc(var(--space-6) + var(--tap) + var(--space-4)); }
+.site-footer { background: var(--ground); padding-block: var(--space-9) calc(var(--space-6) + var(--tap) + var(--space-4)); }
 .site-footer__top { display: grid; gap: var(--space-8); }
 .site-footer__brand { display: grid; gap: var(--space-5); align-content: start; justify-items: start; }
 .site-footer__line { max-width: 18ch; }
+.site-footer__title { font-weight: 620; }
 /* Two columns while a column fits a long link ("MCP Switchboard"); one column at large text sizes. */
 .site-footer__cols { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
 .site-footer__cols ul, .site-footer__bottom ul { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-2); }
 .site-footer__cols a, .site-footer__bottom a { color: var(--text-2); font-size: 0.95rem; overflow-wrap: anywhere; transition: color var(--dur-ui) var(--ease); }
 .site-footer__cols a:hover, .site-footer__bottom a:hover { color: var(--text); }
+.site-footer__bottom a { display: inline-block; padding-block: 4px; }
 .site-footer__cols li a { display: inline-flex; min-height: 32px; align-items: center; }
 .site-footer__bottom {
   margin-top: var(--space-9);

@@ -8,7 +8,7 @@ const ICON: Record<Fit, React.ReactNode> = {
 }
 
 /** Deployment-mode row: five modes on one rail. Status is always words plus an icon, never colour alone. */
-export function Runs({ runs }: { runs: ServiceContent['runs'] }) {
+export function Runs({ runs }: { runs: NonNullable<ServiceContent['runs']> }) {
   return (
     <section id="runs" className="section svp-runs" aria-labelledby="runs-title">
       <div className="wrap">

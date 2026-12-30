@@ -229,10 +229,10 @@ async def fill_inquiry(page: Page) -> None:
         await page.get_by_role('button', name=re.compile(r'^(Next|Continue)', re.I)).first.click()
         await page.wait_for_timeout(250)
     # step 1: a choice may already be selected from ?need=; click it anyway if present
-    choice = page.get_by_role('radio', name=re.compile('slow manual process', re.I))
+    choice = page.get_by_role('radio', name=re.compile('slow job done by itself', re.I))
     if await choice.count(): await choice.first.check()
     else:
-        btn = page.get_by_role('button', name=re.compile('slow manual process', re.I))
+        btn = page.get_by_role('button', name=re.compile('slow job done by itself', re.I))
         if await btn.count(): await btn.first.click()
     await next_step()
     await page.get_by_role('textbox').first.fill('Invoices are re-typed from email into our accounting tool every day.')

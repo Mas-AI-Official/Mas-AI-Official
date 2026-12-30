@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import type { CapabilityVariant } from '@/content/home'
 import { drawSystem } from './stage/systems'
-import { readPalette, sizeCanvas } from './Stage'
+import { readPalette, sizeCanvas } from './stage/canvas'
 
 const BLEND_MS = 520
 

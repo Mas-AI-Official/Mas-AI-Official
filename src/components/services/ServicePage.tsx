@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/site/SiteLink'
 import { ArrowRight, KeyRound } from 'lucide-react'
 import { PageHead } from '@/components/ui/PageHead'
 import { CtaBand } from '@/components/ui/CtaBand'
@@ -166,7 +166,7 @@ export function ServicePage({ content: c }: { content: ServiceContent }) {
         </div>
       </section>
 
-      <Runs runs={c.runs} />
+      {c.runs ? <Runs runs={c.runs} /> : null}
 
       {c.extras?.map((x) => (
         <section key={x.id} id={x.id} className="section svp-extra" aria-labelledby={`${x.id}-title`}>

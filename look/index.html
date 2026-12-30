@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en-CA"><head><meta charset="utf-8">
+<title>MAS-AI website draft</title>
+<meta name="claude:search" content="Playable draft of the new mas-ai.co: services first, then six products. The gold MAS-AI emblem with six coloured lights to spin, stop and press. Each light runs down the page and becomes its product: Daena, MAS-AI Studio, Careerperch, MeetingOPS, Practice Platform and a security testing tool.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex">
+<meta name="description" content="MAS-AI builds websites, web apps, software and AI to order, and makes six products of its own.">
+<link rel="icon" type="image/png" sizes="48x48" href="tab.png"><link rel="apple-touch-icon" href="home-180.png">
+<style id="font">@font-face{font-family:Archivo;src:url(archivo.woff) format("woff");font-weight:100 900;font-stretch:62% 125%;font-display:swap}</style>
+<link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#services">Skip to our services</a>
+<header class="bar" id="bar"><div class="wrap"><a class="lock" href="#top"><img src="mas-ai-logo.webp" alt="" width="41" height="48"><b>MAS-AI</b></a><nav id="nav" aria-label="Main"></nav><a class="btn" href="#/start">Start a project</a><button class="mb" id="mb" type="button" aria-haspopup="dialog">Menu</button></div></header>
+<dialog id="menu" aria-label="Menu"><div class="mt"><span class="lock"><img src="mas-ai-logo.webp" alt="" width="41" height="48"><b>MAS-AI</b></span><button class="mb" id="mx" type="button">Close</button></div><ul id="ml"></ul><a class="btn" href="#/start">Start a project</a></dialog>
+<canvas id="net" aria-hidden="true"></canvas>
+<main>
+<div id="home">
+<section class="hero dark" id="top"><h1 data-daena-clear>Websites, apps, software and AI, built for you.</h1><div class="hf"><button class="ps" id="pause" type="button" aria-pressed="false" aria-label="Stop the lights"></button><a class="btn" id="see" href="#services">See our services</a><p class="hint" id="hint">The six lights are our own products. Drag to spin, or press one.</p></div>
+ <button class="mark" id="mark" type="button" aria-pressed="false" aria-label="Stop the lights"><img src="emblem.webp" alt="The MAS-AI gold emblem"></button><div id="lamps"></div></section>
+<div id="services-part"></div>
+<div id="products"></div>
+<section class="end dark" id="end"><div class="endmark" id="endmark"><img src="emblem.webp" alt=""></div><div class="wrap"><h2>Tell us about the job</h2><p class="lead">Four short steps. We read every one and reply by email.</p><a class="btn" href="#/start">Start a project</a></div>
+ <footer class="wrap"><span>MAS-AI Technologies Inc., Canada</span><a href="#/services">Services</a><a href="#/about">About</a><a href="#/privacy">Privacy</a><span>Draft, not a public page</span></footer></section>
+</div>
+<div id="pp" hidden></div>
+</main>
+<div id="iris" aria-hidden="true"></div>
+<script src="follow.js"></script><script src="pages.js"></script><script src="products.js"></script><script src="templates.js"></script><script src="section-motion.js"></script><script src="film-player.js"></script><script src="site.js"></script>
+<script type="application/json" id="daena-guide">
+{
+"note": "Prepared answers, not the live app.",
+"look": "light",
+"places": [
+{
+"at": "#top",
+"tip": "Hi, I'm Daena. Scroll to see what we build.",
+"say": "MAS-AI builds websites, apps, software and AI for other companies. The six lights are products of its own. Scroll and I'll explain each part."
+},
+{
+"at": "#services",
+"tip": "Eight kinds of work. Press one to read more.",
+"say": "These are the things MAS-AI builds to order. Press one to read more, or keep scrolling and the pieces will show you each.",
+"ask": [
+{
+"q": "Which one do I need?",
+"a": "Tell us what's slow today and we'll say. If it isn't worth building, we'll tell you that too.",
+"go": "#go-start",
+"label": "Start a project"
+}
+]
+},
+{
+"at": "#websites",
+"tip": "Real screens, and they play as you scroll.",
+"say": "MAS-AI designed all four. Mine is live. The other three are its own sites, still in progress.",
+"ask": [
+{
+"q": "Can my website answer questions?",
+"a": "Yes. It answers from your own pages, and passes the question to you when it isn't sure."
+}
+]
+},
+{
+"at": "#built",
+"tip": "Open any of these and check.",
+"say": "One is a website. The other three are open-source tools, free to read and use.",
+"ask": [
+{
+"q": "Who is MAS-AI for?",
+"a": "Companies that need a website, software or AI built. Careerperch is the exception. It's for people looking for work."
+}
+]
+},
+{
+"at": "#daena",
+"tip": "This one is me.",
+"say": "This is me. You give me a job, my agents work on it, and anything that can't be undone waits for your yes.",
+"ask": [
+{
+"q": "How does it work?",
+"a": "You give me a job and I work on it. If a step can't be undone, I stop and wait for your answer.",
+"go": "#go-daena",
+"label": "Open my page"
+}
+]
+},
+{
+"at": "#studio",
+"tip": "A sample, for an invented company.",
+"say": "MAS-AI Studio makes videos and posts for companies. You approve each one before it goes out. These samples are for an invented company."
+},
+{
+"at": "#career",
+"tip": "It drafts. You apply.",
+"say": "This one looks for jobs that fit you and drafts the answers it can. You read them and apply yourself."
+},
+{
+"at": "#meeting",
+"tip": "It runs on your own PC.",
+"say": "MeetingOPS is a Windows app that turns a meeting into decisions and tasks. It's still in development."
+},
+{
+"at": "#practice",
+"tip": "It counts the drive between classes.",
+"say": "Practice Platform is for wellness teachers at more than one studio. It isn't out yet."
+},
+{
+"at": "#security",
+"tip": "Watch the red door.",
+"say": "The green blocks are agents trying the doors you put on the list. An open one is a weak point to fix. It's an illustration, and you can't buy this one yet."
+},
+{
+"at": "#end",
+"tip": "Tell us what you need.",
+"say": "The form has four short steps. You'll get a reply by email, with questions or a clear next step."
+},
+{
+"at": "#pp-daena",
+"tip": "Scroll and I'll show you one job.",
+"say": "This follows one job: you ask, I do the work, and I stop at the step that can't be undone."
+},
+{
+"at": "#pp-daena-no",
+"tip": "Read the last one. It's about today.",
+"say": "I'm not finished yet. If you give me a long job, stay nearby."
+},
+{
+"at": "#pp-daena-qa",
+"tip": "Want me on your own computer?",
+"say": "I can use a model on your own computer. The first answer says what that depends on."
+},
+{
+"at": "#pp-studio",
+"tip": "Scroll to see a normal week.",
+"say": "A week with the Studio takes four steps, and you approve each piece before it goes out."
+},
+{
+"at": "#pp-studio-no",
+"tip": "Nothing goes out without your yes.",
+"say": "The Studio won't promise you followers, and it won't invent a customer or a review."
+},
+{
+"at": "#pp-studio-qa",
+"tip": "The price comes in writing.",
+"say": "You get one price with the scope before you agree. There are no client results yet, and the last answer says so."
+},
+{
+"at": "#pp-career",
+"tip": "Scroll to follow one application.",
+"say": "This follows one application, from the job page to you applying on it."
+},
+{
+"at": "#pp-career-no",
+"tip": "It shows the gaps too.",
+"say": "If a job asks for something your history doesn't cover, it shows you that gap."
+},
+{
+"at": "#pp-career-qa",
+"tip": "There's no download yet.",
+"say": "It's for Windows, and you can ask to test it. These answers cover cost, your data and mistakes."
+},
+{
+"at": "#pp-meeting",
+"tip": "Scroll to follow one meeting.",
+"say": "This follows one meeting, from telling people to the email you send."
+},
+{
+"at": "#pp-meeting-no",
+"tip": "It keeps the words, not the sound.",
+"say": "MeetingOPS never joins your call as a guest, and sending the follow-up is your job."
+},
+{
+"at": "#pp-meeting-qa",
+"tip": "Ask everyone before you start.",
+"say": "The rules depend on where people are. The app asks you who was told, every time."
+},
+{
+"at": "#pp-practice",
+"tip": "Scroll to follow one booking.",
+"say": "This follows one booking, from the client asking to the time you offer."
+},
+{
+"at": "#pp-practice-no",
+"tip": "You approve each private session.",
+"say": "Studios don't see client names unless you choose to show them. Card payments aren't switched on yet."
+},
+{
+"at": "#pp-practice-qa",
+"tip": "Every teacher will get their own copy.",
+"say": "Practice Platform works in our tests and isn't open to teachers yet, so there's no date to give you."
+},
+{
+"at": "#pp-security",
+"tip": "Scroll to follow one test.",
+"say": "This follows one test, from the list you write to the stops you can add."
+},
+{
+"at": "#pp-security-no",
+"tip": "Written permission comes first.",
+"say": "If you don't own a system, you need written permission before these agents test it."
+},
+{
+"at": "#pp-security-qa",
+"tip": "You can't buy this one yet.",
+"say": "It's still in development. The second answer says whose open-source work it's built on."
+},
+{
+"at": "#pp-services",
+"tip": "Scroll to see what we build.",
+"say": "These are the eight kinds of work MAS-AI takes on. You get a written scope and a price before anything starts."
+},
+{
+"at": "#pp-about",
+"tip": "This is who builds it all.",
+"say": "MAS-AI is led by its founder, Masoud Masoori, in the Toronto area. That's who built me too."
+},
+{
+"at": "#pp-start",
+"tip": "Rough answers are fine.",
+"say": "The form has four short steps, and the third one is optional. Nothing is sent until you press the last button."
+},
+{
+"at": "#pp-start-next",
+"tip": "The founder reads each one.",
+"say": "The answer comes by email. It's either a few questions or a clear next step."
+},
+{
+"at": "#pp-privacy",
+"tip": "The short version is at the top.",
+"say": "Those three lines are the short version. The full notice below says who handles your answers and how to have them deleted."
+},
+{
+"at": "#pp-privacy-text",
+"tip": "I don't send anything anywhere.",
+"say": "I run in your browser, so what you ask me stays there."
+}
+],
+"always": [
+{
+"q": "What does MAS-AI make?",
+"a": "Websites, web apps, software and AI, built to order. It also has six products of its own."
+},
+{
+"q": "Can I use these today?",
+"a": "You can order the services today. The Studio already makes videos and posts, I'm in private preview, and the other products aren't out yet."
+},
+{
+"q": "What does it cost?",
+"a": "It depends on the job. A custom website is $100 a page, so the total depends on how many pages you need. Ten pages come to $1,000. Hosting and your domain name are separate. Automation starts at $2,500. All in Canadian dollars. You get the scope and the price in writing before you agree to anything."
+},
+{
+"q": "How do I start?",
+"a": "Press Start a project and tell us about the job. You'll get a reply by email.",
+"go": "#go-start",
+"label": "Start a project"
+}
+]
+}
+</script>
+<script src="daena-guide.js"></script></body></html>

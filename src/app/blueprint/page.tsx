@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/site/SiteLink'
 import { ArrowRight } from 'lucide-react'
 import { PageHead } from '@/components/ui/PageHead'
 import { CtaBand } from '@/components/ui/CtaBand'

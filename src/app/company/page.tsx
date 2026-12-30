@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/site/SiteLink'
 import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
 import { PageHead } from '@/components/ui/PageHead'
 import { CtaBand } from '@/components/ui/CtaBand'
@@ -76,7 +76,7 @@ export default function CompanyPage() {
             <h2 id="co-practice-title" className="t-h2 wk-h2">
               How we build
             </h2>
-            <p className="t-body">These are practices we follow on every project, not claims about a number.</p>
+            <p className="t-body">We do these on every project.</p>
           </div>
           <ul className="rows">
             {c.practices.map((p) => (

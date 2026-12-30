@@ -6,7 +6,7 @@
  */
 import { DAENA, REPOS } from './facts'
 
-export type WorkLabel = 'System we operate' | 'Open source' | 'R&D' | 'Website we shipped' | 'Client website'
+export type WorkLabel = 'Our product' | 'System we operate' | 'Open source' | 'R&D' | 'Website we shipped' | 'Client website'
 
 /**
  * A = featured systems (full case study, problem first), B = index of what MAS-AI built, C = lab (experiments).
@@ -49,71 +49,21 @@ export const WORK: WorkItem[] = [
   {
     slug: 'daena',
     name: 'Daena',
-    label: 'System we operate',
+    label: 'Our product',
     tier: 'A',
-    line: 'A governed multi-agent platform: AI departments that plan and act inside approval gates and an audit trail.',
+    line: "AI agents that get office work done and ask before a step that can't be undone.",
     proves: ['automation', 'software', 'security', 'private-ai'],
     caseStudy: {
-      problem:
-        'Agent frameworks make it easy to let a model act. They make it hard to know what it did, why, on whose authority, and to stop it before an irreversible step.',
-      insight:
-        'Governance has to sit inside the execution path, not beside it. Every request should pass the same staged pipeline, and the risky ones should wait for a person.',
-      built: [
-        `${DAENA.agents.display}: mind, eyes, hands, voice, shield and memory.`,
-        'A ten-stage request pipeline: security gate, session, intent and risk, governance check, cost preflight, model routing, memory recall, request build, streaming, then persist and audit.',
-        'Two action modes: plan-only by default, and execution that goes through the security gate and an approval queue for high-risk actions.',
-        `Tiered memory (${DAENA.memoryTiers.display}) where unverified content expires and permanent tiers need approval.`,
-        'Klyntar, the security layer: scan workflow, evidence checkpoints, a gate that rejects any serious finding without an evidence chain, and a supply-chain scanner.',
-      ],
-      connected: [
-        `Routing across ${DAENA.providers.display}, with local and cloud runtimes as options, and ${DAENA.connectors.display} in the catalog.`,
-      ],
-      engineering: [
-        'Python and FastAPI (async), SQLAlchemy 2, Pydantic v2; React and TypeScript front end.',
-        `${DAENA.hardLaws.display} enforced in code; tenant isolation at the database layer.`,
-        'Multi-tenant by design; an earlier build runs on Google Cloud Run.',
-        `${DAENA.license.display}, public on GitHub.`,
-      ],
-      state: 'Beta, with access on request at daena.mas-ai.co. It is the reference architecture we draw on for governed agent builds.',
+      problem: 'It is easy to let an AI agent act. It is harder to know what it did, who allowed it, and how to stop it in time.',
+      insight: "The stop has to be part of the work itself. A step that can't be undone waits for a person.",
+      built: [DAENA.stops.display, DAENA.approval.display, DAENA.checks.display, DAENA.screening.display, DAENA.departments.display],
+      connected: [DAENA.connections.display, DAENA.models.display],
+      state: 'Private preview, with access on request. A long job still needs you nearby.',
     },
     links: [
+      { label: 'See Daena at work', href: '/products/daena/' },
       { label: 'daena.mas-ai.co', href: DAENA.url },
-      { label: 'Source on GitHub', href: REPOS.daena },
-      { label: 'What is Daena', href: '/what-is-daena/' },
     ],
-    image: {
-      src: '/work/daena-brain-demo-1600.webp',
-      srcSmall: '/work/daena-brain-demo-960.webp',
-      width: 1600,
-      height: 913,
-      alt: 'Daena Brain view with demo data: the governance core, its six capabilities, ten departments such as Engineering, Finance and Legal and Compliance, their agents and demo tool servers, drawn as a network.',
-    },
-  },
-  {
-    slug: 'ragx',
-    name: 'ragX',
-    label: 'System we operate',
-    tier: 'A',
-    line: 'Our retrieval engine: answers from our own documents with citations, and a verifier that makes it abstain when the sources do not support a claim.',
-    proves: ['automation', 'rag', 'private-ai'],
-    caseStudy: {
-      problem:
-        'A retrieval system that always answers will sometimes answer from nothing. For internal knowledge, a confident wrong answer costs more than no answer.',
-      insight:
-        'Make abstaining a first-class result. Retrieve broadly, rerank, then check every claim against the retrieved text before it is shown.',
-      built: [
-        'Hybrid retrieval: dense vectors and keyword search fused by reciprocal rank fusion, then a reranker.',
-        'A critic pass on a local model, and a natural-language-inference verifier that must entail each claim or the answer abstains with a reason.',
-        'Indexing and evaluation jobs for the collections our tools use.',
-      ],
-      connected: [
-        'One service with three front doors: an HTTP API, a command line and an MCP server.',
-        'Our coding agents query it through a prompt hook before they answer questions about our own systems.',
-      ],
-      engineering: ['Python; runs locally on our own hardware with a local model for the critic step.'],
-      state: 'Internal and in daily use. Not offered as a hosted product; the same architecture is what we build for clients who need answers from their own documents.',
-    },
-    links: [{ label: 'Knowledge systems and RAG', href: '/rag/' }],
   },
   {
     slug: 'mcp-switchboard',
@@ -144,70 +94,65 @@ export const WORK: WorkItem[] = [
     name: 'Our product websites',
     label: 'Website we shipped',
     tier: 'A',
-    line: 'mas-ai.co, daena.mas-ai.co and kya.mas-ai.co: designed, written, built and deployed in-house.',
+    line: 'mas-ai.co and daena.mas-ai.co: designed, written, built and deployed in-house.',
     proves: ['websites', 'software'],
     caseStudy: {
       problem:
         'A technical offer is hard to judge from a page of claims. A buyer who is not an engineer needs to see the work happen, and a site that only describes it leaves the first step to email.',
-      insight: 'Treat the website as part of the system: explain by showing one operation change, and let the visitor start the work on the page.',
+      insight: 'Treat the website as part of the system: explain by showing the job being done, and let the visitor start the work on the page.',
       built: [
-        'mas-ai.co: one example operation drawn live and changed act by act, a guided intake at /start/ and an on-site guide.',
-        'daena.mas-ai.co and kya.mas-ai.co: the product sites for Daena and KYA.',
+        'mas-ai.co: every product on the first screen, a scene for each one that plays as you scroll, a guided intake at /start/ and an on-site guide.',
+        'daena.mas-ai.co: the product site for Daena.',
       ],
       connected: ['The intake sends an inquiry to the team, and falls back to a prepared email when sending fails.'],
       engineering: [
         'Static pages on GitHub Pages: nothing to run or patch on a server.',
-        'A canvas drawing with a still frame for every act when a visitor prefers reduced motion.',
+        'Every page is written out in full, so it reads with scripts switched off.',
       ],
-      state: 'All three sites are live.',
+      state: 'Both sites are live.',
     },
     links: [
       { label: 'daena.mas-ai.co', href: DAENA.url },
-      { label: 'kya.mas-ai.co', href: 'https://kya.mas-ai.co' },
     ],
   },
 
   /* ---------- Tier B: built by MAS-AI, index ---------- */
-  // Client names and links appear only with the client's permission. All three agreed to be named, as stated by
-  // the owner on 2026-11-12 (owner ledger, item dec-client-naming-consent). No screenshots: image rights on the
-  // previews are unresolved. Links only to sites live in production. Checked 2026-11-12: coremetabolichealth.ca
-  // answers 200; the MenCore site and Katie's site are previews.
+  // We name a client here only once we hold their written permission. Until then: no name, no link, no picture.
   {
-    slug: 'core-metabolic-health',
-    name: 'Core Metabolic Health Centre',
+    slug: 'clinic-website',
+    name: 'A clinic\'s website',
     label: 'Client website',
     tier: 'B',
-    line: 'The website of an internal medicine and metabolic care clinic in Richmond Hill, Ontario: static pages with no patient forms and no tracking, live on the clinic\'s own domain and hosting.',
+    line: 'A medical clinic\'s website: static pages with no patient forms and no tracking, live on the clinic\'s own domain and hosting.',
     proves: ['websites'],
-    links: [{ label: 'coremetabolichealth.ca', href: 'https://coremetabolichealth.ca' }],
   },
   {
-    slug: 'mencore',
-    name: 'MenCore Health',
+    slug: 'launch-website',
+    name: 'A launch website',
     label: 'Client website',
     tier: 'B',
-    line: 'A scroll-driven launch website for a men\'s health company, kept as a private preview until the client approves it for launch.',
+    line: 'A scroll-driven launch website for a health company, kept as a private preview until the client approves it for launch.',
     proves: ['websites'],
   },
   {
     slug: 'booking-platform',
-    name: 'Katie: booking and scheduling platform',
+    name: 'A booking and scheduling platform',
     label: 'Client website',
     tier: 'B',
-    line: 'A website and booking platform for Katie, a yoga, somatic movement and meditation teacher, that suggests session times by how well they fit her day and how far she would drive.',
+    line: 'A website and booking platform for a wellness teacher, that suggests session times by how well they fit the day and how much driving they add.',
     proves: ['websites', 'software'],
     caseStudy: {
       problem:
-        'Katie teaches classes and private sessions, online and in clients\' homes across the Toronto area. A private session only works if it fits around the classes she already teaches and the drive between them.',
+        'The teacher runs classes and private sessions, online and in clients\' homes. A private session only works if it fits around the classes already on the calendar and the drive between them.',
       insight:
-        'Rank the times instead of listing them: a time that fits comes first, then the one with the least driving, then the one that leaves spare time, so a slot next to a session she already teaches nearby wins.',
+        'Rank the times instead of listing them: a time that fits comes first, then the one with the least driving, then the one that leaves spare time, so a slot next to a session nearby wins.',
       built: [
-        'A website with a class schedule, bookings and private session requests, and a private studio area where Katie sets her service area, prices and wording herself.',
+        'A website with a class schedule, bookings and private session requests, and a private area where the teacher sets the service area, prices and wording.',
         'Suggested times for flexible requests, ranked by fit and driving, each offered with one button; the client confirms by link.',
-        'A reminder email the day before a session, and an alert to Katie if her calendar connection drops.',
+        'A reminder email the day before a session, and an alert to the teacher if the calendar connection drops.',
       ],
       connected: [
-        'Google Calendar, so bookings and her own calendar stay in step: built and tested, waiting for the account to be connected.',
+        'Google Calendar, so bookings and the teacher\'s own calendar stay in step: built and tested, waiting for the account to be connected.',
         'Driving times from Google Routes once its key is set; until then the site shows estimates and labels them as estimates.',
         'Payments through Stripe Checkout and email through Resend: built, and switched off until the accounts exist.',
       ],
@@ -216,7 +161,7 @@ export const WORK: WorkItem[] = [
         'No animation JavaScript: motion is native CSS with fallbacks, and accessibility is checked by automated tests.',
       ],
       state:
-        'In preview with Katie: draft words, a sample schedule and a provisional brand. It takes no real bookings or payments yet, and the scheduling features are in review before they reach her preview. The scheduling engine is designed to serve other independent practitioners as well; Katie is the first.',
+        'In preview with the teacher: draft words, a sample schedule and a provisional brand. It takes no real bookings or payments yet, and the scheduling features are in review before they reach the preview.',
     },
   },
   {
@@ -224,7 +169,7 @@ export const WORK: WorkItem[] = [
     name: 'AI Company OS',
     label: 'System we operate',
     tier: 'B',
-    line: 'The operating layer we run MAS-AI on: several AI coding agents sharing one memory, computed routing and deterministic checks.',
+    line: 'An internal system for our own coding work: several AI coding agents sharing one memory, computed routing and deterministic checks.',
     proves: ['automation', 'security'],
     caseStudy: {
       problem:
@@ -240,7 +185,7 @@ export const WORK: WorkItem[] = [
         'Handoff packets that carry the problem, evidence and proposal between agents, never raw transcripts.',
       ],
       engineering: ['Python tooling, hooks into each assistant, scheduled jobs and ledgers for every verdict.'],
-      state: 'Internal, used every day. It is how a founder-led company runs research, engineering and review in parallel. This website was planned through it: two independent AI reviewers critiqued the plan before any code was written.',
+      state: 'Internal, used every day. This website was planned through it: two independent AI reviewers critiqued the plan before any code was written.',
     },
   },
   {
@@ -272,12 +217,9 @@ export const WORK: WorkItem[] = [
       ],
       connected: ['Standard HTTP message signatures (RFC 9421) in Python and TypeScript.'],
       engineering: ['Python and TypeScript monorepo.'],
-      state: 'Pre-alpha research. The Mission Lab demo is public; the code is not yet released.',
+      state: 'Pre-alpha research. The demo is offline for now, and the code is not yet released.',
     },
-    links: [
-      { label: 'kya.mas-ai.co', href: 'https://kya.mas-ai.co' },
-      { label: 'Mission Lab demo', href: 'https://kya-mission-lab-szw3mq5rma-nn.a.run.app/console/' },
-    ],
+    links: [],
     image: {
       src: '/work/kya-mission-lab-1600.webp',
       srcSmall: '/work/kya-mission-lab-960.webp',

@@ -10,7 +10,7 @@
   font-size: var(--step-4);
   max-width: 26ch;
 }
-.answer-head .page-head { padding-block: clamp(2rem, 1.5rem + 3vw, 4rem) clamp(2rem, 1.5rem + 2.5vw, 3.5rem); }
+.answer-head .page-head { padding-block: calc(var(--header-h) + clamp(2rem, 1.5rem + 3vw, 4rem)) clamp(2rem, 1.5rem + 2.5vw, 3.5rem); }
 
 .answer { padding-block: clamp(2.5rem, 2rem + 3vw, 5rem); }
 .answer__layout { display: grid; gap: var(--space-7); }
@@ -58,9 +58,7 @@
 }
 .answer-steps li::before {
   content: counter(step, decimal-leading-zero);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-size: var(--step--1);
   color: var(--gold);
   min-width: 1.75rem;
 }
@@ -99,7 +97,6 @@
 .answer-faq__item summary::after {
   content: '+';
   flex: none;
-  font-family: var(--font-mono);
   color: var(--gold);
   font-size: 1.25rem;
   line-height: 1;

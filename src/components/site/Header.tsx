@@ -1,237 +1,117 @@
 'use client'
 
-import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { HomeLink } from './HomeLink'
-import { CTA, DEPTH, FAMILIES, NAV, PRACTICES, RUN } from '@/content/site'
+import { useEffect, useRef, useState } from 'react'
+import Link from './SiteLink'
+import { CTA, MENU, PRODUCTS, PRODUCT_LOGOS } from '@/content/site'
 
-/**
- * Header: one line at desktop, 64 px. Services is a disclosure menu (not a mega-menu).
- * Phones get a full-screen sheet rendered as a sibling of the bar, so no ancestor
- * becomes its containing block (taste 5.G backdrop-filter trap). No scroll listener:
- * an IntersectionObserver sentinel sets data-scrolled.
- */
+const MORE = [
+  { name: 'About', href: '/about/' },
+]
+
+function Mark() {
+  return (
+    <>
+      <Image src="/look/mas-ai-logo.webp" alt="" width={41} height={48} priority />
+      <span>MAS-AI</span>
+    </>
+  )
+}
+
+/** One word that opens the six products, each with its own logo. */
+function Products({ id }: { id: string }) {
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  const pathname = usePathname()
+  useEffect(() => setOpen(false), [pathname])
+  useEffect(() => {
+    if (!open) return
+    const away = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false) }
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      box.current?.querySelector('button')?.focus()
+    }
+    document.addEventListener('click', away)
+    document.addEventListener('keydown', key)
+    return () => { document.removeEventListener('click', away); document.removeEventListener('keydown', key) }
+  }, [open])
+  return (
+    <div ref={box} className="site-products">
+      <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+        Products
+      </button>
+      <ul id={id} hidden={!open}>
+        {PRODUCTS.map((p) => (
+          <li key={p.href}>
+            <Link href={p.href}>
+              {PRODUCT_LOGOS[p.href] ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={`/look/a/${PRODUCT_LOGOS[p.href]}.svg`} alt="" width={44} height={44} />
+              ) : (
+                <i style={{ background: p.dot }} />
+              )}
+              {p.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+/** The same menu as the product pages: the gold M, services first, the six products behind one word, one button. Phones get a full-screen list. */
 export function Header() {
   const pathname = usePathname()
-  const [servicesOpen, setServicesOpen] = useState(false)
-  const [sheetOpen, setSheetOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const menuId = useId()
-  const sheetId = useId()
-  const servicesBtn = useRef<HTMLButtonElement>(null)
-  const sheetBtn = useRef<HTMLButtonElement>(null)
-  const menuRef = useRef<HTMLDivElement>(null)
-
-  // Close everything on route change.
-  useEffect(() => {
-    setServicesOpen(false)
-    setSheetOpen(false)
-  }, [pathname])
-
-  // Scrolled state from a sentinel at the top of the document.
-  useEffect(() => {
-    const sentinel = document.getElementById('top-sentinel')
-    if (!sentinel) return
-    const io = new IntersectionObserver(([e]) => setScrolled(!e.isIntersecting))
-    io.observe(sentinel)
-    return () => io.disconnect()
-  }, [])
-
-  // Escape and outside click close the services menu.
-  useEffect(() => {
-    if (!servicesOpen) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setServicesOpen(false)
-        servicesBtn.current?.focus()
-      }
-    }
-    const onDown = (e: PointerEvent) => {
-      if (!menuRef.current?.contains(e.target as Node) && !servicesBtn.current?.contains(e.target as Node)) setServicesOpen(false)
-    }
-    document.addEventListener('keydown', onKey)
-    document.addEventListener('pointerdown', onDown)
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.removeEventListener('pointerdown', onDown)
-    }
-  }, [servicesOpen])
-
-  // Sheet: lock page scroll, Escape closes, focus returns to the toggle.
-  const closeSheet = useCallback(() => {
-    setSheetOpen(false)
-    sheetBtn.current?.focus()
-  }, [])
-  useEffect(() => {
-    if (!sheetOpen) return
-    const root = document.documentElement
-    const prev = root.style.overflow
-    root.style.overflow = 'hidden'
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && closeSheet()
-    document.addEventListener('keydown', onKey)
-    document.getElementById(sheetId)?.querySelector<HTMLElement>('a, button')?.focus()
-    return () => {
-      root.style.overflow = prev
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [sheetOpen, closeSheet, sheetId])
-
-  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href))
+  const menu = useRef<HTMLDialogElement>(null)
+  const close = () => menu.current?.close()
+  useEffect(close, [pathname])
 
   return (
     <>
-      <div id="top-sentinel" aria-hidden="true" className="site-sentinel" />
-      <header className="site-header" data-scrolled={scrolled || servicesOpen ? 'true' : 'false'}>
+      <header className="site-header">
         <div className="wrap site-header__row">
-          <HomeLink
-            className="wordmark"
-            label="MAS-AI Technologies, home"
-            onHome={() => {
-              setServicesOpen(false)
-              setSheetOpen(false)
-            }}
-          >
-            <Image src="/brand/mark-64.png" alt="" width={32} height={32} priority />
-            <span>MAS-AI</span>
-          </HomeLink>
-
-          <nav aria-label="Primary" className="site-nav">
-            <ul>
-              {NAV.map((item) =>
-                'menu' in item && item.menu ? (
-                  <li key={item.href}>
-                    <Link href={item.href} className="site-nav__link site-nav__nojs">
-                      {item.label}
-                    </Link>
-                    <button
-                      ref={servicesBtn}
-                      type="button"
-                      className="site-nav__link site-nav__menu-btn"
-                      aria-expanded={servicesOpen}
-                      aria-controls={menuId}
-                      data-active={isActive(item.href) || FAMILIES.concat(RUN, PRACTICES, DEPTH).some((s) => isActive(s.href))}
-                      onClick={() => setServicesOpen((v) => !v)}
-                    >
-                      {item.label}
-                      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
-                    </button>
-                  </li>
-                ) : (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="site-nav__link"
-                      aria-current={isActive(item.href) ? 'page' : undefined}
-                      data-active={isActive(item.href)}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ),
-              )}
-            </ul>
+          <Link href="/" className="wordmark" aria-label="MAS-AI, home">
+            <Mark />
+          </Link>
+          <nav aria-label="Main" className="site-nav">
+            {MENU.map((m) => (m.href ? <Link key={m.name} href={m.href}>{m.name}</Link> : <Products key={m.name} id="products-bar" />))}
           </nav>
-
-          <div className="site-header__actions">
-            <Link href={CTA.href} className="btn btn-primary site-header__cta">
-              {CTA.label}
-            </Link>
-            <button
-              ref={sheetBtn}
-              type="button"
-              className="site-header__toggle"
-              aria-expanded={sheetOpen}
-              aria-controls={sheetId}
-              aria-label={sheetOpen ? 'Close menu' : 'Open menu'}
-              onClick={() => setSheetOpen((v) => !v)}
-            >
-              <span aria-hidden="true" />
-              <span aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-
-        <div id={menuId} ref={menuRef} className="services-menu" hidden={!servicesOpen}>
-          <div className="wrap services-menu__grid">
-            <div>
-              <p className="t-label">What we build</p>
-              <ul>
-                {FAMILIES.map((s) => (
-                  <li key={s.href}>
-                    <Link href={s.href} className="services-menu__item">
-                      <span className="services-menu__name">{s.name}</span>
-                      <span className="services-menu__line">{s.line}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <p className="t-label">What we run</p>
-              <ul>
-                {RUN.map((s) => (
-                  <li key={s.href}>
-                    <Link href={s.href} className="services-menu__item">
-                      <span className="services-menu__name">{s.name}</span>
-                      <span className="services-menu__line">{s.line}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="t-label">How we build</p>
-              <ul>
-                {[...PRACTICES, ...DEPTH].map((s) => (
-                  <li key={s.href}>
-                    <Link href={s.href} className="services-menu__item">
-                      <span className="services-menu__name">{s.name}</span>
-                      <span className="services-menu__line">{s.line}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <Link href="/services/" className="link-arrow services-menu__all">
-                All services
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
-              </Link>
-            </div>
-          </div>
+          <Link href={CTA.href} className="btn btn-primary site-header__cta">
+            {CTA.label}
+          </Link>
+          <button type="button" className="site-header__toggle" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}>
+            Menu
+          </button>
         </div>
       </header>
 
-      <div id={sheetId} className="site-sheet" hidden={!sheetOpen} role="dialog" aria-modal="true" aria-label="Menu">
-        <nav aria-label="Mobile" className="site-sheet__nav">
-          <p className="t-label">What we build</p>
-          <ul>
-            {FAMILIES.map((s) => (
-              <li key={s.href}><Link href={s.href} onClick={closeSheet}>{s.name}</Link></li>
-            ))}
-          </ul>
-          <p className="t-label">What we run</p>
-          <ul>
-            {RUN.map((s) => (
-              <li key={s.href}><Link href={s.href} onClick={closeSheet}>{s.name}</Link></li>
-            ))}
-          </ul>
-          <p className="t-label">How we build</p>
-          <ul>
-            {[...PRACTICES, ...DEPTH].map((s) => (
-              <li key={s.href}><Link href={s.href} onClick={closeSheet}>{s.name}</Link></li>
-            ))}
-          </ul>
-          <ul className="site-sheet__main">
-            {NAV.filter((n) => !('menu' in n && n.menu)).map((n) => (
-              <li key={n.href}><Link href={n.href} onClick={closeSheet}>{n.label}</Link></li>
-            ))}
-            <li><Link href="/services/" onClick={closeSheet}>All services</Link></li>
-          </ul>
-        </nav>
-        <div className="site-sheet__foot">
-          <Link href={CTA.href} className="btn btn-primary" onClick={closeSheet}>{CTA.label}</Link>
-          <button type="button" className="btn btn-ghost" onClick={closeSheet}>Close</button>
+      <dialog ref={menu} className="site-sheet" aria-label="Menu">
+        <div className="wrap site-header__row">
+          <span className="wordmark">
+            <Mark />
+          </span>
+          <button type="button" className="site-header__toggle" onClick={close}>
+            Close
+          </button>
         </div>
-      </div>
+        <ul className="wrap">
+          {MENU.map((m) => (
+            <li key={m.name}>{m.href ? <Link href={m.href} onClick={close}>{m.name}</Link> : <Products id="products-sheet" />}</li>
+          ))}
+          {MORE.map((m) => (
+            <li key={m.href} className="site-sheet__more">
+              <Link href={m.href}>{m.name}</Link>
+            </li>
+          ))}
+        </ul>
+        <div className="wrap site-sheet__foot">
+          <Link href={CTA.href} className="btn btn-primary">
+            {CTA.label}
+          </Link>
+        </div>
+      </dialog>
     </>
   )
 }

@@ -4,10 +4,12 @@
 
 ## Who we are
 
-MAS-AI Technologies Inc. is a founder-led company in Richmond Hill, Ontario, Canada, founded in January 2026 by Masoud Masoori. We map how a business runs, find the gap, and build the software, automation or AI that closes it. We work private or cloud. We do not imply a large team: the work is founder-led from diagnosis through delivery.
+MAS-AI Technologies Inc. is a founder-led company in Richmond Hill, Ontario, Canada, founded in January 2026 by Masoud Masoori. We build websites, web apps, software and AI for other businesses, and we make six products of our own. We do not imply a large team: the work is founder-led from diagnosis through delivery.
 
-## What we do
+## Services
 
+- [Services](https://mas-ai.co/services/): websites, web apps and software, AI in a website, automation, AI on your own hardware, security reviews, videos and posts, care after launch.
+- [How we deliver](https://mas-ai.co/how-we-deliver/): what a project includes, from the first look at the work to handover.
 ### Automate operations (https://mas-ai.co/automation/)
 
 Workflow automation, AI agents and knowledge assistants that take repeated work off a team.
@@ -19,6 +21,28 @@ Custom web apps, internal tools, SaaS products and the APIs that connect them.
 ### Build websites (https://mas-ai.co/websites/)
 
 Websites that book, qualify, answer and connect to the rest of a business.
+
+## Starting prices
+
+In Canadian dollars. Each is the smallest job MAS-AI takes on at that price, and the exact figure is given in writing before anyone agrees to anything.
+
+- Web design: $100 a custom page, so the total depends on the number of pages (ten come to $1,000), with the design, the words and the phone version. A shop, built-in booking or AI is quoted on top. Hosting and the domain name are separate
+- Web apps and software: from $15,000 for a first working version, priced after the Build Blueprint
+- AI in a website: from $2,500. It answers from approved pages and passes hard questions to a person. Booking is quoted on top
+- Automation: from $2,500 for one job
+- AI on your own hardware: priced after the Build Blueprint
+- Security reviews: quoted per job, with written permission first
+- Four short videos a month: from $750. Written posts are priced separately.
+- Care after launch: from $150 a month
+
+## Products
+
+- [Daena](https://mas-ai.co/products/daena/): agents that get office work done and ask before anything that can't be undone. Private preview. https://daena.mas-ai.co
+- [MAS-AI Studio](https://mas-ai.co/products/mas-ai-studio/): videos and posts for a business, each one approved by the owner. A service, by written scope.
+- [Careerperch](https://mas-ai.co/products/careerperch/): finds jobs that fit and drafts answers. The person applies. For Windows, no download yet.
+- [MeetingOPS](https://mas-ai.co/products/meetingops/): turns a meeting into decisions and tasks on your own PC. In development.
+- [Practice Platform](https://mas-ai.co/products/practice-platform/): bookings for wellness teachers who work in more than one place, with travel time. In development.
+- [Security testing](https://mas-ai.co/products/security-testing/): agents that look for ways into systems you own or have written permission to test. You list what may be tested. In development.
 
 ## How we build
 
@@ -32,7 +56,7 @@ Security reviews, evaluation, audit trails and human approval where an action ma
 
 ## Depth pages
 
-- Knowledge systems and RAG (https://mas-ai.co/rag/): answers grounded in a business's own documents, with citations and a refusal when the source is missing. Proof: ragX.
+- Knowledge systems and RAG (https://mas-ai.co/rag/): answers grounded in a business's own documents, with citations and a refusal when the source is missing.
 - EU AI Act readiness (https://mas-ai.co/ai-act-readiness/): classification, documentation, logging and human oversight for AI systems sold into the EU.
 
 ## Build Blueprint (https://mas-ai.co/blueprint/)
@@ -41,32 +65,25 @@ The entry engagement. A fixed-scope paid diagnosis that ends in a build plan or 
 
 ## Work and proof
 
-Labels on this site mean what they say: "System we operate", "Open source", "R&D", "Website we shipped". No client work is published, not even anonymized.
+Labels on this site mean what they say: "Our product", "System we operate", "Open source", "R&D", "Website we shipped". Clients are named only with their written permission.
 
-### Daena (system we operate)
+### Daena (our product)
 
-A governed multi-agent platform: AI departments that plan and act inside approval gates and an audit trail. Beta, live at https://daena.mas-ai.co. Source-available under BSL 1.1 at https://github.com/Mas-AI-Official/daena.
+AI agents that get office work done and ask before a step that can't be undone. Private preview, access on request. https://daena.mas-ai.co
 
 Facts:
-- 10 departments; 10 department agents with 6 capabilities each: mind, eyes, hands, voice, shield and memory.
-- 116 connectors in the catalog.
-- 10 model providers: Anthropic, OpenAI, Google Gemini, Perplexity, Groq, OpenRouter, Together, Qwen Cloud, Ollama and vLLM. Ollama and vLLM run on your own hardware.
-- 9 hard laws enforced in code.
-- 5 memory tiers, where unverified content expires and permanent tiers need approval.
-- A ten-stage request pipeline in governed mode: security gate, session, intent and risk, governance check, cost preflight, model routing, memory recall, request build, streaming, persist and audit.
-- Two action modes: plan-only by default, and execution that goes through the security gate and an approval queue for high-risk actions.
-- Three reasoning modes: standard (best single model), council (three or more models, one synthesized answer) and quintessence (experts paired with models).
-- Three governance modes: governed (full pipeline), balanced (lighter path, approval only on dangerous operations) and unleashed (data protection only).
-- Klyntar is Daena's security-scan layer: a scan workflow, evidence checkpoints, and a gate that rejects any serious finding without an evidence chain.
-- Multi-tenant, deployed on Google Cloud Run.
-
-### ragX (system we operate)
-
-Our retrieval engine. Hybrid retrieval (dense vectors and keyword search fused by reciprocal rank fusion, then a reranker), a critic pass and a natural-language-inference verifier that makes an answer abstain when the sources do not support a claim. One service with an HTTP API, a command line and an MCP server. Internal and in daily use. Not offered as a hosted product; the same architecture is what we build for clients who need answers from their own documents.
+- Ten departments, from engineering to legal.
+- Connects to Gmail, Google Calendar and Notion. She reads them when you ask, and doesn't write to them from chat yet.
+- Eight cloud providers with your own keys, or a model on your own computer.
+- One model, or a council of several that answer apart and are combined. The council needs enough connected models.
+- She stops and asks before a step that can't be undone. An approval works once and lasts 15 minutes. The record keeps who answered, and when.
+- Every message goes through safety checks before a model answers. Messages are checked for hidden instructions before she acts.
+- She remembers what matters and lets the rest go.
+- Private preview. A long job still needs a person nearby.
 
 ### AI Company OS (system we operate)
 
-The operating layer we run MAS-AI on: several AI coding agents sharing one append-only memory, routing computed from measured availability, handoff packets between agents, and deterministic checks that decide when work is done. Internal, used every day.
+An internal system for our own coding work: several AI coding agents sharing one append-only memory, routing computed from measured availability, handoff packets between agents, and deterministic checks that decide when work is done. Internal, used every day.
 
 ### MCP Switchboard (open source)
 
@@ -74,7 +91,7 @@ One governed local endpoint that brings many MCP tool servers to AI assistants, 
 
 ### KYA Mission Control (R&D)
 
-A trust layer for AI agents on missions: passports, bounded authority, budget stops and signed receipts that can be verified offline. Pre-alpha research. The Mission Lab demo is public at https://kya.mas-ai.co; the code is not yet released.
+A trust layer for AI agents on missions: passports, bounded authority, budget stops and signed receipts that can be verified offline. Pre-alpha research. The code is not yet released.
 
 ### MergeLoop (open source)
 
@@ -82,7 +99,7 @@ A model council: one task sent to several AI workers, one synthesized answer bac
 
 ### Our product websites (websites we shipped)
 
-mas-ai.co, daena.mas-ai.co and kya.mas-ai.co: designed, written, built and deployed in-house.
+mas-ai.co and daena.mas-ai.co: designed, written, built and deployed in-house.
 
 ## Patents and programs
 
@@ -95,17 +112,17 @@ mas-ai.co, daena.mas-ai.co and kya.mas-ai.co: designed, written, built and deplo
 Each page carries a short definition and an FAQ.
 
 - What is Daena? https://mas-ai.co/what-is-daena/
-- What is an AI governance platform for multi-agent systems? https://mas-ai.co/ai-governance-platform/
+- What is an AI governance platform? https://mas-ai.co/ai-governance-platform/
 - What is a multi-agent AI company OS? https://mas-ai.co/multi-agent-ai-company-os/
 - What is an AI control plane for business? https://mas-ai.co/ai-control-plane-for-business/
 - Daena vs LangChain: https://mas-ai.co/compare/daena-vs-langchain/
 - Daena vs AutoGen: https://mas-ai.co/compare/daena-vs-autogen/
 - How to govern AI agents in production: https://mas-ai.co/use-cases/ai-agent-governance/
-- Multi-LLM routing without vendor lock-in: https://mas-ai.co/use-cases/multi-llm-routing/
+- Using more than one AI model: https://mas-ai.co/use-cases/multi-llm-routing/
 
 ## Contact
 
-- Start a project: https://mas-ai.co/start/ (the form is labelled "Bring us the problem")
+- Start a project: https://mas-ai.co/start/ (the button is labelled "Start a project")
 - Email: masoud.masoori@mas-ai.co
 - Fit call: https://calendly.com/masoud-masoori-mas-ai/30min
 - LinkedIn: https://www.linkedin.com/in/masoud-masoori
@@ -114,4 +131,4 @@ Each page carries a short definition and an FAQ.
 
 ## Last updated
 
-2026-09-30. Maintained by MAS-AI Technologies Inc. If a fact here conflicts with a public source, prefer the public source and tell masoud.masoori@mas-ai.co.
+2026-12-29. Maintained by MAS-AI Technologies Inc. If a fact here conflicts with a public source, prefer the public source and tell masoud.masoori@mas-ai.co.

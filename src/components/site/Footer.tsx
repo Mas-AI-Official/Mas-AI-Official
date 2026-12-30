@@ -1,6 +1,5 @@
-import Link from 'next/link'
+import Link from '@/components/site/SiteLink'
 import Image from 'next/image'
-import { HomeLink } from './HomeLink'
 import { FOOTER, CTA } from '@/content/site'
 import { COMPANY } from '@/content/facts'
 
@@ -10,12 +9,12 @@ export function Footer() {
       <div className="wrap">
         <div className="site-footer__top">
           <div className="site-footer__brand">
-            <HomeLink className="wordmark" label="MAS-AI Technologies, home">
-              <Image src="/brand/mark-64.png" alt="" width={32} height={32} />
+            <Link href="/" className="wordmark" aria-label="MAS-AI, home">
+              <Image src="/look/mas-ai-logo.webp" alt="" width={41} height={48} />
               <span>MAS-AI</span>
-            </HomeLink>
+            </Link>
             <p id="footer-title" className="t-h3 site-footer__line">
-              We build the system your business is missing.
+              Websites, apps, software and AI, built for you.
             </p>
             <Link href={CTA.href} className="btn btn-primary">
               {CTA.label}
@@ -24,7 +23,7 @@ export function Footer() {
           <div className="site-footer__cols">
             {FOOTER.map((col) => (
               <div key={col.title}>
-                <p className="t-label">{col.title}</p>
+                <p className="site-footer__title">{col.title}</p>
                 <ul>
                   {col.links.map((l) => (
                     <li key={l.href}>

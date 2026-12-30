@@ -1,18 +1,19 @@
 /* Shared inner-page primitives: PageHead, CtaBand, prose blocks, lists. Owned by the lead; agents compose. */
 
-.page-head { padding-block: clamp(2.5rem, 2rem + 3vw, 5rem) clamp(2.5rem, 2rem + 3vw, 4.5rem); border-bottom: 1px solid var(--line); }
+.page-head { padding-block: calc(var(--header-h) + clamp(2.5rem, 2rem + 3vw, 5rem)) clamp(2.5rem, 2rem + 3vw, 4.5rem); background: radial-gradient(62% 90% at 50% 46%, #202b8a 0, #141c5c 48%, #0b1030 100%); }
 .page-head__inner { display: grid; gap: var(--space-5); justify-items: start; }
-.page-head__title { max-width: 18ch; font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem); }
+.page-head__title { max-width: 18ch; font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3.75rem); }
 .page-head__lead { max-width: 56ch; }
 .page-head__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
 
-.crumbs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-3); }
+.crumbs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: var(--step--1); color: var(--text-3); }
 .crumbs li + li::before { content: '/'; margin-right: var(--space-2); color: var(--line-ui); }
-.crumbs a { color: var(--text-2); }
+.crumbs a { color: var(--text-2); display: inline-block; padding-block: 4px; }
 .crumbs a:hover { color: var(--text); }
 .crumbs [aria-current] { color: var(--text-3); }
 
-.cta-band { background: linear-gradient(180deg, transparent, var(--gold-wash)); }
+.cta-band { background: radial-gradient(62% 120% at 50% 46%, #202b8a 0, #141c5c 48%, #0b1030 100%); }
+.section.cta-band { border-top: 0; }
 .cta-band__inner { display: grid; gap: var(--space-5); justify-items: start; }
 .cta-band__inner .t-h2 { max-width: 18ch; }
 

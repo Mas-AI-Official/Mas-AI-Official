@@ -1,9 +1,9 @@
-import Link from 'next/link'
+import Link from '@/components/site/SiteLink'
 import { ArrowRight } from 'lucide-react'
 import { CTA } from '@/content/site'
 
 /** Closing call to action for inner pages. One contact-intent label site-wide. */
-export function CtaBand({ title = 'Bring us the bottleneck.', line }: { title?: string; line?: string }) {
+export function CtaBand({ title = 'What should we build for you?', line }: { title?: string; line?: string }) {
   return (
     <section className="section cta-band" aria-labelledby="cta-band-title">
       <div className="wrap cta-band__inner">

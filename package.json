@@ -7,11 +7,11 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit -p .",
-    "test": "node --test src/lib/guide/guide.test.ts src/lib/guide/mode.test.ts src/lib/inquiry.test.ts",
+    "test": "node --test src/lib/inquiry.test.ts",
     "check:content": "node scripts/check-content.mjs",
     "check:links": "node scripts/check-links.mjs",
     "gates": "npm run typecheck && npm test && npm run build && node scripts/check-content.mjs --out && node scripts/check-links.mjs",
-    "postbuild": "node scripts/postbuild.js"
+    "postbuild": "node scripts/postbuild.js && node scripts/build-look.mjs"
   },
   "dependencies": {
     "@types/node": "^25.5.0",

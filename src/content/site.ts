@@ -3,10 +3,39 @@
  * One label per intent across the whole site (taste 4.5): contact intent = CTA.label.
  */
 
-import { GROWTH } from './growth'
+/**
+ * The six products, for the menu and the footer of the pages Next builds. Their own pages, words and colours live in
+ * public/look/products.js; scripts/build-look.mjs stops the build when a name or address here differs from that file.
+ */
+export const PRODUCTS = [
+  { name: 'Daena', short: 'Daena', href: '/products/daena/', dot: '#705cff' },
+  { name: 'MAS-AI Studio', short: 'Studio', href: '/products/mas-ai-studio/', dot: '#ff5428' },
+  { name: 'Careerperch', short: 'Careerperch', href: '/products/careerperch/', dot: '#ffce2e' },
+  { name: 'MeetingOPS', short: 'MeetingOPS', href: '/products/meetingops/', dot: '#20e8d6' },
+  { name: 'Practice Platform', short: 'Practice', href: '/products/practice-platform/', dot: '#c892ff' },
+  { name: 'Security testing', short: 'Security', href: '/products/security-testing/', dot: '#1cd684' },
+] as const
+
+/** Each product's own logo, by page address: the start of the file name in public/look/a/. A product without one shows its coloured dot. */
+export const PRODUCT_LOGOS: Record<string, string> = {
+  '/products/daena/': 'logo-daena',
+  '/products/mas-ai-studio/': 'logo-studio',
+  '/products/careerperch/': 'logo-career',
+  '/products/meetingops/': 'logo-meeting',
+  '/products/practice-platform/': 'logo-practice',
+}
+
+/** The menu, services first. The six products sit behind one word. `products` marks their place. */
+export const MENU = [
+  { name: 'Services', href: '/services/' },
+  { name: 'Web design', href: '/#websites' },
+  { name: 'Our work', href: '/#built' },
+  { name: 'Products', href: null },
+  { name: 'Prices', href: '/#prices' },
+] as const
 
 export const CTA = {
-  label: 'Bring us a bottleneck',
+  label: 'Start a project',
   href: '/start/',
 } as const
 
@@ -37,18 +66,8 @@ export const FAMILIES: ServiceLink[] = [
   {
     slug: 'websites',
     href: '/websites/',
-    name: 'Build websites',
+    name: 'Web design',
     line: 'Websites that book, qualify, answer and connect to the rest of your business.',
-  },
-]
-
-/** What we run after the build. One managed service today; name, path and line come from content/growth.ts. */
-export const RUN: ServiceLink[] = [
-  {
-    slug: 'growth',
-    href: GROWTH.path,
-    name: GROWTH.name,
-    line: `${GROWTH.line}.`,
   },
 ]
 
@@ -84,36 +103,24 @@ export const DEPTH: ServiceLink[] = [
   },
 ]
 
-export const NAV = [
-  { label: 'Services', href: '/services/', menu: true },
-  { label: 'Work', href: '/work/' },
-  { label: 'Daena', href: '/what-is-daena/' },
-  { label: 'Company', href: '/company/' },
-] as const
-
 export const FOOTER = [
   {
     title: 'Services',
-    links: [...FAMILIES, ...RUN, ...PRACTICES, ...DEPTH].map((s) => ({ label: s.name, href: s.href })),
-  },
-  {
-    title: 'Work',
     links: [
-      { label: 'All work', href: '/work/' },
-      { label: 'Daena', href: '/work/daena/' },
-      { label: 'ragX', href: '/work/ragx/' },
-      { label: 'MCP Switchboard', href: '/work/mcp-switchboard/' },
+      { label: 'All services', href: '/services/' },
+      { label: 'How we deliver', href: '/how-we-deliver/' },
+      ...[...FAMILIES, ...PRACTICES, ...DEPTH].map((s) => ({ label: s.name, href: s.href })),
     ],
   },
   {
-    title: 'Daena',
+    title: 'More on Daena',
     links: [
       { label: 'What is Daena', href: '/what-is-daena/' },
       { label: 'AI governance platform', href: '/ai-governance-platform/' },
       { label: 'AI control plane', href: '/ai-control-plane-for-business/' },
       { label: 'Multi-agent company OS', href: '/multi-agent-ai-company-os/' },
       { label: 'Governing AI agents', href: '/use-cases/ai-agent-governance/' },
-      { label: 'Multi-LLM routing', href: '/use-cases/multi-llm-routing/' },
+      { label: 'More than one AI model', href: '/use-cases/multi-llm-routing/' },
       { label: 'Daena vs LangChain', href: '/compare/daena-vs-langchain/' },
       { label: 'Daena vs AutoGen', href: '/compare/daena-vs-autogen/' },
     ],
@@ -121,10 +128,12 @@ export const FOOTER = [
   {
     title: 'Company',
     links: [
-      { label: 'About', href: '/company/' },
+      { label: 'About', href: '/about/' },
+      { label: 'Company details', href: '/company/' },
+      { label: 'Our work', href: '/work/' },
       { label: 'Build Blueprint', href: '/blueprint/' },
       { label: CTA.label, href: CTA.href },
       { label: 'Privacy', href: '/privacy/' },
     ],
   },
-] as const
+]

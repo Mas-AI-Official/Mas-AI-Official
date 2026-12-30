@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/site/SiteLink'
 import Image from 'next/image'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { workFor, type WorkItem } from '@/content/work'
@@ -27,7 +27,7 @@ function Go({ w }: { w: WorkItem }) {
   )
 }
 
-/** Proof from work.ts: the first item leads, the rest follow as rows. No client work is ever shown. */
+/** Proof from work.ts: the first item leads, the rest follow as rows. No client is named without written permission. */
 export function Proof({ content: c }: { content: ServiceContent }) {
   const order = c.proof.order ?? []
   const rank = (w: WorkItem) => {

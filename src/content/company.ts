@@ -44,7 +44,7 @@ export const COMPANY_PAGE = {
       { term: 'Founder', value: `${COMPANY.founder.name} scopes and builds every engagement. He builds AI agent, retrieval and automation systems; his earlier career was in IT support, quality assurance and technician roles.` },
       { term: 'Study', value: 'Artificial intelligence, in the Artificial Intelligence graduate certificate program at Seneca College, 2025.' },
       { term: 'How', value: 'The founder works with AI coding and review assistants and reviews their work. Projects are built with automated tests and checks.' },
-      { term: 'Public work', value: 'Daena, a governed multi-agent AI platform (source-available under the Business Source License 1.1), and MCP Switchboard and MergeLoop (open source, Apache 2.0).' },
+      { term: 'Public work', value: 'MCP Switchboard and MergeLoop, both open source under Apache 2.0.' },
     ],
   },
   principles: COMPANY_SECTION.principles,
@@ -59,15 +59,15 @@ export const COMPANY_PAGE = {
     },
     {
       name: 'Audit logs',
-      line: 'Automated actions leave a record of what was done, when, and on whose authority.',
+      line: 'We build in a record of what was done, when, and on whose authority.',
     },
     {
       name: 'Human approval',
-      line: 'A person approves any action that cannot be undone.',
+      line: 'We build in a stop, so a person approves the steps you name before they run.',
     },
     {
       name: 'Secrets in a vault',
-      line: 'Keys and passwords live in a vault. They are never written into code or shared documents.',
+      line: 'We keep keys and passwords in a vault, out of code and shared documents.',
     },
     {
       name: 'Documented handover',

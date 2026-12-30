@@ -1,4 +1,4 @@
-/* Capabilities (living system per capability), selected work, the closing act, service page heads. */
+/* Capabilities (living system per capability) and service page heads. */
 
 .system-scene { display: block; width: 100%; aspect-ratio: 1000 / 620; }
 
@@ -40,7 +40,6 @@ html.js .caps__step[data-active='true'] .caps__num { color: var(--gold); }
   font-size: var(--step-1);
   font-weight: 600;
   line-height: 1.25;
-  font-variation-settings: 'wdth' var(--wdth-tight);
   color: var(--text-2);
 }
 html.js .caps__step[data-active='true'] .caps__name { color: var(--text); }
@@ -126,62 +125,6 @@ html:not(.js) .caps__progress { display: none; }
   .caps__line { font-size: var(--step--1); }
   .caps__stack { display: none; }
   .caps__steps { padding-bottom: 12svh; }
-}
-
-/* Selected work: problem first, one row each, the whole row is the link. */
-.sw__head { display: grid; gap: var(--space-4); max-width: 46rem; margin-bottom: var(--space-7); }
-.sw__list { list-style: none; margin: 0 0 var(--space-6); padding: 0; border-top: 1px solid var(--line); }
-.sw__item { position: relative; display: grid; gap: var(--space-3); padding: var(--space-6) 0; border-bottom: 1px solid var(--line); }
-.sw__meta { font-size: var(--step--1); color: var(--text-3); }
-.sw__body { display: grid; gap: var(--space-3); }
-.sw__problem { font-size: var(--step-1); line-height: 1.45; color: var(--text); max-width: 50ch; }
-.sw__link { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-ui) var(--ease); }
-.sw__link::after { content: ''; position: absolute; inset: 0; }
-.sw__link:focus-visible { outline: none; }
-.sw__item:has(.sw__link:focus-visible) { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
-.sw__arrow { width: 1.25rem; height: 1.25rem; color: var(--text-3); transition: transform var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease); }
-@media (hover: hover) and (pointer: fine) {
-  .sw__item:hover .sw__arrow { color: var(--gold); transform: translateX(4px); }
-  .sw__item:hover .sw__link { text-decoration-color: var(--line-ui); }
-}
-@media (min-width: 900px) {
-  .sw__item { grid-template-columns: 13rem minmax(0, 1fr) 2rem; gap: var(--space-6); align-items: start; }
-  .sw__meta { padding-top: 0.35rem; }
-  .sw__arrow { margin-top: 0.35rem; }
-}
-
-/* The closing act: signals from the story route into one system. --p (0..1) is scroll progress. */
-.closing { padding-block: clamp(5rem, 4rem + 7vw, 9.5rem); }
-.closing__inner { display: grid; gap: var(--space-7); justify-items: center; text-align: center; }
-.closing__svg { width: 100%; max-width: 1000px; height: auto; overflow: visible; --p: 1; }
-html.js .closing__svg { --p: 0; }
-/* Offsets in px (a user unit, scaled by pathLength like a plain number): Firefox drops a unitless calc() here and
-   computes 0, which showed every line already drawn. */
-.closing__path { fill: none; stroke: var(--line-2); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: calc((1 - var(--p)) * 1px); }
-.closing__end {
-  fill: none;
-  stroke: var(--gold);
-  stroke-width: 2;
-  stroke-dasharray: 1;
-  stroke-dashoffset: calc((1 - clamp(0, (var(--p) - 0.45) * 3, 1)) * 1px);
-}
-.closing__label { font-family: var(--font-mono); font-size: 13px; fill: var(--text-3); opacity: clamp(0, var(--p) * 3, 1); }
-/* The system arrives as the lines reach it, well before the drawing is fully in view. */
-.closing__core { fill: var(--panel); stroke: var(--gold); stroke-width: 1.5; opacity: clamp(0, (var(--p) - 0.5) * 4, 1); }
-.closing__mark { opacity: clamp(0, (var(--p) - 0.55) * 4, 1); }
-.closing__copy { display: grid; gap: var(--space-5); justify-items: center; max-width: 40rem; }
-.closing__title { max-width: 14ch; }
-.closing__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }
-/* Phones: the 1000-unit drawing renders at about a third of its size, so strokes and labels are drawn in proportion
-   (a 1.5 stroke was half a pixel and the sources were hidden, so lines arrived from nowhere). Labels render ~11.5 px. */
-@media (max-width: 600px) {
-  .closing__label { font-size: 32px; }
-  .closing__path { stroke-width: 4; }
-  .closing__end { stroke-width: 5; }
-  .closing__core { stroke-width: 4; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html.js .closing__svg { --p: 1; }
 }
 
 /* Service page heads: the heading beside the operation drawn in that service's shape. */
