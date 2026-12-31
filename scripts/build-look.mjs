@@ -138,7 +138,7 @@ function ownPage(p) {
   copy('')
   const h = readFileSync(join(from, 'index.html'), 'utf8'), tag = (re) => h.match(re)?.[0] || ''
   if (/noindex/i.test(tag(/<meta[^>]*name="robots"[^>]*>/i))) stop('still asks search engines to stay away (noindex)')
-  if (/draft/i.test(tag(/<title>[^<]*/i))) stop('still says draft in its title')
+  if (/\bdraft\b/i.test(tag(/<title>[^<]*/i))) stop('still says draft in its title')
   if (!tag(/<link[^>]*rel="canonical"[^>]*>/i).includes(`"${SITE}${path}"`)) stop(`needs <link rel="canonical" href="${SITE}${path}">`)
   if (!/<a\b[^>]*href="(\/|https:\/\/mas-ai\.co\/?)"/.test(h)) stop('has no link back to the MAS-AI home page')
   // Everything it loads comes from our own site, as the privacy notice says, and is there.
@@ -192,6 +192,7 @@ function page(p) {
     h = need(h, '<div id="products"></div>', `<div id="products">${T.sections()}</div>`)
   } else {
     h = need(h, '<div id="home">', '<div id="home" hidden>')
+    h = h.replace(/<h1( data-daena-clear)>([^<]*)<\/h1>/, '<p class="h1"$1>$2</p>') // the hidden home page's heading. site.js turns it back when the visitor goes home
     h = need(h, '<div id="pp" hidden></div>', `<div id="pp" style="--c:${p.ink};--g:${p.glow}">${T.pageHTML(p, foot)}</div>`)
     h = h.replace('class="lock" slot="brand" href="#top"', 'class="lock" slot="brand" href="/"').replace('id="see" href="#services"', 'id="see" href="/#services"').replace(/<a class="skip" href="#[^"]*">[^<]*<\/a>/, '<a class="skip" href="#pp">Skip to the page</a>')
   }

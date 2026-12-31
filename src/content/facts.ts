@@ -84,32 +84,28 @@ export const OFFER = {
 } as const
 
 export type Patent = {
-  number: string
   title: string
   kind: string
   filed: string
   publish: boolean
   source: string
-  note?: string
 }
 
+/** The site says that these were filed, and when. No number and no status. */
 export const PATENTS: Patent[] = [
   {
-    number: '64/020,421',
     title: 'Neural-Backed Memory Fabric (NBMF)',
     kind: 'US provisional patent application',
     filed: '2026-03-29',
     publish: true,
-    source: 'USPTO payment receipt PDF, D:/Ideas/Daena/patent/final - NBMF-EDNA-TLM',
+    source: 'masoud, Dec 30, 2026; his filing records',
   },
   {
-    number: '63/877,082',
     title: 'PhiLattice agent topology',
     kind: 'US provisional patent application',
     filed: '2025-09-06',
-    publish: false,
-    source: 'D:/Ideas/legal Patent/01_Priority_Evidence/PRIORITY_DATES_SUMMARY.md',
-    note: 'Twelve-month conversion deadline 2026-09-08. No non-provisional or PCT filing evidence found on 2026-09-30. Hidden until the owner or counsel confirms status.',
+    publish: true,
+    source: 'masoud, Dec 30, 2026; his filing records',
   },
 ]
 

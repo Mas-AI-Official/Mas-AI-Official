@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<title>Video · MAS-AI Studio</title>
+<link rel="canonical" href="https://mas-ai.co/products/mas-ai-studio/video.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_CA">
+<meta property="og:site_name" content="MAS-AI">
+<meta property="og:url" content="https://mas-ai.co/products/mas-ai-studio/video.html">
+<meta property="og:title" content="Video · MAS-AI Studio">
+<meta property="og:description" content="Send MAS-AI Studio a script and get a finished upright video with pictures, voice, sound and captions.">
+<meta property="og:image" content="https://mas-ai.co/products/mas-ai-studio/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Send MAS-AI Studio a script and get a finished upright video with pictures, voice, sound and captions.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body data-page="video">
+<a class="skip" href="#start">Skip to the price</a>
+
+<mas-menu site="studio" class="light">
+  <a slot="brand" class="brand" href="index.html" aria-label="MAS-AI Studio, home page"><img src="img/studio-logo.svg" alt="" width="224" height="48"></a>
+  <a slot="own" href="#lines">A picture for every line</a>
+  <a slot="own" href="#checks">What we check</a>
+  <a slot="own" href="#either">With you or without you</a>
+  <a slot="own" href="#start">Price</a>
+  <a slot="own" href="index.html">MAS-AI Studio home</a>
+  <a slot="go" href="https://mas-ai.co/start/?need=growth-content">Get a written price</a>
+</mas-menu>
+<script src="menu/mas-menu.js" defer></script>
+
+<main>
+<section class="p-hero wrap" id="top">
+  <div><h1 data-daena-clear>Send us a script, get a finished video.</h1>
+  <p class="tag works">Works today</p>
+  <p>You write what you want to say. We make the video, with pictures, voice, sound and captions, and check it before you see it.</p>
+  <a class="btn" href="https://mas-ai.co/start/?need=growth-content">Get a written price</a></div>
+  <div class="p-film" data-daena-clear role="img" aria-label="Five tiles, each with one line of a script, turn over one after the other and show the finished picture for that line."><picture><source media="(max-width:900px)" srcset="film/video-phone.webp"><img src="film/video-wide.webp" alt=""></picture><video data-film="video" muted playsinline preload="none" aria-hidden="true"></video><canvas class="floor" aria-hidden="true"></canvas></div>
+</section>
+
+<i class="near" id="lines-near" data-daena-clear></i>
+<section class="lines" id="lines" data-enter="ground">
+  <div class="wrap lines-in">
+    <div><h2 data-daena-clear>Every line gets its own picture.</h2><p class="lead2">Press any line to jump to it.</p>
+      <ol id="script" data-daena-clear></ol>
+      <p class="fine">This sample’s company is made up, and we made the ad with AI. It has sounds and captions, and no voice.</p></div>
+    <div class="player" data-daena-clear><img class="pic" src="img/sample-video-poster.webp" alt=""><video id="vid" muted playsinline preload="none" aria-label="Sample video, 14 seconds, for a made-up heating company. There is no voice, and the words on the screen say: A furnace price over the phone is a guess. So we measure your house first. You get one price, in writing. And nothing starts until you say yes. Book a visit today. The pictures are small models: a phone whose price keeps changing, a house and a tape measure, a quote being signed, a furnace that lights when a Yes button is pressed, and a van at the house. The last one adds a made-up phone number."></video>
+      <button class="snd" type="button" id="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sound on</span></button></div>
+  </div>
+</section>
+
+<i class="near" id="checks-near" data-daena-clear></i>
+<section class="fault wrap" id="checks">
+  <div class="fault-pic" data-enter="show" data-daena-clear><img id="f-img" src="img/big-2.webp" alt="One picture from the sample video" width="540" height="960"><p id="f-cap"></p></div>
+  <div data-enter="words"><h2 data-daena-clear>We check it before your customers see it.</h2><p class="tag works">Works today</p>
+    <p class="lead2">Break the video and see if it gets through.</p>
+    <div class="faults" id="faults" role="group" aria-label="Mistakes to try"></div>
+    <p class="res" data-daena-clear aria-live="polite"><b id="f-word"></b><span id="f-why"></span></p></div>
+</section>
+
+<i class="near" id="either-near" data-daena-clear></i>
+<section class="either wrap" id="either">
+  <div data-enter="words"><h2 data-daena-clear>Be in it without being filmed.</h2><p class="tag works">Works today</p>
+    <div class="two" role="group" aria-label="Choose"><button type="button" class="chip" aria-pressed="true">With you</button><button type="button" class="chip" aria-pressed="false">Without you</button></div>
+    <p class="lead2" id="e-say" aria-live="polite"></p>
+    <a class="more" href="index.html#presenter">What if it stops looking like you?</a></div>
+  <div class="e-pic" data-enter="show" data-daena-clear><img id="e-img" src="img/chair-0.webp" alt="" width="760" height="950"></div>
+</section>
+
+<i class="near" id="start-near" data-daena-clear></i>
+<section class="end" id="start">
+  <img src="img/blank-ad.webp" alt="" width="1140" height="880" loading="lazy">
+  <h2 data-daena-clear>Four short videos <br>a month, from $750.</h2>
+  <ul class="gets"><li>Made from your script</li><li>Captions on every video</li><li>Cut for each app you post on</li><li>One round of changes</li></ul>
+  <p class="terms">From $750 in Canadian dollars. Extra: written posts, more videos, filming, actors, music licences, ad spend, and posting for you.</p>
+  <a class="btn" href="https://mas-ai.co/start/?need=growth-content">Get a written price</a>
+  <p class="terms">Fill in a short form. You see the price in writing before you agree to anything.</p>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="made"><img src="img/mas-ai-logo-192.webp" alt="" width="166" height="192" loading="lazy">
+    <p>MAS-AI Studio is made by <a href="https://mas-ai.co/">MAS-AI</a>. Need the website behind the video too? <a href="https://mas-ai.co/start/?need=website">We build those.</a></p></div>
+  <p class="kin">Also from MAS-AI: <a href="https://daena.mas-ai.co/">Daena</a>, <a href="https://mas-ai.co/products/careerperch/">Careerperch</a>, <a href="https://mas-ai.co/products/meetingops/">MeetingOPS</a>, <a href="https://mas-ai.co/products/practice-platform/">Practice Platform</a>, <a href="https://mas-ai.co/products/security-testing/">Security testing</a></p>
+  <p class="legal"><span>MAS-AI Technologies Inc., Ontario, Canada</span> <a href="https://mas-ai.co/privacy/">Privacy</a></p>
+  <p>The shops, people and numbers in the examples are made up. We drew the app screens, and the app names belong to their owners.</p>
+</footer>
+
+<script type="application/json" id="daena-guide">
+{
+ "note": "Prepared answers, not the live app.",
+ "colors": [
+  "#ff6b47",
+  "#ffcb4d",
+  "#7fd8cc",
+  "#c9b3f7",
+  "#ff8f70",
+  "#e2532f"
+ ],
+ "places": [
+  {
+   "at": "#top",
+   "tip": "Watch the five lines turn over.",
+   "say": "You send a script and get a finished video back. The Studio can do this today.",
+   "ask": [
+    {
+     "q": "What if I don’t have a script?",
+     "a": "You’d need one for now, because the Studio doesn’t write it for you. It can be short: this sample is five lines."
+    },
+    {
+     "q": "How long does it take?",
+     "a": "We don’t have a number we’d promise you yet. Ask us and we’ll tell you for your video."
+    }
+   ]
+  },
+  {
+   "at": "#lines-near",
+   "tip": "Press any line to jump to it.",
+   "say": "Five lines went in, and each one got its own picture. Press one to jump there.",
+   "ask": [
+    {
+     "q": "Does this sample have a voice?",
+     "a": "No. It has captions and sounds, so people can follow it with the sound off. Yours can have a voice."
+    },
+    {
+     "q": "Can it be my voice?",
+     "a": "Yes. Send us a recording and your signed permission."
+    }
+   ]
+  },
+  {
+   "at": "#checks-near",
+   "tip": "Try the missing word.",
+   "say": "Pick a mistake and see what happens to the video.",
+   "ask": [
+    {
+     "q": "Who does the checking?",
+     "a": "The Studio checks every finished video, and then you watch it and decide whether to post it."
+    }
+   ]
+  },
+  {
+   "at": "#either-near",
+   "tip": "Press “Without you”.",
+   "say": "You can have an AI version of you in the video, or leave it to the pictures.",
+   "ask": [
+    {
+     "q": "Can someone use my face?",
+     "a": "No. We only do it with your signed permission, and it starts from a picture you’ve approved."
+    }
+   ]
+  },
+  {
+   "at": "#start-near",
+   "tip": "There’s a short form behind that button.",
+   "say": "Tell us what you sell. Someone at MAS-AI will read it.",
+   "ask": [
+    {
+     "q": "How do I start?",
+     "a": "Press the button and fill in the short form. You’ll have the price in writing before you agree to anything.",
+     "go": "https://mas-ai.co/start/?need=growth-content",
+     "label": "Open the start page"
+    }
+   ]
+  }
+ ],
+ "always": [
+  {
+   "q": "How much does it cost?",
+   "a": "Four short videos a month start at $750, in Canadian dollars. They’re made from your script, with captions, cut for each app you post on, and one round of changes. Written posts, more videos, filming, actors, music licences and ad spend are extra, and so is posting for you. If you only want posts, ask us for a price in writing.",
+   "go": "https://mas-ai.co/start/?need=growth-content",
+   "label": "Get a written price"
+  },
+  {
+   "q": "Am I talking to a live AI?",
+   "a": "No. I’m Daena, the MAS-AI guide. These answers were written in advance."
+  },
+  {
+   "q": "Who makes this?",
+   "a": "MAS-AI Technologies, a company in Canada. We also build websites, apps, software and AI for other companies.",
+   "go": "https://mas-ai.co/",
+   "label": "Visit MAS-AI"
+  }
+ ]
+}
+</script>
+<script src="film.js"></script>
+<script src="pages.js"></script>
+<script src="section-motion.js"></script>
+<script src="daena-guide.js"></script>
+</body>
+</html>

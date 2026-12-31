@@ -1,0 +1,11 @@
+/* Every shared distance on this site. */
+:root{
+  --edge:clamp(20px,5vw,64px);     /* side margin */
+  --wide:1240px;                   /* widest content */
+  --gap:clamp(32px,6vw,104px);     /* between text and picture */
+  --sect:clamp(104px,8vw + 72px,208px); /* above and below a section */
+  --head-gap:clamp(14px,1.4vw,22px);    /* heading to lead */
+  --r-window:clamp(18px,1.8vw,26px);
+  --bar:76px;            /* the shared menu's own height */
+}
+@media(max-width:860px){:root{--bar:68px}}

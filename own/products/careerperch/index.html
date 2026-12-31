@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Careerperch: job applications, drafted for you</title>
+<meta name="description" content="Jobs from employers' own sites, with your answers drafted on your own PC. You check them and apply.">
+<link rel="canonical" href="https://mas-ai.co/products/careerperch/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://mas-ai.co/products/careerperch/"><meta property="og:title" content="Careerperch: job applications, drafted for you"><meta property="og:description" content="Jobs from employers' own sites, with your answers drafted on your own PC. You check them and apply."><meta property="og:image" content="https://mas-ai.co/products/careerperch/img/share.jpg"><meta property="og:image:alt" content="A ring of fallen yellow cards seen from above, with a yellow ball in its opening."><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/colours.css"><link rel="stylesheet" href="css/type.css"><link rel="stylesheet" href="css/space.css"><link rel="stylesheet" href="css/site.css">
+<script src="menu/mas-menu.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<mas-menu site="career" id="bar">
+  <a slot="brand" class="brand" href="#top"><img src="img/logo.svg" width="36" height="36" alt="">Careerperch</a>
+  <a slot="own" href="#jobs">Jobs</a><a slot="own" href="#match">Match</a><a slot="own" href="#answers">Answers</a><a slot="own" href="#resume">Resume</a><a slot="own" href="#track">Tracking</a><a slot="own" href="#data">Your data</a><a slot="own" href="#today">What's on today</a><a slot="own" href="#questions">Questions</a>
+  <a slot="go" href="https://mas-ai.co/start/?need=product">Ask to test it</a>
+</mas-menu>
+
+<main id="top" tabindex="-1">
+<section class="film" id="film">
+  <span id="jobs" style="position:absolute;top:44%"></span>
+  <div class="stick">
+    <img id="poster" alt="" src="img/first-wide.webp">
+    <canvas id="c" role="img" aria-label="Printed job cards stand in rows that form an open ring around a yellow ball. They topple one after another and show their yellow backs. Three cards stay standing."></canvas>
+    <div class="say hero" id="s0"><div class="wrap">
+      <h1>Your applications,<br>drafted for you.</h1>
+      <p class="lead">It finds the jobs too, on your own PC. You check and apply.</p>
+      <div class="act"><a class="b" href="https://mas-ai.co/start/?need=product">Ask to test it</a><small>Private preview for Windows.<br>No download yet.</small></div>
+    </div></div>
+    <div class="say b2" id="s1"><div class="wrap"><h2>Jobs straight from employers.</h2><p class="lead" data-daena-clear>It reads eight kinds of employer job board.</p></div></div>
+    <div class="say b2" id="s2"><div class="wrap"><h2>Only what fits is left standing.</h2><p class="lead" data-daena-clear>Sorted by title, place, work permission and the words you rule out.</p>
+      <ul class="three"><li>Data analyst<span>Northlake Transit, Toronto</span></li><li>Reporting analyst<span>Harbourline Foods, Remote in Canada</span></li><li>Insights analyst<span>Tidewell Clinics, Toronto</span></li></ul><small class="note w">Invented jobs.</small></div></div>
+  </div>
+</section>
+
+<section class="s" id="match"><div class="wrap two">
+  <div class="t" data-enter="words"><h2>See the gap first.</h2><p class="lead" data-daena-clear>What the job asks for, next to what your profile shows.</p><small>After a few jobs, it also shows which skills employers keep asking you for.</small></div>
+  <div data-p data-enter="show"><div class="win"><header><b>Data analyst</b><span>Northlake Transit, Toronto</span></header>
+    <ul class="fit" id="fit">
+      <li style="--i:0"><b>SQL</b><span class="j"><i></i></span><span>Four years at Brightwater Co‑op</span></li>
+      <li style="--i:1"><b>Power BI</b><span class="j"><i></i></span><span>Dashboards for 40 route planners</span></li>
+      <li style="--i:2"><b>Monthly reports</b><span class="j"><i></i></span><span>Board report, every month</span></li>
+      <li style="--i:3"><b>Near Toronto</b><span class="j"><i></i></span><span>Lives in Toronto</span></li>
+      <li class="gap" id="gap" data-daena-clear><div><b>Python</b><span id="gapsay" role="status">Not in your profile</span></div><div class="do" id="gapdo"><button class="ab k" type="button" id="ga">Add to profile</button><button class="ab" type="button" id="gn">I don't have this</button></div></li>
+    </ul></div><p class="ex">Try it. An example with invented data.</p></div>
+</div></section>
+
+<section class="s" id="answers" style="padding-top:0"><div class="wrap two flip">
+  <div class="photo" data-enter="show"><div class="win"><header><b>Application questions</b><span>Drafted from your profile</span></header>
+    <ul class="form"><li><span>Allowed to work in Canada</span><b>Yes</b></li><li><span>Notice period</span><b>Two weeks</b></li><li><span>Years of SQL</span><b>4</b></li></ul>
+    <div class="q" data-daena-clear><p>Can you work in the Toronto office two days a week?</p><div class="do"><button class="ab k" type="button" id="qy">Yes, I can</button><button class="ab" type="button" id="qn">Leave it open</button></div><p class="r" id="qr" role="status">Your profile doesn't say, so it asks you.</p></div>
+  </div></div>
+  <div class="t" data-enter="words"><h2>Answer it once.</h2><p class="lead" data-daena-clear>It asks you what your profile can't answer. Save it for the next form that asks.</p><small>It drafts for public forms on Greenhouse, Lever and Ashby.</small></div>
+</div></section>
+
+<section class="s desk" id="resume"><div class="wrap two">
+  <div class="t" data-enter="words"><h2>Keep your own resume.</h2><p class="lead" data-daena-clear>Leave the file as it is, or let Careerperch move your best lines up. Names, titles and dates never change.</p>
+    <fieldset class="pick" id="doc"><legend>Show me the</legend><label><input type="radio" name="d" id="d1" value="resume" checked><span>Resume</span></label><label><input type="radio" name="d" id="d2" value="letter"><span>Letter</span></label><label><input type="radio" name="d" id="d3" value="email"><span>Email</span></label></fieldset>
+    <fieldset class="pick" id="look"><legend>In this look</legend><label><input type="radio" name="l" id="l1" value="editorial" checked><span>Editorial</span></label><label><input type="radio" name="l" id="l2" value="classic"><span>Classic</span></label><label><input type="radio" name="l" id="l3" value="modern"><span>Modern</span></label><label><input type="radio" name="l" id="l4" value="signal"><span>Signal</span></label></fieldset>
+    <button class="mv" type="button" id="mv">Move the best lines up</button>
+    <small>16 looks are built in. Save as Word or PDF.</small></div>
+  <div data-enter="show"><div class="sheet" id="sheet" data-look="editorial">
+    <div class="head"><h3>Maya Okafor</h3><p class="by">Data analyst, Toronto</p></div>
+    <div id="resumeBody"><h4>Experience</h4><p class="job"><b>Data analyst, Brightwater Co‑op</b><span>2022 to today</span></p>
+      <ul class="li" id="lines" data-daena-clear><li>Trained new staff on the inventory system</li><li>Kept the supplier list up to date</li><li data-up="0">Built Power BI dashboards for 40 route planners</li><li data-up="1">Wrote the SQL behind the monthly board report</li></ul>
+      <h4>Education</h4><p class="job"><b>BSc, Statistics</b><span>2021</span></p><h4>Skills</h4><p>SQL, Power BI, Excel, reporting</p></div>
+    <div class="letter" id="letterBody" hidden><h4>Data analyst at Northlake Transit</h4><p>Dear Northlake Transit team,</p><p>I'm applying for the Data analyst position at Northlake Transit. My current role is Data analyst at Brightwater Co‑op.</p><p>At Brightwater Co‑op, as Data analyst: I built Power BI dashboards for 40 route planners. I wrote the SQL behind the monthly board report.</p><p>Of the skills your posting names, I bring SQL and Power BI.</p><p>I'd be glad to talk about how my experience fits what you need. Thank you for considering my application.</p></div>
+    <div class="letter" id="emailBody" hidden><h4>Application for Data analyst: Maya Okafor</h4><p>Dear Northlake Transit team,</p><p>Please find attached my resume and cover letter for the Data analyst position at Northlake Transit.</p><p>I'd be glad to answer any questions. Thank you for considering my application.</p></div>
+  </div><p class="ex">An example with an invented person.</p></div>
+</div></section>
+
+<section class="s" id="track"><div class="wrap">
+  <div class="t" data-enter="words"><h2>See where every application is.</h2></div>
+  <div class="rail" data-enter="show"><label class="vh" for="r">Stage of the application</label><input type="range" id="r" min="0" max="4" step="1" value="1" aria-valuetext="Sent">
+    <div class="stops" id="stops"><button type="button">Draft</button><button type="button">Sent</button><button type="button">Screening</button><button type="button">Interview</button><button type="button">Offer</button></div></div>
+  <div class="now" data-daena-clear data-enter="words"><h3 id="nh">Sent</h3><p class="lead" id="nt">It records what it sends, and you mark the rest. If they go quiet, it tells you when to follow up.</p></div>
+</div></section>
+
+<section class="s" id="ai" style="padding-top:0"><div class="wrap two">
+  <div class="t" data-enter="words"><h2>No AI needed.</h2><p class="lead" data-daena-clear>It puts your own words together without AI. Add AI if you want more.</p>
+    <fieldset class="pick" id="mode"><legend>Use it with</legend><label><input type="radio" name="m" id="m0" value="0" checked><span>No AI</span></label><label><input type="radio" name="m" id="m1" value="1"><span>AI on my PC</span></label><label><input type="radio" name="m" id="m2" value="2"><span>My assistant</span></label></fieldset>
+    <small id="ms" role="status" data-daena-clear>AI is off until you turn it on. Online AI works too, with your own key.</small></div>
+  <ul class="can" id="can" data-enter="words"></ul>
+</div></section>
+
+<section class="s night" id="data" data-enter="ground"><div class="wrap">
+  <div class="t" data-enter="words"><h2>It runs on your own PC.</h2><p class="lead" data-daena-clear>No account. MAS-AI doesn't receive your data.</p></div>
+  <div class="stay"><div data-enter="words"><h3>Stays with you</h3><ul class="big"><li>Profile</li><li>Resume</li><li>Drafts</li><li>History</li></ul></div>
+    <div data-enter="words"><h3>Leaves your PC</h3><ul class="out" data-daena-clear><li><b>The job search</b><span>To employers' boards, without your name</span></li><li><b>A visit to the form</b><span>To read its questions, without your resume</span></li><li><b>An employer you look up</b><span>Its name goes to six job board companies</span></li><li><b>An update check</b><span>To GitHub once a day, until you switch it off</span></li></ul></div></div>
+  <div class="more" data-enter="words"><details><summary>What else can leave your PC</summary><div data-daena-clear><p>These stay off until you use them:</p><ul><li>An application you send goes to that employer and the company that runs its form.</li><li>Online AI gets the posting and your profile, without your contact details. If it reads your resume file, it can get all of it.</li><li>Scoring jobs with an online service sends the posting and your profile, without your name or contact details, to the service you pick. It can charge you.</li><li>An outside assistant sees what you let it read.</li><li>Extra job search sites, Startups, Google and notifications each contact their own service.</li></ul><p>SmartRecruiters, Workday and SuccessFactors also get the job titles you search for. If a Greenhouse form cuts its school list short, the app looks yours up there.</p><p>Every case is on <a href="privacy.html#app">the privacy page</a>.</p></div></details>
+  <details><summary>Backing up and deleting</summary><div data-daena-clear><p>It backs itself up every night, and you can export your data as a file or delete it in Settings. One folder has to be deleted by hand: <a href="privacy.html#app">the privacy page</a> says which. Backups are plain files on the same PC, so anyone who can open your Windows account can read them.</p></div></details></div>
+</div></section>
+
+<section class="s" id="today"><div class="wrap">
+  <div class="t" data-enter="words"><h2>What's on today.</h2><p class="lead" data-daena-clear>The rest starts off. You turn on what you want.</p></div>
+  <div class="state"><ul id="on" data-enter="words"></ul><ul id="offl" data-daena-clear data-enter="words"></ul></div>
+</div></section>
+
+<section class="s" id="questions" style="padding-top:0"><div class="wrap ask">
+  <div class="t" data-enter="words"><h2>Questions</h2></div>
+  <div data-enter="words">
+    <details><summary>Does it apply for me?</summary><div data-daena-clear><p>Only if you turn it on. Then it sends applications in your name on Greenhouse, Lever and Ashby, up to 5 a day at first. You can set 1 to 40. If a form asks something you haven't answered, that job waits for you. So do human checks and emailed codes. It's new, so start low and read what goes out.</p></div></details>
+    <details><summary>Can it get something wrong?</summary><div data-daena-clear><p>Yes. Read every answer and document before you send it. If you let it apply for you, check your profile first.</p></div></details>
+    <details><summary>What will it cost?</summary><div data-daena-clear><p>Not decided yet. Nothing is for sale, and terms will be here before the first release.</p></div></details>
+    <details><summary>Does it search LinkedIn?</summary><div data-daena-clear><p>It finds jobs on Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee, Workday and SuccessFactors. LinkedIn and Indeed don't allow automated applying, so use those yourself.</p></div></details>
+  </div>
+</div></section>
+
+<section class="end" id="end">
+  <picture class="still"><source media="(max-aspect-ratio:20/21)" srcset="film/end-tall-last.webp"><img src="film/end-wide-last.webp" alt="A ring of fallen yellow cards seen from above, with a yellow ball in its opening: the Careerperch logo."></picture>
+  <canvas id="v" aria-hidden="true"></canvas>
+  <div class="wrap t"><h2>Try it on a real job.</h2>
+    <div class="act"><a class="b" href="https://mas-ai.co/start/?need=product">Ask to test it</a><small>It opens MAS-AI's contact form. No resume needed.</small></div></div>
+</section>
+</main>
+<footer class="f"><div class="wrap"><p class="made"><img src="img/mas-ai-logo-192.webp" width="62" height="72" alt=""><span>Careerperch is made by <a href="https://mas-ai.co/">MAS-AI</a>.</span></p><p class="kin"><span>Also from MAS-AI</span> <a href="https://mas-ai.co/products/daena/">Daena</a> <a href="https://mas-ai.co/products/mas-ai-studio/">MAS-AI Studio</a> <a href="https://mas-ai.co/products/meetingops/">MeetingOPS</a> <a href="https://mas-ai.co/products/practice-platform/">Practice Platform</a> <a href="https://mas-ai.co/products/security-testing/">Security testing</a></p><span>MAS-AI Technologies Inc.</span><span>Built on Dossier by AienTech, AGPL-3.0</span><a href="privacy.html">Privacy</a></div></footer>
+<script type="application/json" id="daena-guide">
+{
+ "look": "light",
+ "note": "Prepared answers, not the live app.",
+ "colors": [
+  "#ffc229",
+  "#ffd467",
+  "#f0a90c",
+  "#ffc229",
+  "#f4f2ed",
+  "#ffcf55"
+ ],
+ "places": [
+  {
+   "at": "#top",
+   "tip": "Hi, I'm Daena. Want a quick look around?",
+   "say": "Hi, I'm Daena. I'll show you around Careerperch, a Windows app that drafts your job applications.",
+   "ask": [
+    {
+     "q": "Can I download it?",
+     "a": "Not yet. It's in private preview, so you can ask to test it."
+    }
+   ]
+  },
+  {
+   "at": "#jobs",
+   "tip": "It looks on employers' own job boards.",
+   "say": "It reads employers' own job boards and leaves out what doesn't fit.",
+   "ask": [
+    {
+     "q": "Which boards?",
+     "a": "Eight kinds, from Greenhouse and Lever to Workday. You use LinkedIn and Indeed yourself.",
+     "go": "#questions",
+     "label": "See the list"
+    }
+   ]
+  },
+  {
+   "at": "#match",
+   "tip": "Python's missing here. What would you press?",
+   "say": "What fits and what's missing, side by side. Try the last row.",
+   "ask": [
+    {
+     "q": "Does a good match mean I qualify?",
+     "a": "No. It compares the words in your profile and the posting."
+    }
+   ]
+  },
+  {
+   "at": "#answers",
+   "tip": "It couldn't answer this one, so it asks you.",
+   "say": "If your profile has no answer, it asks you. It won't make one up.",
+   "ask": [
+    {
+     "q": "Does it fill in the employer's form?",
+     "a": "Yes, on Greenhouse, Lever and Ashby. Nothing goes out until you approve it or let it apply by itself."
+    }
+   ]
+  },
+  {
+   "at": "#resume",
+   "tip": "Want the best lines first? Press the button.",
+   "say": "Your file can stay exactly as it is. Or press the button and watch the best lines move up.",
+   "ask": [
+    {
+     "q": "Will it change my job titles?",
+     "a": "No. Names, titles and dates stay as you wrote them."
+    }
+   ]
+  },
+  {
+   "at": "#track",
+   "tip": "Drag the ball to move the application along.",
+   "say": "Drag the ball. That's one application, from draft to offer.",
+   "ask": [
+    {
+     "q": "Can I add jobs I already applied to?",
+     "a": "Yes. Add them by hand or bring in a spreadsheet file."
+    }
+   ]
+  },
+  {
+   "at": "#ai",
+   "tip": "It works with AI off. Switch it and compare.",
+   "say": "You don't need AI for this. If you add it, it can run on your own computer.",
+   "ask": [
+    {
+     "q": "Can I use an online AI?",
+     "a": "Yes, with your own key. That company then gets the posting and your profile, without your contact details."
+    }
+   ]
+  },
+  {
+   "at": "#data",
+   "tip": "MAS-AI doesn't get a copy of your resume.",
+   "say": "Your resume stays on your PC. MAS-AI doesn't receive it.",
+   "ask": [
+    {
+     "q": "What does leave?",
+     "a": "The job search, a visit to the form, the name of an employer you look up, and a daily update check. What you send or turn on adds more."
+    }
+   ]
+  },
+  {
+   "at": "#today",
+   "tip": "Applying by itself starts switched off.",
+   "say": "Finding jobs, drafting and tracking work from the start. The rest waits until you turn it on.",
+   "ask": [
+    {
+     "q": "Can it apply by itself?",
+     "a": "Yes, once you turn it on. It starts at 5 a day, and you can change that."
+    }
+   ]
+  },
+  {
+   "at": "#questions",
+   "tip": "Nothing is for sale yet.",
+   "say": "It only applies for you if you turn that on, and nothing is for sale."
+  },
+  {
+   "at": "#end",
+   "tip": "Want to try it on your PC?",
+   "say": "It's a private preview for Windows. The button opens MAS-AI's contact form."
+  }
+ ],
+ "always": [
+  {
+   "q": "Does it apply for me?",
+   "a": "Only if you turn it on. Until then it drafts, and you check and send.",
+   "go": "#today",
+   "label": "See what's on today"
+  },
+  {
+   "q": "What will it cost?",
+   "a": "Not decided yet. Nothing is for sale, and terms will be here before the first release."
+  },
+  {
+   "q": "Where does my data go?",
+   "a": "It's kept on your own PC, with no account.",
+   "go": "#data",
+   "label": "Show me"
+  }
+ ]
+}
+</script>
+<script src="js/daena-guide.js"></script>
+<script src="js/section-motion.js"></script>
+<script type="module" src="js/page.js"></script>
+</body>
+</html>

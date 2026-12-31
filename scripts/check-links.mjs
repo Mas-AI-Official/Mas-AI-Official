@@ -73,7 +73,7 @@ for (const f of pages) {
     if (!file) { breaches++; console.log(`BREACHED ${from} -> ${href} (no trailing slash: 301 on GitHub Pages)`); continue }
     if (!existsSync(file)) { breaches++; console.log(`BREACHED ${from} -> ${href} (missing ${relative(OUT, file)})`); continue }
     if (t.frag) {
-      const targetUrl = t.path.endsWith('/') ? t.path : t.path
+      const targetUrl = t.path.replace(/\/index\.html$/, '/') // the same page, by its short address
       const tids = idsByPage.get(targetUrl) || []
       if (!tids.includes(decodeURIComponent(t.frag))) { breaches++; console.log(`BREACHED ${from} -> ${href} (#${t.frag} not on target)`) }
     }

@@ -1,0 +1,29 @@
+/* Every font and text size on this site.
+   Jost for headings: its round letters follow the ring in the logo. Geist for reading, as in the app. */
+@font-face{font-family:Jost;src:url(../fonts/Jost-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Jost;src:url(../fonts/Jost-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Geist;src:url(../fonts/Geist-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Geist;src:url(../fonts/Geist-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Geist;src:url(../fonts/Geist-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Newsreader;src:url(../fonts/Newsreader-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Newsreader;src:url(../fonts/Newsreader-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Garamond;src:url(../fonts/EBGaramond-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Manrope;src:url(../fonts/Manrope-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  --head:Jost,"Century Gothic",sans-serif;
+  --read:Geist,system-ui,sans-serif;
+  /* one shout, one voice, one whisper */
+  --t-hero:clamp(2.75rem,1.45rem + 4.9vw,6rem);
+  --t-h2:clamp(2.125rem,1.5rem + 2.7vw,3.75rem);
+  --t-h3:clamp(1.375rem,1.2rem + .7vw,1.75rem);
+  --t-lead:clamp(1.125rem,1.05rem + .35vw,1.3125rem);
+  --t-body:1.0625rem;
+  --t-small:.9375rem;
+}
+body{font:400 var(--t-body)/1.5 var(--read)}
+h1,h2,h3{font-family:var(--head);font-weight:500;margin:0;text-wrap:balance}
+h1{font-size:var(--t-hero);line-height:.98;letter-spacing:-.035em}
+h2{font-size:var(--t-h2);line-height:1.02;letter-spacing:-.028em}
+h3{font-size:var(--t-h3);line-height:1.15;letter-spacing:-.015em}
+.lead{font-size:var(--t-lead);line-height:1.42;color:var(--ink-2);max-width:27em;text-wrap:pretty;margin:0}
+small,.small{font-size:var(--t-small);line-height:1.45;color:var(--ink-2)}

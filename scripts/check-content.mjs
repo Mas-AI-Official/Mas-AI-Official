@@ -50,7 +50,7 @@ const BANNED = [
   { re: /3,?086/, why: 'stale Daena test count (audit 06: 7,218 collected)' },
   { re: /1,?764 tests|2,?880|2,?956 tests/i, why: 'stale Daena test count' },
   { re: /\bv3\.7\b/i, why: 'no v3.7 tag exists (audit 06)' },
-  { re: /patent[- ]pending/i, why: 'PhiLattice conversion unverified; say "US provisional patent application" for NBMF only' },
+  { re: /patent[- ]pending/i, why: 'say only that the two US provisional applications were filed, and when' },
   { re: /Toronto Starts/i, why: 'unsupported program membership (audit 06)' },
   { re: /Bugcrowd/i, why: 'unverified credential with open TODO (audit 01)' },
   { re: /Mythos/i, why: 'unsupported comparison to a third-party benchmark' },

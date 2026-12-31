@@ -13,18 +13,21 @@
 </head>
 <body>
 <a class="skip" href="#limits">Skip the opening film</a>
-<header class="bar"><div class="in">
-  <a class="logo" href="#top"><img src="img/mas-ai-logo-192.webp" width="35" height="40" alt="MAS-AI"><span class="name">Security testing</span></a><span class="here" aria-hidden="true"></span>
-  <nav aria-label="Main">
-  <a class="home" href="https://mas-ai.co/" aria-label="MAS-AI home">MAS-AI<span class="wide">&nbsp;home</span></a>
-  <button class="open" aria-expanded="false" aria-controls="menu"><span class="wide">What it does</span><span class="slim">Menu</span><i></i></button>
-  <a href="#stands">Where it stands</a><a class="ask" href="https://mas-ai.co/start/?need=product"><span class="wide">Ask about security testing</span><span class="slim">Ask us</span></a></nav>
-</div>
-<div class="menu" id="menu" hidden><div class="in2">
-  <ol><li><a href="#limits" data-pic="wall"><b>Limits</b><span>What it may test</span></a></li><li><a href="#websites" data-pic="web"><b>Websites</b><span>Name, first page, headers, certificate</span></a></li><li><a href="#apps" data-pic="app"><b>Web apps</b><span>What your app lets people do</span></a></li><li><a href="#proof" data-pic="proof"><b>Proof</b><span>What a finding has to include</span></a></li><li><a href="#report" data-pic="report"><b>The report</b><span>The list you fix from</span></a></li><li><a href="#yes" data-pic="yes"><b>Your yes</b><span>Steps you want it to ask about</span></a></li><li><a href="#team" data-pic="swarm"><b>The team</b><span>How the agents split the work</span></a></li><li><a href="#brain" data-pic="brain"><b>The shared brain</b><span>Where the agents write what they learn</span></a></li><li><a href="#models" data-pic="models"><b>Your own AI</b><span>Keep what it reads on your machine</span></a></li></ol>
-  <div class="pic" aria-hidden="true"><img class="on" data-pic="wall" src="img/m-wall.webp" alt="" loading="lazy"><img data-pic="web" src="img/m-web.webp" alt="" loading="lazy"><img data-pic="app" src="img/m-app.webp" alt="" loading="lazy"><img data-pic="proof" src="img/m-proof.webp" alt="" loading="lazy"><img data-pic="report" src="img/m-report.webp" alt="" loading="lazy"><img data-pic="yes" src="img/m-yes.webp" alt="" loading="lazy"><img data-pic="swarm" src="img/m-swarm.webp" alt="" loading="lazy"><img data-pic="brain" src="img/m-brain.webp" alt="" loading="lazy"><img data-pic="models" src="img/m-models.webp" alt="" loading="lazy"></div>
-  <div class="more"><a href="#stands">Where it stands</a><a href="https://mas-ai.co/">MAS-AI home</a><a class="btn" href="https://mas-ai.co/start/?need=product">Ask about security testing</a></div>
-</div></div></header>
+<mas-menu sticky site="security" role="banner" class="light">
+  <a slot="brand" class="logo" href="#top"><img src="img/mas-ai-logo-192.webp" width="35" height="40" alt="MAS-AI"><span class="name">Security testing</span></a><a slot="brand" class="home" href="https://mas-ai.co/">by MAS-AI</a>
+  <a slot="own" href="#limits">Limits</a>
+  <a slot="own" href="#websites">Websites</a>
+  <a slot="own" href="#apps">Web apps</a>
+  <a slot="own" href="#proof">Proof</a>
+  <a slot="own" href="#report">The report</a>
+  <a slot="own" href="#yes">Your yes</a>
+  <a slot="own" href="#team">The team</a>
+  <a slot="own" href="#brain">The shared brain</a>
+  <a slot="own" href="#models">Your own AI</a>
+  <a slot="own" href="#stands">Where it stands</a>
+  <a slot="go" href="https://mas-ai.co/start/?need=product">Ask us</a>
+</mas-menu>
+<script src="menu/mas-menu.js" defer></script>
 <main id="top">
 <section class="film" style="--len:388vh" data-tall="tall" data-wide="opening" data-guide="opening">
   <div class="stick">
@@ -34,7 +37,7 @@
       <h1>See how someone could get in.</h1>
       <p class="lead">AI agents try to break into your website and web app, inside your limits, and show you what to fix. For companies of any size.</p>
     </div>
-    <div class="foot" data-from="-1" data-to="0.08">
+    <div class="foot" data-daena-clear data-from="-1" data-to="0.08">
       <a class="btn" href="https://mas-ai.co/start/?need=product">Ask about security testing</a>
       <p class="note">In development. We already use it to test websites we build, before they go online.</p>
     </div>
@@ -43,92 +46,92 @@
     <p class="say" data-daena-clear data-from="0.641" data-to="1"><span>You fix it.</span> <span>It tries again.</span></p>
   </div>
 </section>
-<section class="limits" id="limits" data-guide="limits" data-name="Limits"><div class="wrap" data-enter="words"><h2>You decide what it may test</h2><p class="lead">List the addresses. That limit sits outside the AI, so an agent can’t change it.</p></div></section>
+<section class="limits" id="limits" data-guide="limits" data-name="Limits"><div class="wrap" data-enter="words"><h2 data-daena-clear>You decide what it may test</h2><p data-daena-clear class="lead">List the addresses. That limit sits outside the AI, so an agent can’t change it.</p></div></section>
 <section class="try" id="try-limits"><div class="wrap split">
-  <div data-enter="words"><h3>Change the list, then send an agent</h3>
+  <div data-enter="words"><h3 data-daena-clear>Change the list, then send an agent</h3>
     <ul class="adr"><li data-adr="shop.fernhill.example" data-short="shop"><b>shop.fernhill.example</b><button class="pick" aria-pressed="true"><i></i><span>On your list</span></button><button class="send" aria-label="Send an agent to shop.fernhill.example">Send</button></li><li data-adr="api.fernhill.example" data-short="api"><b>api.fernhill.example</b><button class="pick" aria-pressed="true"><i></i><span>On your list</span></button><button class="send" aria-label="Send an agent to api.fernhill.example">Send</button></li><li data-adr="staff.fernhill.example" data-short="staff"><b>staff.fernhill.example</b><button class="pick" aria-pressed="true"><i></i><span>On your list</span></button><button class="send" aria-label="Send an agent to staff.fernhill.example">Send</button></li><li data-adr="pay.partner.example" data-short="pay"><b>pay.partner.example</b><button class="pick" aria-pressed="false"><i></i><span>Not on your list</span></button><button class="send" aria-label="Send an agent to pay.partner.example">Send</button></li></ul></div>
-  <div class="asked" data-enter="show"><h4>What the tools asked for</h4><ol class="log"></ol><p class="tell" aria-live="polite">Change the list, or send an agent yourself.</p><p class="note">Made-up addresses. Nothing is sent.</p><p class="note">Requests from the testing tools to any other address are refused and logged. The tools run in a separate container for each investigation, with no direct route to the internet.</p></div>
+  <div class="asked" data-enter="show"><h4>What the tools asked for</h4><ol class="log"></ol><p data-daena-clear class="tell" aria-live="polite">Change the list, or send an agent yourself.</p><p data-daena-clear class="note">Made-up addresses. Nothing is sent.</p><p data-daena-clear class="note">Requests from the testing tools to any other address are refused and logged. The tools run in a separate container for each investigation, with no direct route to the internet.</p></div>
 </div></section>
 <section class="pair " id="websites" data-guide="websites" data-name="Websites"><div class="hold">
-  <div class="words"><h2>See what your site shows a stranger</h2><p class="lead">It looks up your site’s name, opens the first page, and checks the security headers and the certificate.</p><p class="note">You start these checks. They don’t use AI and don’t attack anything.</p></div>
+  <div class="words"><h2 data-daena-clear>See what your site shows a stranger</h2><p data-daena-clear class="lead">It looks up your site’s name, opens the first page, and checks the security headers and the certificate.</p><p data-daena-clear class="note">You start these checks. They don’t use AI and don’t attack anything.</p></div>
   <canvas data-film="web" width="1280" height="880" style="aspect-ratio:1280/880;background:url(img/s-web.webp) center/contain no-repeat" role="img" aria-label="Film: a green gate passes over three pages of a made-up shop, and each page gets a lit block once it has been checked."></canvas>
 </div></section>
 <section class="pair flip" id="apps" data-guide="apps" data-name="Web apps"><div class="hold">
-  <div class="words"><h2>Check what your web app lets people do</h2><p class="lead">The tool tests how each page and request responds. It finds them by reading the app’s front-end code.</p><p class="note">This covers web apps and their APIs. It can’t test phone or desktop apps.</p></div>
+  <div class="words"><h2 data-daena-clear>Check what your web app lets people do</h2><p data-daena-clear class="lead">The tool tests how each page and request responds. It finds them by reading the app’s front-end code.</p><p data-daena-clear class="note">This covers web apps and their APIs. It can’t test phone or desktop apps.</p></div>
   <canvas data-film="app" width="1200" height="1010" style="aspect-ratio:1200/1010;background:url(img/s-app.webp) center/contain no-repeat" role="img" aria-label="Film: an order page opens up into the page, the requests behind it and the fields inside them, joined by a lit path."></canvas>
 </div></section>
 <section class="try" id="try-doors"><div class="wrap split">
   <div class="doors" data-enter="show" role="group" aria-label="Nine doors of a made-up shop"><button class="door" data-door="search"><span class="leaf"><b>search</b><i></i></span></button><button class="door" data-door="sign in"><span class="leaf"><b>sign in</b><i></i></span></button><button class="door" data-door="cart"><span class="leaf"><b>cart</b><i></i></span></button><button class="door" data-door="account"><span class="leaf"><b>account</b><i></i></span></button><button class="door" data-door="orders" data-opens="1"><img class="bug" src="img/bug.webp" width="320" height="340" alt=""><span class="leaf"><b>orders</b><i></i></span></button><button class="door" data-door="coupons"><span class="leaf"><b>coupons</b><i></i></span></button><button class="door" data-door="staff"><span class="leaf"><b>staff</b><i></i></span></button><button class="door" data-door="api"><span class="leaf"><b>api</b><i></i></span></button><button class="door" data-door="upload"><span class="leaf"><b>upload</b><i></i></span></button><span class="ag" aria-hidden="true"><i></i></span></div>
-  <div data-enter="words"><h3>Watch an agent try the doors</h3><p class="tell" aria-live="polite">An agent goes from door to door. Tap one to try it yourself.</p>
-    <div class="found empty"><span class="tag t-low">Looking</span><div class="two"><h4 class="no">No open door yet</h4><h4 class="yes">Past orders open without signing in</h4></div><dl class="k"><dt>Where</dt><dd>shop.fernhill.example, order 1041</dd><dt>Proof</dt><dd>The request, the response and the steps</dd></dl><button class="shut">Fix it and try again</button></div>
-    <p class="note">A made-up shop. Nothing is tested. <button class="again">Watch it again</button></p></div>
+  <div data-enter="words"><h3 data-daena-clear>Watch an agent try the doors</h3><p data-daena-clear class="tell" aria-live="polite">An agent goes from door to door. Tap one to try it yourself.</p>
+    <div class="found empty"><span class="tag t-low">Looking</span><div class="two"><h4 class="no">No open door yet</h4><h4 class="yes">Past orders open without signing in</h4></div><dl class="k"><dt data-daena-clear>Where</dt><dd data-daena-clear>shop.fernhill.example, order 1041</dd><dt data-daena-clear>Proof</dt><dd data-daena-clear>The request, the response and the steps</dd></dl><button class="shut">Fix it and try again</button></div>
+    <p data-daena-clear class="note">A made-up shop. Nothing is tested. <button class="again">Watch it again</button></p></div>
 </div></section>
 <section class="proof" data-enter="ground" id="proof" data-guide="proof" data-name="Proof"><div class="wrap">
-  <h2>Every finding comes with proof</h2>
-  <p class="lead" style="margin-top:22px">When a door opens, the agent has to hand in all three of these, so you can check it yourself. Take one away to see what the tool does.</p>
+  <h2 data-daena-clear>Every finding comes with proof</h2>
+  <p data-daena-clear class="lead" style="margin-top:22px">When a door opens, the agent has to hand in all three of these, so you can check it yourself. Take one away to see what the tool does.</p>
   <div class="slots">
     <button aria-pressed="true" data-n="request"><b>The request</b><span>GET /orders/1041, sent without signing in</span></button>
     <button aria-pressed="true" data-n="response"><b>The response</b><span>200 OK, with someone else’s order in it</span></button>
     <button aria-pressed="true" data-n="steps"><b>The steps</b><span>Three steps to see it for yourself</span></button>
   </div>
-  <div class="verdict"><p aria-live="polite">Finding saved. Anyone on your team can repeat it.</p><span class="note">The finding is made up. The refusal uses the product’s own words.</span></div>
-</div><figure class="shot real"><picture><source media="(max-width:760px)" srcset="img/console-finding-s.webp"><img src="img/console-finding.webp" alt="Two saved requests attached to a finding in the product’s console" loading="lazy"></picture><figcaption>Proof attached to a finding in the product’s console, with made-up data. </figcaption></figure></section>
+  <div class="verdict"><p data-daena-clear aria-live="polite">Finding saved. Anyone on your team can repeat it.</p><span class="note" data-daena-clear>The finding is made up. The refusal uses the product’s own words.</span></div>
+</div><figure class="shot real"><picture><source media="(max-width:760px)" srcset="img/console-finding-s.webp"><img src="img/console-finding.webp" alt="Two saved requests attached to a finding in the product’s console" loading="lazy"></picture><figcaption data-daena-clear>Proof attached to a finding in the product’s console, with made-up data. </figcaption></figure></section>
 <section class="rep" id="report" data-guide="report" data-name="The report"><div class="wrap head" data-enter="words">
-  <h2>You get a list to fix from</h2><p class="lead">Fix something, then have it retested. If the problem is gone, the finding is marked fixed.</p></div>
+  <h2 data-daena-clear>You get a list to fix from</h2><p data-daena-clear class="lead">Fix something, then have it retested. If the problem is gone, the finding is marked fixed.</p></div>
   <figure class="shot" data-enter="show"><div class="con"><div class="body" id="try-report"><ul class="rows">
     <li data-retest="fixed"><span class="tag t-high">High</span><div><b>Past orders open without signing in</b><small>shop.fernhill.example, with proof</small><small class="why" aria-live="polite">Not retested yet.</small></div><div class="do"><span class="tag state t-open">Open</span><button>Fix it and retest</button></div></li>
     <li data-retest="open,fixed"><span class="tag t-med">Medium</span><div><b>Prices can be changed from a customer account</b><small>api.fernhill.example, with proof</small><small class="why" aria-live="polite">Not retested yet.</small></div><div class="do"><span class="tag state t-open">Open</span><button>Fix it and retest</button></div></li>
     <li><span class="tag t-low">Low</span><div><b>The staff page names its software version</b><small>staff.fernhill.example, with proof</small></div><div class="do"><span class="tag t-fix">Fixed</span></div></li>
-  </ul><p class="exp" aria-label="Export formats"><span>Markdown</span><span>CSV</span><span>JSON</span><span>SARIF</span></p></div></div>
-  <figcaption>An example report with made-up findings, so nothing is really tested. SARIF is the format that developer tools read. <button class="again">Watch it again</button></figcaption></figure>
+  </ul><p data-daena-clear class="exp" aria-label="Export formats"><span>Markdown</span><span>CSV</span><span>JSON</span><span>SARIF</span></p></div></div>
+  <figcaption data-daena-clear>An example report with made-up findings, so nothing is really tested. SARIF is the format that developer tools read. <button class="again">Watch it again</button></figcaption></figure>
 </section>
 <section class="ask1" id="yes" data-guide="yes" data-name="Your yes"><div class="wrap">
   <div class="split">
-    <div data-enter="words"><h2>Choose what it has to ask you first</h2><p class="lead">Write a rule for those steps. The tool stops there and asks, and your answer covers that step only.</p><p class="note" style="margin-top:18px">The built-in rules block commands that look destructive. Asking first is a rule you add. Try it here, with made-up data.</p></div>
+    <div data-enter="words"><h2 data-daena-clear>Choose what it has to ask you first</h2><p data-daena-clear class="lead">Write a rule for those steps. The tool stops there and asks, and your answer covers that step only.</p><p data-daena-clear class="note" style="margin-top:18px">The built-in rules block commands that look destructive. Asking first is a rule you add. Try it here, with made-up data.</p></div>
     <div class="card" id="askcard" data-enter="show">
-      <h3>An agent is asking</h3>
-      <dl class="k"><dt>Site</dt><dd>shop.fernhill.example</dd><dt>Step</dt><dd>Open order 1041 again without signing in, now that a fix is in</dd><dt>Your rule</dt><dd>Ask me before opening an order page</dd></dl>
+      <h3 data-daena-clear>An agent is asking</h3>
+      <dl class="k"><dt data-daena-clear>Site</dt><dd data-daena-clear>shop.fernhill.example</dd><dt data-daena-clear>Step</dt><dd data-daena-clear>Open order 1041 again without signing in, now that a fix is in</dd><dt data-daena-clear>Your rule</dt><dd data-daena-clear>Ask me before opening an order page</dd></dl>
       <div class="acts"><button class="yes" data-a="yes">Allow this once</button><button data-a="no">Refuse</button></div>
-      <p class="res" aria-live="polite">Nothing is sent until you answer.</p>
+      <p data-daena-clear class="res" aria-live="polite">Nothing is sent until you answer.</p>
     </div>
   </div>
-  <!-- place for img/console-stop.webp -->
+  
   <div class="stopper">
-    <div><h3>Stop it whenever you want</h3><p class="lead" style="margin-top:10px">Stop one task, one whole test, or everything that’s running.</p></div>
+    <div><h3 data-daena-clear>Stop it whenever you want</h3><p data-daena-clear class="lead" style="margin-top:10px">Stop one task, one whole test, or everything that’s running.</p></div>
     <button class="sw" aria-pressed="false"><span aria-live="polite">Three agents working</span><i></i></button>
   </div>
 </div></section>
 <section class="pair " id="team" data-guide="team" data-name="The team"><div class="hold">
-  <div class="words"><h2>A team works through it for you</h2><p class="lead">One agent plans and writes the steps, and each of the others takes one. Two agents never work on the same step.</p><p class="note">You start with three agents and can change the number. We run them on websites we build, before those go online.</p></div>
+  <div class="words"><h2 data-daena-clear>A team works through it for you</h2><p data-daena-clear class="lead">One agent plans and writes the steps, and each of the others takes one. Two agents never work on the same step.</p><p data-daena-clear class="note">You start with three agents and can change the number. We run them on websites we build, before those go online.</p></div>
   <canvas data-film="swarm" width="1200" height="920" style="aspect-ratio:1200/920;background:url(img/s-swarm.webp) center/contain no-repeat" role="img" aria-label="Film: three small lit agents move over a floor of tiles. Each tile turns green when its step is done."></canvas>
 </div></section>
 <section class="pair flip" id="brain" data-guide="brain" data-name="The shared brain"><div class="hold">
-  <div class="words"><h2>What one agent learns, the others can use</h2><p class="lead">They write what they learn on a shared map, and the planner reads it before choosing the next step.</p><p class="note">Failed attempts go on the map too, with what to try next.</p></div>
+  <div class="words"><h2 data-daena-clear>What one agent learns, the others can use</h2><p data-daena-clear class="lead">They write what they learn on a shared map, and the planner reads it before choosing the next step.</p><p data-daena-clear class="note">Failed attempts go on the map too, with what to try next.</p></div>
   <canvas data-film="brain" width="1200" height="940" style="aspect-ratio:1200/940;background:url(img/s-brain.webp) center/contain no-repeat" role="img" aria-label="Film: agents place note tiles on one shared board until it is full."></canvas>
-</div></section><figure class="shot real" data-enter="show"><picture><source media="(max-width:760px)" srcset="img/console-board-s.webp"><img src="img/console-board.webp" alt="The shared map in the product’s console: dots joined by lines, spreading out from the middle" loading="lazy"></picture><figcaption>The shared map in the product’s console, with made-up data. Red is a finding, an open circle a goal, and the rest are steps and facts.</figcaption></figure>
+</div></section><figure class="shot real" data-enter="show"><picture><source media="(max-width:760px)" srcset="img/console-board-s.webp"><img src="img/console-board.webp" alt="The shared map in the product’s console: dots joined by lines, spreading out from the middle" loading="lazy"></picture><figcaption data-daena-clear>The shared map in the product’s console, with made-up data. Red is a finding, an open circle a goal, and the rest are steps and facts.</figcaption></figure>
 <section class="try" id="try-map"><div class="wrap split">
   <div class="map" data-enter="show"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line data-l="g s1" x1="50" y1="50" x2="27" y2="33"/><line data-l="s1 f1" x1="27" y1="33" x2="12" y2="56"/><line data-l="s1 f2" x1="27" y1="33" x2="20" y2="82"/><line data-l="f2 s2" x1="20" y1="82" x2="45" y2="82"/><line data-l="g s2" x1="50" y1="50" x2="45" y2="82"/><line data-l="s2 x" x1="45" y1="82" x2="72" y2="84"/><line data-l="g s3" x1="50" y1="50" x2="73" y2="31"/><line data-l="s3 d" x1="73" y1="31" x2="83" y2="55"/></svg><button class="dot goal" style="left:50%;top:50%" aria-pressed="false" data-id="g" data-kind="Goal" data-by="You" data-say="Find out whether someone without an account can see a customer’s orders."><i></i><span>Goal</span></button><button class="dot step" style="left:27%;top:33%" aria-pressed="false" data-id="s1" data-kind="Step" data-by="Written by the planner" data-say="List the pages of the shop and the requests they send. Taken by agent 1."><i></i><span>Step</span></button><button class="dot fact" style="left:12%;top:56%" aria-pressed="false" data-id="f1" data-kind="Fact" data-by="Written by agent 1" data-say="The shop has 41 pages. Six of them ask you to sign in."><i></i><span>Fact</span></button><button class="dot fact" style="left:20%;top:82%" aria-pressed="false" data-id="f2" data-kind="Fact" data-by="Written by agent 1" data-say="Order pages have a number in their address."><i></i><span>Fact</span></button><button class="dot step" style="left:45%;top:82%" aria-pressed="false" data-id="s2" data-kind="Step" data-by="Written by the planner" data-say="Check whether an order page opens without signing in. Taken by agent 2."><i></i><span>Step</span></button><button class="dot find" style="left:72%;top:84%" aria-pressed="false" data-id="x" data-kind="Finding" data-by="Written by agent 2" data-say="Order 1041 opens without signing in. The request, the response and the steps are attached."><i></i><span>Finding</span></button><button class="dot step" style="left:73%;top:31%" aria-pressed="false" data-id="s3" data-kind="Step" data-by="Written by the planner" data-say="Check the staff page. Taken by agent 3."><i></i><span>Step</span></button><button class="dot fail" style="left:83%;top:55%" aria-pressed="false" data-id="d" data-kind="Failed attempt" data-by="Written by agent 3" data-say="The staff page asked for a sign-in every time. Try the API behind it next."><i></i><span>Failed attempt</span></button></div>
-  <div data-enter="words"><h3>Watch one note lead to the next</h3><div class="tell card" aria-live="polite"></div><p class="note">An example map with made-up notes. Tap any point to read it. <button class="again">Watch it again</button></p></div>
+  <div data-enter="words"><h3 data-daena-clear>Watch one note lead to the next</h3><div class="tell card" aria-live="polite"></div><p data-daena-clear class="note">An example map with made-up notes. Tap any point to read it. <button class="again">Watch it again</button></p></div>
 </div></section>
 <section class="models" id="models" data-guide="models" data-name="Your own AI"><div class="wrap split">
-  <div data-enter="words"><h2>Keep what it reads on your own machine</h2><p class="lead">Run a local AI model, and what the agents read stays there. With a cloud model, it goes to that provider.</p></div>
+  <div data-enter="words"><h2 data-daena-clear>Keep what it reads on your own machine</h2><p data-daena-clear class="lead">Run a local AI model, and what the agents read stays there. With a cloud model, it goes to that provider.</p></div>
   <img data-enter="show" src="img/models.webp" width="1200" height="900" alt="A green holder with a lime block set in it, and three blocks in other colours that would fit the same place." loading="lazy">
 </div></section>
 <section class="now" id="stands" data-guide="stands" data-name="Where it stands"><div class="wrap">
-  <h2 data-enter="words">Where it stands today</h2>
+  <h2 data-daena-clear data-enter="words">Where it stands today</h2>
   <dl data-enter="words">
-    <div><dt>Built and tested</dt><dd>Your written scope, limits outside the AI, a separate container for each investigation, proof before a finding, the stop control and report exports.</dd></div>
-    <div><dt>Also built</dt><dd>The task board and the shared map. The pictures of them here use made-up data.</dd></div>
-    <div><dt>Not done yet</dt><dd>We haven’t measured how much it finds, so we give no number. In its strict setting the agents can’t open a browser yet, and we haven’t tested that setting on Docker Desktop.</dd></div>
-    <div><dt>Planned</dt><dd>Reading your source code beside the running app.</dd></div>
+    <div><dt data-daena-clear>Built and tested</dt><dd data-daena-clear>Your written scope, limits outside the AI, a separate container for each investigation, proof before a finding, the stop control and report exports.</dd></div>
+    <div><dt data-daena-clear>Also built</dt><dd data-daena-clear>The task board and the shared map. The pictures of them here use made-up data.</dd></div>
+    <div><dt data-daena-clear>Not done yet</dt><dd data-daena-clear>We haven’t measured how much it finds, so we give no number. In its strict setting the agents can’t open a browser yet, and we haven’t tested that setting on Docker Desktop.</dd></div>
+    <div><dt data-daena-clear>Planned</dt><dd data-daena-clear>Reading your source code beside the running app.</dd></div>
   </dl>
 </div></section>
 <section class="end" id="end" data-guide="end"><div class="wrap split">
-  <div><h2>What would you want tested?</h2><p class="lead">Tell us, and we’ll say what the tool can and can’t do today.</p><p class="go"><a class="btn" href="https://mas-ai.co/start/?need=product">Ask about security testing</a></p><p class="note">It’s in development, and it’s only for systems you own or have written permission to test.</p></div>
+  <div><h2 data-daena-clear>What would you want tested?</h2><p data-daena-clear class="lead">Tell us, and we’ll say what the tool can and can’t do today.</p><p data-daena-clear class="go"><a class="btn" href="https://mas-ai.co/start/?need=product">Ask about security testing</a></p><p data-daena-clear class="note">It’s in development, and it’s only for systems you own or have written permission to test.</p></div>
   <img class="crop" src="img/orders-locked.webp" width="1100" height="1000" alt="" loading="lazy">
 </div></section>
 </main>
-<footer><div class="wrap"><p class="by"><img src="img/mas-ai-logo-192.webp" width="35" height="40" alt="" loading="lazy"><span>This page is made by <a href="https://mas-ai.co/">MAS-AI</a>. We build websites, apps, software and AI for companies.</span></p><p class="fam">Also from MAS-AI: <a href="https://daena.mas-ai.co/">Daena</a></p><p class="co">MAS-AI Technologies Inc.</p><nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="fonts/OFL.txt">Font licence</a></nav></div></footer>
+<footer><div class="wrap"><p class="by"><img src="img/mas-ai-logo-192.webp" width="35" height="40" alt="" loading="lazy"><span>This page is made by <a href="https://mas-ai.co/">MAS-AI</a>. We build websites, apps, software and AI for companies.</span></p><nav class="fam" aria-label="Also from MAS-AI"><span>Also from MAS-AI:</span><a href="https://mas-ai.co/products/daena/">Daena</a><a href="https://mas-ai.co/products/mas-ai-studio/">MAS-AI Studio</a><a href="https://mas-ai.co/products/careerperch/">Careerperch</a><a href="https://mas-ai.co/products/meetingops/">MeetingOPS</a><a href="https://mas-ai.co/products/practice-platform/">Practice Platform</a></nav><p class="co">MAS-AI Technologies Inc.</p><nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="fonts/OFL.txt">Font licence</a></nav></div></footer>
 <script src="js/film.js"></script>
 <script src="js/site.js"></script>
 <script src="js/try.js"></script>

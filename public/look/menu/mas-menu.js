@@ -42,7 +42,9 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replac
 const CSS = `
 :host{--fg:var(--mm-fg,#fff);--bg:var(--mm-bg,transparent);--deep:var(--mm-deep,#0b1030);--gold:#e0a63a;--m:var(--mm-gutter,max(24px,calc((100vw - 1306px)/2)));--h:76px;
  position:fixed;inset:0 0 auto;z-index:var(--mm-z,40);display:block;color:var(--fg);font-size:17px;font-weight:400;line-height:1.35;letter-spacing:0;text-align:left;-webkit-font-smoothing:antialiased}
-:host([sticky]){position:sticky;top:0}
+/* the page may have its own styles named open, light or sc: these keep them off the bar */
+:host{position:fixed!important;inset:0 0 auto!important;display:block!important;visibility:visible!important;opacity:1!important;width:auto!important;height:auto!important;min-width:0!important;max-width:none!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;overflow:visible!important;background:none!important;color:var(--fg)!important;transform:none!important;filter:none!important;clip-path:none!important}
+:host([sticky]){position:sticky!important}
 :host(.sc){--bg:var(--mm-bg-dark,#10163f)}:host(.light){--bg:var(--mm-bg-light,#f1f0ec);--fg:var(--mm-fg-light,#14162b)}
 :host(.open){z-index:2147483000}:host(.open[site=mas-ai]){--bg:var(--deep);--fg:#fff}
 *{box-sizing:border-box;margin:0;min-width:0}ul{list-style:none;padding:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}[hidden]{display:none!important}
@@ -72,6 +74,7 @@ button[aria-expanded=true].top::after{transform:translateY(4px) rotate(225deg)}
 .see{align-self:stretch;position:relative;border-radius:18px;background:#f1f0ea;overflow:hidden;min-height:228px}.see img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .2s}.see img.on{opacity:1}
 .f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:12px 36px;border-top:1px solid #e3e1da;color:#4d4f63;font-size:15.5px}.f a{display:flex;align-items:center;min-height:44px;color:#14162b;font-weight:620;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 .pw{width:min(720px,calc(100vw - 40px))}.pr{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;padding:16px}.pr a{display:flex;align-items:center;gap:15px;min-height:66px;padding:9px 12px;border-radius:14px}.pr b{display:block;font-size:17.5px;font-weight:640;line-height:1.25}.pr i{display:block;font-style:normal;color:#4d4f63;font-size:15px;line-height:1.35}.pr img,.dot{flex:none;width:44px;height:44px}.dot{display:grid;place-items:center}.dot::before{content:"";width:22px;height:22px;border-radius:22px;background:var(--c)}
+.sf{width:min(430px,calc(100vw - 40px))}.sf .g{padding:20px 12px 10px}.sf .f{padding:12px 26px 10px}
 .own{width:290px;padding:12px}.own a{display:flex;align-items:center;min-height:46px;padding:0 14px;border-radius:12px;font-weight:560}
 [aria-current=page] b{text-decoration:underline;text-decoration-color:var(--c,var(--gold));text-decoration-thickness:3px;text-underline-offset:5px}
 /* the phone: a full page of large rows that open in place */
@@ -84,7 +87,7 @@ button[aria-expanded=true].top::after{transform:translateY(4px) rotate(225deg)}
 .ft{padding:12px var(--m) calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.17)}.ft .go{display:flex;width:100%;min-height:54px;margin:0;background:#fff;color:#0b1030;font-size:18px}
 :host(.open) .bar .go{visibility:hidden}}
 @media(max-width:860px){:host{--h:68px}.by{display:none}.go,.mb{min-height:44px}.bar{gap:0}.brand{gap:9px}.bar .go{padding:0 13px}.mb{padding:0 13px}}
-@media(max-width:480px){:host(:not([site=mas-ai])) .bar .go{display:none}}
+@media(max-width:560px){:host(:not([site=mas-ai])) .bar .go{display:none}}
 @media(max-width:350px){.bar .go{display:none}}
 @media(min-width:1021px) and (max-width:1180px){.sv .g{grid-template-columns:1fr 1fr}.see{display:none}.top{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -99,16 +102,16 @@ class Menu extends HTMLElement {
     const to = p => { if (M.url) return M.url(p); if (!S) return base + p; const [a, h] = p.split('#'); return base + a + (a.includes('?') ? '&' : '?') + `utm_source=${S.from}&utm_medium=menu` + (h ? '#' + h : '') };
     const by = Object.fromEntries(SERVICES.map(s => [s.need, s]));
     const row = n => { const s = by[n]; return `<li><a class="r" data-n="${n}" href="${esc(to('/services/?s=' + n))}"><b>${s.name}</b><em>${s.price}</em><span>${s.line}</span></a></li>` };
-    const mine = S && PRODUCTS.find(p => p.id == site), rest = S ? SERVICES.map(s => s.need).filter(n => !S.fit.includes(n)) : [];
-    const groups = S ? [['Goes well with ' + mine.name, S.fit], ['Also from MAS-AI', rest]] : GROUPS;
+    // a product's own site stays short: the services that fit it, and one link to all of them. mas-ai.co has the whole list
+    const mine = S && PRODUCTS.find(p => p.id == site), groups = S ? [['Goes well with ' + mine.name, S.fit]] : GROUPS;
     const list = k => groups.map(([h, l], i) => `<div><p class="h" id="${k}${i}">${h}</p><ul aria-labelledby="${k}${i}">${l.map(row).join('')}</ul></div>`).join('');
-    const six = d => `<ul class="pr">${PRODUCTS.map(p => `<li><a href="${esc(to(p.to))}" style="--c:${p.dot}"${p.id == site ? ' aria-current="page"' : ''}>${p.logo ? `<img src="${M.file(`logo-${p.id}${d}.svg`)}" width="44" height="44" alt="" loading="lazy">` : '<u class="dot"></u>'}<span><b>${p.name}</b><i>${p.job}</i></span></a></li>`).join('')}</ul>`;
+    const six = d => `<ul class="pr">${PRODUCTS.map(p => `<li><a href="${esc(to(p.to))}" style="--c:${p.dot}">${p.logo ? `<img src="${M.file(`logo-${p.id}${d}.svg`)}" width="44" height="44" alt="" loading="lazy">` : '<u class="dot"></u>'}<span><b>${p.name}</b><i>${p.job}</i></span></a></li>`).join('')}</ul>`;
     const own = [...this.querySelectorAll('[slot=own]')].map(a => `<li><a href="${esc(a.getAttribute('href'))}">${esc(a.textContent.trim())}</a></li>`).join('');
-    const flat = [...(home ? [['built', 'Our work', '/#built']] : []), ['prices', 'Prices', '/#prices'], ['about', 'About', '/about/']];
-    const drops = [...(own ? [['own', 'On this page', `<div class="sh"><ul class="own">${own}</ul></div>`, `<ul class="own">${own}</ul>`]] : []),
-      ['services', 'Services', `<div class="sh sv"><div class="g">${list('g')}<div class="see" aria-hidden="true">${SERVICES.map((s, i) => `<img data-n="${s.need}" data-src="${M.file(s.need + '.webp')}" alt=""${(S ? s.need == S.fit[0] : !i) ? ' class="on"' : ''}>`).join('')}</div></div><div class="f"><span>${NOTE}</span><a href="${esc(to('/services/'))}">See all services</a></div></div>`,
+    const flat = [...(home ? [['built', 'Our work', '/#built'], ['prices', 'Prices', '/#prices']] : []), ['about', 'About', '/about/']];
+    const drops = [...(own ? [['own', 'This site', `<div class="sh"><ul class="own">${own}</ul></div>`, `<ul class="own">${own}</ul>`]] : []),
+      ['services', 'Services', `<div class="sh ${home ? 'sv' : 'sf'}"><div class="g">${list('g')}${home ? `<div class="see" aria-hidden="true">${SERVICES.map((s, i) => `<img data-n="${s.need}" data-src="${M.file(s.need + '.webp')}" alt=""${i ? '' : ' class="on"'}>`).join('')}</div>` : ''}</div><div class="f"><span>${NOTE}</span><a href="${esc(to('/services/'))}">See all services</a></div></div>`,
         `${list('q')}<p class="n">${NOTE}</p><a class="al" href="${esc(to('/services/'))}">See all services</a>`],
-      ['products', 'Products', `<div class="sh pw">${six('')}<div class="f"><span>${STATE}</span></div></div>`, six('-d') + `<p class="n">${STATE}</p>`]];
+      ...(home ? [['products', 'Products', `<div class="sh pw">${six('')}<div class="f"><span>${STATE}</span></div></div>`, six('-d') + `<p class="n">${STATE}</p>`]] : [])];
     const quote = `<a class="go" href="${esc(to('/start/'))}">Get a quote</a>`, go = this.querySelector('[slot=go]');
     const r = this.attachShadow({mode: 'open'});
     r.innerHTML = `<style>${CSS}</style><div class="bar"><div class="brand"><slot name="brand"></slot>${home ? '' : `<a class="by" href="${esc(to('/'))}">by MAS-AI</a>`}</div>
