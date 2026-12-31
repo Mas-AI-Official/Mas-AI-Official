@@ -1,0 +1,11 @@
+/* Ground, colours, type and shape. Nothing else sets these. */
+@font-face{font-family:"Instrument Sans";src:url(InstrumentSans-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(InstrumentSans-Medium.ttf) format("truetype");font-weight:500 700;font-display:swap}
+:root{color-scheme:light;
+  --paper:#f4f1ec;--white:#fffdf9;--ink:#2a2433;--soft:#5d5668;--line:#dcd6cd;--stone:#e8e2d9;
+  --lilac:#a883f7;--pale:#e4d9fd;--deep:#5a3bb0;--late:#b8321b;
+  --font:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --h1:clamp(2.75rem,1.45rem + 4.9vw,6rem);--h2:clamp(2.125rem,1.5rem + 2.7vw,3.75rem);--h3:clamp(1.375rem,1.2rem + .8vw,1.875rem);
+  --lead:clamp(1.125rem,1.05rem + .35vw,1.3125rem);--body:1.0625rem;--small:1.0625rem;
+  --side:clamp(20px,5vw,64px);--gap:clamp(104px,8vw + 72px,208px);--r:14px;--ease:cubic-bezier(.22,1,.36,1);
+  --daena-paper:var(--white);--daena-ink:var(--ink);--daena-dim:var(--soft);--daena-line:var(--line);--daena-stage:var(--pale)}

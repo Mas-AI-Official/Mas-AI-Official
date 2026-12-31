@@ -1,0 +1,14 @@
+/* Every colour on this site. Change them here and nowhere else.
+   The film was rendered on --ground, so if that changes, render the film again (film-source/). */
+:root{
+  color-scheme:light;
+  --ground:#f1f0ed;--daena-stage:var(--ground);      /* the film's floor and sky */
+  --page:#ffffff;        /* sections that carry a screen */
+  --night:#1d1c1a;       /* one dark section, the logo's own black */
+  --ink:#1d1c1a; --ink-2:#5f5b53; --off:#716c62; --line:#dedbd3;
+  --on-night:#f6f4ee; --on-night-2:#b8b3a8; --night-line:#45423c;
+  --own:#ffc229;         /* Careerperch's yellow: one thing per screen */
+  --own-deep:#f0a90c;
+  /* the app's own screen, from its code */
+  --app:#f4f2ed; --app-card:#fbfaf7; --app-ink:#1d1c1a; --app-dim:#69655d; --app-line:#dedad1; --app-btn:#222222; --ok:#2f6b4a; --warn-bg:#f8ead0; --warn:#6b4f1a;
+}

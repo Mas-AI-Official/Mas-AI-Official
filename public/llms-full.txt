@@ -39,7 +39,7 @@ In Canadian dollars. Each is the smallest job MAS-AI takes on at that price, and
 
 - [Daena](https://mas-ai.co/products/daena/): agents that get office work done and ask before anything that can't be undone. Private preview. https://daena.mas-ai.co
 - [MAS-AI Studio](https://mas-ai.co/products/mas-ai-studio/): videos and posts for a business, each one approved by the owner. A service, by written scope.
-- [Careerperch](https://mas-ai.co/products/careerperch/): finds jobs that fit and drafts answers. The person applies. For Windows, no download yet.
+- [Careerperch](https://mas-ai.co/products/careerperch/): finds jobs that fit and drafts answers. The person checks and sends. It only applies for them if they turn that on. For Windows, no download yet.
 - [MeetingOPS](https://mas-ai.co/products/meetingops/): turns a meeting into decisions and tasks on your own PC. In development.
 - [Practice Platform](https://mas-ai.co/products/practice-platform/): bookings for wellness teachers who work in more than one place, with travel time. In development.
 - [Security testing](https://mas-ai.co/products/security-testing/): agents that look for ways into systems you own or have written permission to test. You list what may be tested. In development.
@@ -101,9 +101,9 @@ A model council: one task sent to several AI workers, one synthesized answer bac
 
 mas-ai.co and daena.mas-ai.co: designed, written, built and deployed in-house.
 
-## Patents and programs
+## Filings and programs
 
-- US provisional patent application 64/020,421, Neural-Backed Memory Fabric (NBMF), filed 2026-03-29.
+- Filed two U.S. provisional patent applications, in September 2025 and March 2026.
 - Google for Startups Cloud Program (cloud credits).
 - Microsoft for Startups (Azure credits).
 

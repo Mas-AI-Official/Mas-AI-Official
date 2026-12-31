@@ -11,6 +11,6 @@
   --h3:clamp(1.45rem,1.2rem + 1vw,2.1rem);
   --lead:clamp(1.17rem,1.08rem + .42vw,1.5rem);
   --body:1.0625rem; --small:1.0625rem;
-  --gut:clamp(20px,5vw,88px); --wide:1360px; --bar:64px; --r:20px;
+  --gut:clamp(20px,5vw,88px); --wide:1360px; --bar:76px; --lift:64px; --r:20px;
   --ease:cubic-bezier(.2,.8,.2,1);
 }
